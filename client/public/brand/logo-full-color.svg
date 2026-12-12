@@ -1,0 +1,17 @@
+<svg width="132" height="40" viewBox="0 0 132 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Arch & rising sun mark -->
+  <path d="M11 29.5A8 8 0 0 1 27 29.5Z" fill="#FF5A1F" />
+  <path d="M6 33V19C6 11.8203 11.8203 6 19 6C26.1797 6 32 11.8203 32 19V33" stroke="#0F2A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M4 33H34" stroke="#0F2A2E" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Hand-drawn rounded wordmark "kora" (no font dependency) -->
+  <!-- k -->
+  <path d="M44 10V32.5M45.5 25L56.5 16.5M48.5 22.8L57.5 32.5" stroke="#0F2A2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- o (drawn as sun + horizon ring) -->
+  <path d="M64 25.5A7.5 7.5 0 0 1 79 25.5Z" fill="#FF5A1F" />
+  <circle cx="71.5" cy="24.5" r="7.5" stroke="#0F2A2E" stroke-width="3.2" />
+  <!-- r -->
+  <path d="M87.5 17V32.5M87.5 22.5C87.5 18.8 91 17 95.5 17.5" stroke="#0F2A2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- a -->
+  <circle cx="107.5" cy="24.8" r="7.2" stroke="#0F2A2E" stroke-width="3.2" />
+  <path d="M114.7 17.5V32.5" stroke="#0F2A2E" stroke-width="3.4" stroke-linecap="round" />
+</svg>
