@@ -14,55 +14,55 @@ import { MotionShell } from '@/lib/motionShell';
 const ROUTE_SEO: Array<{ match: (path: string) => boolean; title: string; description: string }> = [
   {
     match: (p) => p === '/',
-    title: 'Kora Living — Tropical Modernist Coliving & Coworking across India',
+    title: 'Nomlyi — Intentional Living | Coliving & Coworking across India',
     description:
       'Sunlit heritage homes with dual-fiber acoustic studios, community dinners, and flexible monthly stays in Goa, Himachal, and Kerala.',
   },
   {
     match: (p) => p.startsWith('/trail'),
-    title: 'Kora Trail Builder — Multi-House Coliving Pass | Kora Living',
+    title: 'Nomlyi Trail Builder — Multi-House Coliving Pass | Nomlyi',
     description:
-      'Plan a 2- or 3-house seasonal trail linking Goa, Bir, and Varkala with automatic length-of-stay and Colive+ savings.',
+      'Plan a 2- or 3-house seasonal trail linking Goa, Bir, Dharamkot, and Varkala with automatic length-of-stay and Colive+ savings.',
   },
   {
     match: (p) => p.startsWith('/destinations'),
-    title: 'Houses & Interactive Map | Kora Living',
+    title: 'Houses & Interactive Map | Nomlyi',
     description:
-      'Explore restored coliving houses in Anjuna (Goa), Bir (Himachal), and Varkala (Kerala) with fiber specs and availability.',
+      'Explore restored coliving houses in Anjuna (Goa), Bir & Dharamkot (Himachal), and Varkala (Kerala) with fiber specs and availability.',
   },
   {
     match: (p) => p.startsWith('/colive'),
-    title: 'Coliving Rooms & Rate Comparison | Kora Living',
+    title: 'Coliving Rooms & Rate Comparison | Nomlyi',
     description:
-      'Compare sunlit studios, courtyard en-suites, and garden lofts across Goa, Himachal, and Kerala.',
+      'Compare sunlit studios, courtyard en-suites, tree houses, and sky domes across Goa, Himachal, and Kerala.',
   },
   {
     match: (p) => p.startsWith('/cowork'),
-    title: 'Coworking Desks, Day Passes & Team Studios | Kora Living',
+    title: 'Coworking Desks, Day Passes & Team Studios | Nomlyi',
     description:
       'Acoustic workrooms, enclosed Zoom booths, and 300 Mbps redundant fiber across India.',
   },
   {
     match: (p) => p.startsWith('/team-retreats'),
-    title: 'Distributed Team Retreats & Offsites | Kora Living',
+    title: 'Distributed Team Retreats & Offsites | Nomlyi',
     description:
       'Full-house buyouts, workshops, courtyard chef dining, and reliable sprint setups for remote teams.',
   },
   {
     match: (p) => p.startsWith('/events'),
-    title: 'Community Calendar & Salons | Kora Living',
+    title: 'Community Calendar & Salons | Nomlyi',
     description:
       'Demo nights, engineering roundtables, and coastal supper clubs across our houses.',
   },
   {
     match: (p) => p.startsWith('/brand'),
-    title: 'Brand Kit & Logo Downloads | Kora Living',
+    title: 'Brand Kit & Logo Downloads | Nomlyi',
     description:
-      'Download official Kora Living SVG wordmarks, arch marks, and WCAG AA verified tropical color tokens.',
+      'Download official Nomlyi SVG wordmarks, arch marks, and WCAG AA verified tropical color tokens.',
   },
   {
     match: (p) => p.startsWith('/styleguide'),
-    title: 'Design System & UI Components | Kora Living',
+    title: 'Design System & UI Components | Nomlyi',
     description:
       'Typography, color contrast pairs, Burle-Marx vector graphics, and interactive component patterns.',
   },
