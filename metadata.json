@@ -1,0 +1,8 @@
+{
+  "name": "Kora Living",
+  "description": "Boutique coliving, architectural coworking studios, and offsites for remote professionals and distributed teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
