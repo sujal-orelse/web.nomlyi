@@ -3,7 +3,7 @@
   <path d="M11 29.5A8 8 0 0 1 27 29.5Z" fill="#FF5A1F" />
   <path d="M6 33V19C6 11.8203 11.8203 6 19 6C26.1797 6 32 11.8203 32 19V33" stroke="#0F2A2E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M4 33H34" stroke="#0F2A2E" stroke-width="3.2" stroke-linecap="round" />
-  <!-- Hand-drawn rounded wordmark "kora" (no font dependency) -->
+  <!-- Hand-drawn rounded wordmark "nomlyi" (no font dependency) -->
   <!-- k -->
   <path d="M44 10V32.5M45.5 25L56.5 16.5M48.5 22.8L57.5 32.5" stroke="#0F2A2E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
   <!-- o (drawn as sun + horizon ring) -->

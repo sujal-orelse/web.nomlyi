@@ -1,5 +1,5 @@
-import { Download, CheckCircle2 } from 'lucide-react';
-import { BRAND_LOGO_SRC, KoraLogo } from '@/graphics/KoraLogo';
+﻿import { Download, CheckCircle2 } from 'lucide-react';
+import { BRAND_LOGO_SRC, NomlyiLogo } from '@/graphics/NomlyiLogo';
 import { COLOR_CONTRAST_PAIRS, SITE_CONFIG, V3_TOKENS } from '@/config/site';
 
 const LOGO_ASSETS = [
@@ -20,7 +20,7 @@ const LOGO_ASSETS = [
   {
     name: 'Ink Monochrome Logo',
     file: BRAND_LOGO_SRC,
-    bg: 'bg-white border border-line',
+    bg: 'bg-[var(--surface-raised)] border border-line',
     variant: 'ink' as const,
     markOnly: false,
   },
@@ -37,7 +37,7 @@ export function BrandPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
       <div className="max-w-2xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+        <p className="text-xs font-semibold  text-[var(--accent)]">
           Brand Identity · Sunburst Lockup
         </p>
         <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink">
@@ -53,9 +53,9 @@ export function BrandPage() {
         <h2 className="font-heading text-2xl font-bold text-ink">Logo & Mark Files</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {LOGO_ASSETS.map((item) => (
-            <div key={item.name} className="rounded-3xl border border-line bg-white overflow-hidden flex flex-col">
+            <div key={item.name} className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col">
               <div className={`h-44 flex items-center justify-center p-6 ${item.bg}`}>
-                <KoraLogo
+                <NomlyiLogo
                   variant={item.variant}
                   markOnly={item.markOnly}
                   animateOnMount={false}
@@ -89,7 +89,7 @@ export function BrandPage() {
               className="rounded-2xl p-5 border border-line/40 space-y-2 shadow-xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-heading text-xs font-bold uppercase tracking-wider">
+                <span className="font-heading text-xs font-bold ">
                   AA Verified
                 </span>
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -104,7 +104,7 @@ export function BrandPage() {
       </section>
 
       {/* House Accent Tokens */}
-      <section className="rounded-3xl border border-line bg-white p-7 space-y-4">
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
         <h2 className="font-heading text-xl font-bold text-ink">Typography & House Accents</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
           <div>

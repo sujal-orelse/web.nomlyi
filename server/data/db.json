@@ -566,7 +566,7 @@
       "title": "Why Most Coliving Spaces Fail Deep Work—And How We Architecturalized Quiet",
       "category": "Architecture",
       "excerpt": "Acoustic baffling, separate social courtyards, and light temperatures calibrated for 8-hour focus blocks.",
-      "body": "Remote workers rarely leave a coliving house because the Wi-Fi dropped once. They leave because their bedroom wall shares an acoustic boundary with the espresso machine.\n\nAcross every Kora Living house, we separate daily life into three deliberate acoustic zones: silent studios for uninterrupted coding and writing, conversational dining verandahs for spontaneous meals, and enclosed call booths tucked away from sleeping quarters.\n\nNatural lime plaster, teak slats, and wool felt panels absorb harsh reflections so a twenty-person studio feels as calm as a private library.",
+      "body": "Remote workers rarely leave a coliving house because the Wi-Fi dropped once. They leave because their bedroom wall shares an acoustic boundary with the espresso machine.\n\nAcross every Nomlyi house, we separate daily life into three deliberate acoustic zones: silent studios for uninterrupted coding and writing, conversational dining verandahs for spontaneous meals, and enclosed call booths tucked away from sleeping quarters.\n\nNatural lime plaster, teak slats, and wool felt panels absorb harsh reflections so a twenty-person studio feels as calm as a private library.",
       "authorName": "Siddharth Menon",
       "authorRole": "Head of Architecture",
       "readMinutes": 5,
@@ -672,7 +672,7 @@
       "roleAndCompany": "VP People · Latticework Labs",
       "destinationName": "Anjuna, Goa",
       "stayDuration": "5-day retreat · 18 teammates",
-      "quote": "Kora handled airport transfers, workshop AV, and courtyard meals for eighteen engineers without a single spreadsheet headache on my side.",
+      "quote": "Nomlyi handled airport transfers, workshop AV, and courtyard meals for eighteen engineers without a single spreadsheet headache on my side.",
       "outcomeMetric": "18 teammates · 100% NPS post-retreat",
       "published": true,
       "createdAt": "2026-12-01T09:00:00.000Z",
@@ -699,7 +699,7 @@
       "destinationId": "dest-goa",
       "subtitle": "Save 10% on coastal suites and private studios with complimentary ergonomic monitor rental.",
       "discountBadge": "10% off · 7+ nights",
-      "voucherCode": "KORA10",
+      "voucherCode": "NOMLYI10",
       "minNights": 7,
       "validWindow": "Dec 2026 – Mar 2027",
       "accentColor": "papaya",
@@ -729,7 +729,7 @@
       "destinationId": "dest-varkala",
       "subtitle": "Book 14+ nights in Varkala and get free morning yoga deck + filter coffee bar access.",
       "discountBadge": "10% off · 14+ nights",
-      "voucherCode": "KORA10",
+      "voucherCode": "NOMLYI10",
       "minNights": 14,
       "validWindow": "Dec 2026 – Apr 2027",
       "accentColor": "lagoon",
@@ -741,7 +741,7 @@
   "vouchers": [
     {
       "id": "vch-1",
-      "code": "KORA10",
+      "code": "NOMLYI10",
       "discountPercent": 10,
       "minNights": 7,
       "expiresAt": "2027-12-31",
@@ -775,7 +775,7 @@
       "nights": 14,
       "checkOutDate": "2027-01-24",
       "guestsCount": 1,
-      "voucherCode": "KORA10",
+      "voucherCode": "NOMLYI10",
       "baseAmountInr": 30800,
       "discountInr": 3080,
       "totalAmountInr": 27720,
@@ -853,12 +853,12 @@
     }
   ],
   "settings": {
-    "brandName": "Kora Living",
+    "brandName": "Nomlyi",
     "heroPriceLabel": "Colive+ from ₹36,000/mo",
     "membershipMonthlyInr": 36000,
     "membershipAnnualInr": 9500,
     "whatsappNumber": "+919820045120",
-    "contactEmail": "concierge@koraliving.in",
+    "contactEmail": "concierge@nomlyi.in",
     "showBusinessNav": true,
     "instagramUrl": "https://instagram.com",
     "linkedinUrl": "https://linkedin.com",
@@ -869,5 +869,31 @@
       "monthlyEventsLabel": "Weekly shared table"
     },
     "updatedAt": "2026-12-01T09:00:00.000Z"
-  }
+  },
+  "wellnessAssessments": [
+    {
+      "id": "wa_7c84c411",
+      "energy": 6,
+      "focus": 7,
+      "burnoutRisk": 5,
+      "goal": "deep-work",
+      "wellnessScore": 63,
+      "recommendedHouse": "Bir Cedar Domes, Himachal",
+      "plan": "28-Night Mountain Sprint + Acoustic Studio + Forest Hikes",
+      "cadence": "6h uninterrupted fiber sprint · guided deodar ridge reset at 5 PM",
+      "createdAt": "2026-12-15T12:13:58.484Z"
+    },
+    {
+      "id": "wa_951fe4fd",
+      "energy": 9,
+      "focus": 8,
+      "burnoutRisk": 7,
+      "goal": "community",
+      "wellnessScore": 70,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-15T10:14:00.991Z"
+    }
+  ]
 }

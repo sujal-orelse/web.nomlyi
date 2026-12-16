@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Compass } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  KoraTrailBuilder,
+  NomlyiTrailBuilder,
   type TrailPresetSignal,
-} from '@/components/features/KoraTrailBuilder';
+} from '@/components/features/NomlyiTrailBuilder';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { CURATED_TRAIL_ROUTES } from '@/lib/houseRhythm';
-import { RouteLine } from '@/graphics';
 
 export function TrailPage() {
   const prefersReduced = useReducedMotion();
@@ -29,22 +29,26 @@ export function TrailPage() {
       {/* Photo-led Multi-House Split Hero */}
       <section className="rounded-3xl border border-line bg-cream-deep/75 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 p-8 sm:p-10 md:p-12 flex flex-col justify-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold  text-[var(--accent)]">
             <Compass className="w-4 h-4" aria-hidden="true" />
             <span>Seasonal Multi-House Pass</span>
           </div>
           <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink leading-[1.08]">
-            Build your Kora Trail across India.
+            Build your Nomlyi Trail across India.
           </h1>
           <p className="text-base text-ink-700 leading-relaxed max-w-xl">
             Pair coastal mornings in Anjuna or Varkala with cool cedar sprints in Bir. Your total nights combine across stops to unlock longer-stay pricing and Colive+ savings.
           </p>
-          <div className="pt-2 max-w-sm">
-            <RouteLine className="w-full h-12" />
+          <div className="pt-1">
+            <Link to="/plan-with-nomi">
+              <Button>
+                Plan with Nomi <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-4 sm:p-5 grid grid-cols-2 gap-3 bg-white/60 border-t lg:border-t-0 lg:border-l border-line">
+        <div className="lg:col-span-5 p-4 sm:p-5 grid grid-cols-2 gap-3 bg-[var(--surface-raised)]/60 border-t lg:border-t-0 lg:border-l border-line">
           <div className="col-span-2 aspect-[16/9] rounded-2xl overflow-hidden bg-cream-deep">
             <Picture
               src="/media/goa/rooftop-work.jpg"
@@ -81,7 +85,7 @@ export function TrailPage() {
       {/* Curated Seasonal Route Presets */}
       <section className="space-y-6">
         <div className="max-w-xl space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Curated Circuits
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
@@ -102,7 +106,7 @@ export function TrailPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: prefersReduced ? 0 : 0.34, delay: prefersReduced ? 0 : idx * 0.06 }}
-                className={`group rounded-3xl border bg-white overflow-hidden flex flex-col justify-between transition-all duration-300 ${
+                className={`group rounded-3xl border bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between transition-[transform,background-color,border-color,color,opacity] duration-300 ${
                   isLoaded ? 'border-papaya shadow-md' : 'border-line hover:shadow-md'
                 }`}
               >
@@ -143,7 +147,7 @@ export function TrailPage() {
 
       {/* Interactive Trail Sequencer */}
       <div id="trail-builder" className="scroll-mt-24">
-        <KoraTrailBuilder presetSignal={presetSignal} />
+        <NomlyiTrailBuilder presetSignal={presetSignal} />
       </div>
     </div>
   );

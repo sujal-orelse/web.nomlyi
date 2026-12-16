@@ -17,7 +17,7 @@ const BIOME_PALETTES = {
     badge: 'Anjuna · North Goa',
   },
   himachal: {
-    bg: 'from-[#E5F7F6] via-[#00A6A6]/25 to-[#1B1F4B]/20',
+    bg: 'from-[#E5F7F6] via-[#00A6A6]/25 to-[#161615]/20',
     stroke: '#00A6A6',
     badge: 'Bir · Kangra Valley',
   },
@@ -28,13 +28,13 @@ const BIOME_PALETTES = {
   },
   work: {
     bg: 'from-[#FFF9EF] via-[#00A6A6]/20 to-[#FFB400]/20',
-    stroke: '#1B1F4B',
-    badge: 'Kora Acoustic Studio',
+    stroke: '#161615',
+    badge: 'Nomlyi Acoustic Studio',
   },
   community: {
     bg: 'from-[#FFEBCB] via-[#FFB400]/30 to-[#D81B60]/18',
     stroke: '#D81B60',
-    badge: 'Kora Community',
+    badge: 'Nomlyi Community',
   },
 } as const;
 
@@ -66,8 +66,13 @@ export function Picture({
     normalizedSrc.startsWith('/') && baseUrl !== '/'
       ? `${baseUrl.replace(/\/$/, '')}${normalizedSrc}`
       : normalizedSrc;
-  // Only issue a real browser <img> request if the file is verified present on disk in /public/media/
-  const isAvailableOnDisk = Boolean(normalizedSrc && available.includes(normalizedSrc) && !errored);
+  const isKnownStaticAsset =
+    normalizedSrc.startsWith('/images/') ||
+    normalizedSrc.startsWith('/media/') ||
+    normalizedSrc.startsWith('/assets/');
+  const isAvailableOnDisk = Boolean(
+    normalizedSrc && (available.includes(normalizedSrc) || isKnownStaticAsset) && !errored
+  );
 
   if (isAvailableOnDisk) {
     return (

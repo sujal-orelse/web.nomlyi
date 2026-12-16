@@ -3,7 +3,6 @@ import { Check, ChevronDown, Users, Wifi } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
-import { OrganicShapes } from '@/components/ui/OrganicShapes';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { useSiteData } from '@/hooks/useSiteData';
 import { calculateRetreatEstimate } from '@/lib/houseRhythm';
@@ -93,6 +92,16 @@ export function TeamRetreatsPage() {
   const [retreatNights, setRetreatNights] = useState<number>(5);
   const [includeMeals, setIncludeMeals] = useState<boolean>(true);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeTimeIdx, setActiveTimeIdx] = useState<number>(0);
+
+  const TYPICAL_DAY_SLOTS = [
+    { time: '07:00 - 07:30', title: 'Morning breathwork & coastal walk', detail: 'Optional sunrise stretch on the cedar deck or beach before coffee.' },
+    { time: '08:00 - 09:00', title: 'Farm-to-table breakfast', detail: 'Fresh tropical fruit, filter coffee, and hot regional plates together.' },
+    { time: '09:30 - 12:30', title: 'Deep work & roadmap sprint', detail: 'Dedicated 4K workshop hall + acoustic pods on 300 Mbps dual fiber.' },
+    { time: '13:00 - 14:30', title: 'Chef lunch & siesta', detail: 'Balanced group lunch in the courtyard with time to recharge.' },
+    { time: '16:00 - 18:00', title: 'Surf, trail hike, or unconference', detail: 'Guided outdoor reset or peer lightning demos.' },
+    { time: '19:30 - 21:30', title: 'Long-table dinner & bonfire', detail: 'Curated multi-course supper and unhurried team connection.' },
+  ];
 
   const activeDay = ITINERARY[activeDayIdx] || ITINERARY[0];
 
@@ -110,17 +119,13 @@ export function TeamRetreatsPage() {
     <div className="space-y-16 pb-16">
       {/* Hero */}
       <section className="relative overflow-hidden bg-indigo-night text-white py-16 md:py-24">
-        <OrganicShapes
-          variant="hero"
-          className="absolute -right-20 -bottom-16 w-80 h-72 opacity-25 pointer-events-none"
-        />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-marigold">
-              Kora for Teams
+            <p className="text-sm font-medium text-marigold">
+              Nomlyi for Teams
             </p>
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold leading-tight">
-              Private house buyouts for remote teams that actually ship together.
+            <h1 className="font-heading text-4xl sm:text-5xl font-semibold leading-tight">
+              Private house buyouts for remote teams that actually ship together
             </h1>
             <p className="text-base text-white/85 leading-relaxed">
               Bring 8 to 32 teammates together without hotel conference sterility. Dedicated workshop studios, 300 Mbps dual fiber, private chefs, and curated outdoor experiences under one roof.
@@ -139,7 +144,7 @@ export function TeamRetreatsPage() {
           <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-white/15 shadow-2xl group bg-indigo-night">
             <Picture
               src={RETREAT_IMG}
-              alt="Remote team sharing a courtyard long-table dinner at Kora Living"
+              alt="Remote team sharing a courtyard long-table dinner at Nomlyi"
               biome="community"
               caption="Team Retreats · Anjuna & Bir"
               className="w-full h-full object-cover aspect-[16/10] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -152,7 +157,7 @@ export function TeamRetreatsPage() {
       {/* What Every Buyout Includes */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Built for Offsites
           </p>
           <h2 className="font-heading text-3xl font-bold text-ink mt-1">
@@ -193,7 +198,7 @@ export function TeamRetreatsPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: prefersReduced ? 0 : 0.32, delay: prefersReduced ? 0 : idx * 0.06 }}
-              className="rounded-3xl border border-line bg-white p-7 space-y-4"
+              className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4"
             >
               <h3 className="font-heading text-xl font-bold text-ink">{pkg.title}</h3>
               <ul className="space-y-2.5">
@@ -213,7 +218,7 @@ export function TeamRetreatsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Sample Playbook
             </p>
             <h2 className="font-heading text-3xl font-bold text-ink mt-1">
@@ -260,7 +265,7 @@ export function TeamRetreatsPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: prefersReduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-3xl border border-line bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+            className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
             <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[320px] overflow-hidden bg-cream-deep">
               <Picture
@@ -315,7 +320,7 @@ export function TeamRetreatsPage() {
         <div className="rounded-3xl border border-line bg-cream-deep/60 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+              <p className="text-xs font-semibold  text-[var(--accent)]">
                 Buyout Budget Estimator
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
@@ -338,7 +343,7 @@ export function TeamRetreatsPage() {
                         type="button"
                         onClick={() => setTeamSize(sz)}
                         className={`relative px-3.5 py-2 rounded-xl text-xs font-heading font-semibold cursor-pointer tabular-nums transition-colors ${
-                          active ? 'text-white' : 'bg-white border border-line text-ink-700 hover:text-ink'
+                          active ? 'text-white' : 'bg-[var(--surface-raised)] border border-line text-ink-700 hover:text-ink'
                         }`}
                       >
                         {active && (
@@ -366,7 +371,7 @@ export function TeamRetreatsPage() {
                         type="button"
                         onClick={() => setRetreatNights(n)}
                         className={`relative px-3.5 py-2 rounded-xl text-xs font-heading font-semibold cursor-pointer tabular-nums transition-colors ${
-                          active ? 'text-ink' : 'bg-white border border-line text-ink-700 hover:text-ink'
+                          active ? 'text-ink' : 'bg-[var(--surface-raised)] border border-line text-ink-700 hover:text-ink'
                         }`}
                       >
                         {active && (
@@ -395,9 +400,9 @@ export function TeamRetreatsPage() {
             </label>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-line bg-white p-6 space-y-4">
+          <div className="lg:col-span-5 rounded-2xl border border-line bg-[var(--surface-raised)] p-6 space-y-4">
             <div className="flex items-center justify-between text-xs text-ink-500">
-              <span className="font-heading font-semibold uppercase tracking-wider text-ink-700">
+              <span className="font-heading font-semibold  text-ink-700">
                 Estimated Buyout
               </span>
               <span className="inline-flex items-center gap-1 font-heading font-semibold text-palm tabular-nums">
@@ -440,7 +445,7 @@ export function TeamRetreatsPage() {
       {/* Photo-led Retreat Houses */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Buyout Venues
           </p>
           <h2 className="font-heading text-3xl font-bold text-ink">Choose your retreat house</h2>
@@ -450,7 +455,7 @@ export function TeamRetreatsPage() {
           {destinations.map((dest) => (
             <article
               key={dest.id}
-              className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
+              className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
             >
               <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
                 <Picture
@@ -478,6 +483,85 @@ export function TeamRetreatsPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* Outpost "A TYPICAL DAY" Interactive Schedule + Customizable Pill Tags */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6 space-y-5">
+          <p className="text-xs font-heading font-bold  text-coral">
+            A Typical Day
+          </p>
+          <h2 className="font-heading text-3xl font-bold text-ink">
+            Rhythm designed for deep sprints &amp; real connection.
+          </h2>
+          <div className="space-y-2.5">
+            {TYPICAL_DAY_SLOTS.map((slot, idx) => {
+              const active = activeTimeIdx === idx;
+              return (
+                <button
+                  key={slot.time}
+                  type="button"
+                  onClick={() => setActiveTimeIdx(idx)}
+                  className={`w-full text-left rounded-2xl px-5 py-3.5 transition-[transform,background-color,border-color,color,opacity] cursor-pointer flex items-center justify-between gap-4 ${
+                    active
+                      ? 'bg-coral text-white shadow-md'
+                      : 'bg-[var(--surface-raised)] border border-line text-ink-500 hover:text-ink'
+                  }`}
+                >
+                  <span className="font-heading text-xs font-bold tabular-nums shrink-0">
+                    {slot.time}
+                  </span>
+                  <span className="font-heading text-sm font-bold flex-1 truncate">
+                    {slot.title}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm text-ink-700 leading-relaxed bg-cream-deep/60 rounded-2xl p-4 border border-line">
+            <strong className="text-ink">{TYPICAL_DAY_SLOTS[activeTimeIdx].time}:</strong>{' '}
+            {TYPICAL_DAY_SLOTS[activeTimeIdx].detail}
+          </p>
+        </div>
+
+        <div className="lg:col-span-6 relative rounded-3xl border border-line bg-[var(--surface-raised)] p-8 md:p-10 overflow-hidden space-y-6">
+          
+          <div className="relative z-10 space-y-3">
+            <h3 className="font-heading text-2xl font-bold text-ink">
+              Customizable team retreats
+            </h3>
+            <p className="text-sm text-ink-700 leading-relaxed">
+              Mix and match facilitation, private chefs, airport transfers, and local excursions.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              {[
+                'Full-House Buyouts',
+                '4K Workshop Hall',
+                'Private Chef Menus',
+                'Airport Transfers',
+                'Guided Surf & Treks',
+                'Wellness & Breathwork',
+                '24/7 Dual-Fiber Wi-Fi',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-plum/30 px-4 py-1.5 text-xs font-heading font-semibold text-plum"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="pt-4">
+              <button
+                type="button"
+                onClick={() => openRetreat()}
+                className="rounded-full bg-coral hover:bg-papaya-700 text-white px-7 py-3 text-sm font-heading font-bold shadow-sm transition-colors cursor-pointer"
+              >
+                Schedule a call
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

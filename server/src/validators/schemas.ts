@@ -191,3 +191,47 @@ export const settingsUpdateSchema = z.object({
   instagramUrl: z.string().trim().url().optional(),
   linkedinUrl: z.string().trim().url().optional(),
 });
+
+export const wellnessAssessmentSchema = z.object({
+  energy: z.coerce.number().int().min(1).max(10),
+  focus: z.coerce.number().int().min(1).max(10),
+  burnoutRisk: z.coerce.number().int().min(1).max(10),
+  goal: z.enum(['reset', 'deep-work', 'community']),
+  email: z.string().trim().email().optional().or(z.literal('')),
+});
+
+export const nomiRecommendSchema = z.object({
+  energy: z.coerce.number().int().min(1).max(10).default(6),
+  focus: z.coerce.number().int().min(1).max(10).default(7),
+  burnoutRisk: z.coerce.number().int().min(1).max(10).default(5),
+  goal: z.enum(['reset', 'deep-work', 'community']).default('reset'),
+  prompt: z.string().trim().max(600).optional(),
+  workHoursPerDay: z.coerce.number().int().min(1).max(14).default(6),
+});
+
+export const journalEntrySchema = z.object({
+  title: z.string().trim().min(2).max(120),
+  reflection: z.string().trim().min(4).max(1200),
+  mood: z.enum(['grounded', 'energized', 'reflective', 'recharging']).default('grounded'),
+  houseOrEvent: z.string().trim().max(120).optional(),
+});
+
+export const partnerOnboardSchema = z.object({
+  organizationName: z.string().trim().min(2).max(120),
+  category: z.enum([
+    'Partner Property',
+    'Wellness Provider',
+    'Experience Partner',
+    'Cafe / Coworking Space',
+    'Corporate / Team Partner',
+  ]),
+  contactName: z.string().trim().min(2).max(100),
+  contactEmail: z.string().trim().email(),
+  location: z.string().trim().min(2).max(120),
+  wellnessOfferings: z.array(z.string().trim().min(2).max(80)).min(1).max(10),
+  notes: z.string().trim().max(800).optional(),
+});
+
+export const partnerStatusSchema = z.object({
+  status: z.enum(['pending', 'active', 'paused']),
+});

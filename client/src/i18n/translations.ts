@@ -30,7 +30,7 @@ const DICTIONARY: Record<Locale, TranslationDict> = {
       retreats: 'Team Retreats',
       events: 'Events',
       membership: 'Colive+',
-      trail: 'Kora Trail',
+      trail: 'Nomlyi Trail',
       join: 'Join',
     },
     hero: {
@@ -76,7 +76,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => {
     try {
-      const saved = localStorage.getItem('kora_locale');
+      const saved = localStorage.getItem('nomlyi_locale');
       return saved === 'hi' ? 'hi' : 'en';
     } catch {
       return 'en';
@@ -86,7 +86,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   function setLocale(loc: Locale) {
     setLocaleState(loc);
     try {
-      localStorage.setItem('kora_locale', loc);
+      localStorage.setItem('nomlyi_locale', loc);
       document.documentElement.lang = loc;
     } catch {
       // ignore storage errors

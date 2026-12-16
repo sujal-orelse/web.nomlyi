@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+﻿import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { BookOpen, Crown, HeartPulse, LogOut, Compass } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
+import { Input, Textarea } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { StatusBadge, Skeleton } from '@/components/ui/StatusAndCard';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/hooks/useAuth';
@@ -10,7 +11,7 @@ import { useSiteData } from '@/hooks/useSiteData';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { ApiError, apiRequest } from '@/lib/api';
 import { formatInr, formatReadableDate } from '@/lib/formatters';
-import type { BookingRequest } from '@/types/api';
+import type { BookingRequest, JournalEntry, NomlyiOneProfile } from '@/types/api';
 
 export function AccountBookingsPage({
   initialMode = 'login',
@@ -32,6 +33,11 @@ export function AccountBookingsPage({
 
   const [bookings, setBookings] = useState<BookingRequest[]>([]);
   const [loadingBookings, setLoadingBookings] = useState(false);
+  const [nomlyiOne, setNomlyiOne] = useState<NomlyiOneProfile | null>(null);
+  const [journalTitle, setJournalTitle] = useState('');
+  const [journalText, setJournalText] = useState('');
+  const [journalMood, setJournalMood] = useState<JournalEntry['mood']>('grounded');
+  const [savingJournal, setSavingJournal] = useState(false);
 
   useEffect(() => {
     setMode(initialMode);
@@ -41,14 +47,58 @@ export function AccountBookingsPage({
     if (!user) return;
     setLoadingBookings(true);
     try {
-      const list = await apiRequest<BookingRequest[]>('/account/bookings');
+      const [list, profile] = await Promise.all([
+        apiRequest<BookingRequest[]>('/account/bookings'),
+        apiRequest<NomlyiOneProfile>('/account/nomlyi-one').catch(() => null),
+      ]);
       setBookings(list);
+      setNomlyiOne(profile);
     } catch {
       setBookings([]);
     } finally {
       setLoadingBookings(false);
     }
   }, [user]);
+
+  async function handleAddJournal(e: FormEvent) {
+    e.preventDefault();
+    if (!journalTitle.trim() || !journalText.trim()) {
+      showToast('Please enter a title and reflection.', 'error');
+      return;
+    }
+    setSavingJournal(true);
+    try {
+      const created = await apiRequest<JournalEntry>('/account/journal', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: journalTitle.trim(),
+          reflection: journalText.trim(),
+          mood: journalMood,
+        }),
+      });
+      setNomlyiOne((prev) =>
+        prev
+          ? { ...prev, journalEntries: [created, ...prev.journalEntries] }
+          : {
+              assessments: [],
+              journalEntries: [created],
+              loyalty: {
+                tier: 'Nomlyi One Explorer',
+                staysCount: bookings.length,
+                memberDiscountPercent: 15,
+                nextReward: 'Complete 2 stays for Voyager perks',
+              },
+            }
+      );
+      setJournalTitle('');
+      setJournalText('');
+      showToast('Reflection saved to your private Nomlyi One journal.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Unable to save journal entry.', 'error');
+    } finally {
+      setSavingJournal(false);
+    }
+  }
 
   useEffect(() => {
     void loadBookings();
@@ -61,7 +111,7 @@ export function AccountBookingsPage({
     try {
       if (mode === 'login') {
         await login(email.trim(), password);
-        showToast('Signed in to your Kora account.');
+        showToast('Signed in to your Nomlyi account.');
       } else {
         await register({
           name: name.trim(),
@@ -101,7 +151,7 @@ export function AccountBookingsPage({
     return (
       <div className="max-w-md mx-auto px-4 py-14 space-y-6">
         <div className="space-y-2 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Member Portal
           </p>
           <h1 className="font-heading text-3xl font-bold text-ink-900">
@@ -112,7 +162,7 @@ export function AccountBookingsPage({
           </p>
         </div>
 
-        <div className="rounded-3xl border border-line bg-white p-7 space-y-5 shadow-xs">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-5 shadow-xs">
           <div className="grid grid-cols-2 gap-1 p-1 bg-cream-100 rounded-2xl">
             <button
               type="button"
@@ -121,7 +171,7 @@ export function AccountBookingsPage({
                 setAuthError(null);
               }}
               className={`py-2 text-xs font-semibold rounded-xl cursor-pointer ${
-                mode === 'login' ? 'bg-white text-ink-900 shadow-xs' : 'text-ink-700'
+                mode === 'login' ? 'bg-[var(--surface-raised)] text-ink-900 shadow-xs' : 'text-ink-700'
               }`}
             >
               Sign in
@@ -133,7 +183,7 @@ export function AccountBookingsPage({
                 setAuthError(null);
               }}
               className={`py-2 text-xs font-semibold rounded-xl cursor-pointer ${
-                mode === 'register' ? 'bg-white text-ink-900 shadow-xs' : 'text-ink-700'
+                mode === 'register' ? 'bg-[var(--surface-raised)] text-ink-900 shadow-xs' : 'text-ink-700'
               }`}
             >
               Create account
@@ -190,7 +240,7 @@ export function AccountBookingsPage({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Member Account
           </p>
           <h1 className="font-heading text-3xl font-bold text-ink-900">
@@ -215,7 +265,7 @@ export function AccountBookingsPage({
           <Skeleton className="h-28 w-full" />
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-white p-12 text-center space-y-3">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-12 text-center space-y-3">
           <h2 className="font-heading text-2xl font-bold text-ink-900">No stay requests yet</h2>
           <p className="text-sm text-ink-700 max-w-md mx-auto">
             Requests submitted using {user.email} appear here with real-time confirmation status.
@@ -235,7 +285,7 @@ export function AccountBookingsPage({
             return (
               <div
                 key={b.id}
-                className="rounded-3xl border border-line bg-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -245,7 +295,7 @@ export function AccountBookingsPage({
                     <StatusBadge status={b.status} />
                   </div>
                   <h2 className="font-heading text-xl font-bold text-ink-900">
-                    {room?.name || 'Coliving Room'} · {dest?.name || 'Kora House'}
+                    {room?.name || 'Coliving Room'} · {dest?.name || 'Nomlyi House'}
                   </h2>
                   <p className="text-xs text-ink-700 tabular-nums">
                     {formatReadableDate(b.checkInDate)} → {formatReadableDate(b.checkOutDate)} ·{' '}
@@ -284,6 +334,113 @@ export function AccountBookingsPage({
           })}
         </div>
       )}
+
+      {/* Nomlyi One Membership: Loyalty, Wellness Score & Private Journal */}
+      <section className="pt-4 border-t border-line space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-xs font-heading font-bold  text-plum flex items-center gap-1.5">
+              <Crown className="w-3.5 h-3.5 text-marigold" aria-hidden="true" />
+              <span>Nomlyi One Membership</span>
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-ink">
+              {nomlyiOne?.loyalty.tier || 'Nomlyi One Explorer'} · Private Journal &amp; Wellness Reflection
+            </h2>
+          </div>
+          <Link to="/trail">
+            <Button size="sm" variant="secondary">
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>Build repeat journey</span>
+            </Button>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs text-ink-500">Loyalty Benefit</p>
+            <p className="font-heading text-xl font-bold text-ink">
+              {nomlyiOne?.loyalty.memberDiscountPercent ?? 15}% Colive+ Savings
+            </p>
+            <p className="text-xs text-ink-700">{nomlyiOne?.loyalty.nextReward || 'Stackable on seasonal trails'}</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs text-ink-500">Latest Wellness Score</p>
+            <p className="font-heading text-xl font-bold text-palm tabular-nums">
+              {nomlyiOne?.assessments[0] ? `${nomlyiOne.assessments[0].wellnessScore}/100` : 'Not checked yet'}
+            </p>
+            <Link to="/wellness" className="text-xs font-semibold text-coral hover:underline inline-flex items-center gap-1">
+              <HeartPulse className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Run 60s Wellness Check</span>
+            </Link>
+          </div>
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs text-ink-500">Journal Reflections</p>
+            <p className="font-heading text-xl font-bold text-ink tabular-nums">
+              {nomlyiOne?.journalEntries.length ?? 0} entries
+            </p>
+            <p className="text-xs text-ink-700">Private to your Nomlyi One profile</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form onSubmit={handleAddJournal} className="lg:col-span-5 rounded-3xl border border-line bg-[var(--surface-raised)] p-6 space-y-4">
+            <p className="font-heading text-base font-bold text-ink flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-coral" aria-hidden="true" />
+              <span>Add Private Journal Reflection</span>
+            </p>
+            <Input
+              label="Entry Title"
+              placeholder="e.g. Week 2 in Bir — deep work & ridge walks"
+              value={journalTitle}
+              onChange={(e) => setJournalTitle(e.target.value)}
+              required
+            />
+            <Select
+              label="Current State"
+              value={journalMood}
+              onChange={(e) => setJournalMood(e.target.value as JournalEntry['mood'])}
+              options={[
+                { value: 'grounded', label: 'Grounded' },
+                { value: 'energized', label: 'Energized' },
+                { value: 'reflective', label: 'Reflective' },
+                { value: 'recharging', label: 'Recharging' },
+              ]}
+            />
+            <Textarea
+              label="Participation & Wellness Reflection"
+              rows={3}
+              placeholder="Capture how your stay, breathwork, or community supper felt..."
+              value={journalText}
+              onChange={(e) => setJournalText(e.target.value)}
+              required
+            />
+            <Button type="submit" loading={savingJournal} className="w-full">
+              Save Private Reflection
+            </Button>
+          </form>
+
+          <div className="lg:col-span-7 space-y-3">
+            {(nomlyiOne?.journalEntries || []).length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-line bg-cream-deep/40 p-8 text-center text-sm text-ink-700">
+                Your private stay &amp; wellness reflections will appear here.
+              </div>
+            ) : (
+              nomlyiOne?.journalEntries.map((entry) => (
+                <div key={entry.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-base font-bold text-ink">{entry.title}</h3>
+                    <span className="rounded-full bg-cream-deep px-2.5 py-0.5 text-[11px] font-heading font-semibold text-plum capitalize">
+                      {entry.mood}
+                    </span>
+                  </div>
+                  <p className="text-sm text-ink-700 leading-relaxed">{entry.reflection}</p>
+                  <p className="text-[11px] text-ink-500">{formatReadableDate(entry.createdAt)}</p>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

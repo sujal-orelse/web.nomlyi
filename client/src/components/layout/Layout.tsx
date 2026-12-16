@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUp } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Header } from './Header';
 import { Footer, StickyCtaBar, WhatsAppButton } from './Footer';
 import { BookingRequestDrawer } from '@/components/drawers/BookingRequestDrawer';
@@ -90,21 +89,11 @@ export function Layout({ children }: { children: ReactNode }) {
   const isAdmin = pathname.startsWith('/admin');
 
   const [scrollRatio, setScrollRatio] = useState(0);
-  const [showBackTop, setShowBackTop] = useState(false);
   const [pastHero, setPastHero] = useState(false);
-  const [cookieDelayElapsed, setCookieDelayElapsed] = useState(false);
-  const [cookieDismissed, setCookieDismissed] = useState(() => {
-    try {
-      return localStorage.getItem('kora_cookie_ok') === '1';
-    } catch {
-      return false;
-    }
-  });
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setShowBackTop(y > 560);
       setPastHero(y > 280);
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       setScrollRatio(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
@@ -113,22 +102,6 @@ export function Layout({ children }: { children: ReactNode }) {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, [pathname]);
-
-  // Appear as a slim bottom bar only after 4 seconds on the page
-  useEffect(() => {
-    if (cookieDismissed || isAdmin) return;
-    const timer = window.setTimeout(() => setCookieDelayElapsed(true), 4000);
-    return () => window.clearTimeout(timer);
-  }, [cookieDismissed, isAdmin]);
-
-  function acceptCookies() {
-    setCookieDismissed(true);
-    try {
-      localStorage.setItem('kora_cookie_ok', '1');
-    } catch {
-      // ignore storage errors
-    }
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-cream text-ink">
@@ -161,54 +134,6 @@ export function Layout({ children }: { children: ReactNode }) {
       {!isAdmin && <Footer />}
       {!isAdmin && <WhatsAppButton visible={pastHero} />}
       {!isAdmin && <StickyCtaBar />}
-
-      <AnimatePresence>
-        {!isAdmin && showBackTop && (
-          <motion.button
-            type="button"
-            initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: 10, scale: 0.9 }}
-            transition={{ duration: prefersReduced ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-            onClick={() => window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })}
-            aria-label="Back to top"
-            className="hidden md:inline-flex fixed bottom-[72px] right-5 z-30 items-center justify-center w-10 h-10 rounded-full bg-white text-ink border border-line shadow-md hover:bg-cream-deep transition-colors cursor-pointer"
-          >
-            <ArrowUp className="w-4 h-4" aria-hidden="true" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Compact floating cookie notice appears after scrolling past hero so booking controls stay unobstructed */}
-      <AnimatePresence>
-        {!isAdmin && !cookieDismissed && cookieDelayElapsed && pastHero && (
-          <motion.div
-            role="region"
-            aria-label="Cookie notice"
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: 16 }}
-            transition={{ duration: prefersReduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:block fixed bottom-5 left-5 max-w-md z-30 rounded-2xl border border-line bg-cream/95 backdrop-blur-md px-4 py-2.5 text-xs text-ink-700 shadow-lg"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <p className="leading-snug">
-                Session cookies keep stay requests active.{' '}
-                <Link to="/legal" className="underline text-ink font-semibold">
-                  Privacy
-                </Link>
-              </p>
-              <button
-                type="button"
-                onClick={acceptCookies}
-                className="shrink-0 rounded-lg bg-ink text-white px-3 py-1.5 font-semibold hover:bg-papaya-700 transition-colors cursor-pointer"
-              >
-                Got it
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <BookingRequestDrawer />
       <CoworkEnquiryDrawer />

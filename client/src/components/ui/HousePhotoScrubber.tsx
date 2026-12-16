@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+﻿import { useMemo, useState, type MouseEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Picture, type PictureProps } from '@/components/ui/Picture';
@@ -111,7 +111,7 @@ export function HousePhotoScrubber({
               <span
                 key={s + i}
                 className={`h-1 flex-1 rounded-full transition-colors duration-200 ${
-                  i === safeIdx ? 'bg-white shadow-xs' : 'bg-white/40'
+                  i === safeIdx ? 'bg-[var(--surface-raised)] shadow-xs' : 'bg-[var(--surface-raised)]/40'
                 }`}
               />
             ))}

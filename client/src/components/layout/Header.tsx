@@ -2,56 +2,52 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X, Wifi, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { KoraLogo } from '@/graphics/KoraLogo';
+import { NomlyiLogo } from '@/graphics/NomlyiLogo';
 import { Button } from '@/components/ui/Button';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { useSiteData } from '@/hooks/useSiteData';
+import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/i18n/translations';
 import { formatInr } from '@/lib/formatters';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export function Header() {
   const { pathname } = useLocation();
   const prefersReduced = useReducedMotion();
   const { data } = useSiteData();
+  const { themeMeta } = useTheme();
   const { openNewsletter, openBooking } = useDrawers();
   const { t } = useLanguage();
 
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [destOpen, setDestOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const destRef = useRef<HTMLDivElement | null>(null);
-  const lastScrollY = useRef(0);
 
   const isHome = pathname === '/';
   const solidHeader = !isHome || scrolled || mobileOpen;
   const destinations = data?.destinations || [];
 
+  const logoVariant = !solidHeader
+    ? 'white'
+    : themeMeta.mode === 'dark'
+    ? 'white'
+    : 'color';
+
   useEffect(() => {
     const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 40);
-      if (!destOpen && !mobileOpen) {
-        if (currentY > 180 && currentY > lastScrollY.current + 8) {
-          setHidden(true);
-        } else if (currentY < lastScrollY.current - 6 || currentY <= 80) {
-          setHidden(false);
-        }
-      }
-      lastScrollY.current = currentY;
+      setScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [destOpen, mobileOpen]);
+  }, []);
 
   useEffect(() => {
     setDestOpen(false);
     setMobileOpen(false);
-    setHidden(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -84,205 +80,200 @@ export function Header() {
   }, [mobileOpen]);
 
   const linkColor = solidHeader
-    ? 'text-ink hover:text-papaya-700'
-    : 'text-white/95 hover:text-marigold';
+    ? 'text-[var(--ink)] hover:text-[var(--accent)]'
+    : 'text-white/95 hover:text-white';
 
   const navLinks = [
+    { to: '/wellness', label: 'Wellness' },
+    { to: '/colive', label: 'Colive+' },
     { to: '/cowork', label: t.nav.cowork },
-    { to: '/team-retreats', label: t.nav.retreats },
-    { to: '/events', label: t.nav.events },
-    { to: '/trail', label: t.nav.trail },
-    { to: '/membership', label: t.nav.membership },
+    { to: '/events', label: 'Community' },
+    { to: '/membership', label: 'Nomlyi One' },
+    { to: '/ecosystem', label: 'Ecosystem' },
   ];
 
   return (
     <>
-    <header
-      className={`fixed top-0 inset-x-0 ${mobileOpen ? 'z-[60]' : 'z-40'} transition-[transform,background-color,border-color,color,box-shadow] duration-300 ease-out ${
-        hidden && !mobileOpen && !destOpen ? '-translate-y-full' : 'translate-y-0'
-      } ${
-        solidHeader
-          ? 'bg-cream/95 backdrop-blur-md border-b border-line text-ink shadow-xs'
-          : 'bg-gradient-to-b from-ink/65 to-transparent text-white'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 lg:h-[72px] flex items-center justify-between gap-4">
-        {/* Zone 1: Brand lockup */}
-        <Link
-          to="/"
-          aria-label="nomlyi Intentional Living home"
-          className="flex items-center whitespace-nowrap shrink-0 rounded-lg py-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-lagoon"
-        >
-          <KoraLogo variant={solidHeader ? 'color' : 'white'} className="h-11 lg:h-14 w-auto" />
-        </Link>
+      <header
+        className={`fixed top-0 inset-x-0 ${mobileOpen ? 'z-[60]' : 'z-40'} transition-[background-color,border-color,color] duration-300 ease-[var(--ease-out)] ${
+          solidHeader
+            ? 'bg-[var(--glass-bg)] backdrop-blur-md border-b border-[var(--border-hairline)] text-[var(--ink)]'
+            : 'bg-gradient-to-b from-black/55 to-transparent text-white'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+          <Link
+            to="/"
+            aria-label="Nomlyi Intentional Living home"
+            className="flex items-center whitespace-nowrap shrink-0 rounded-lg py-1"
+          >
+            <NomlyiLogo variant={logoVariant} className="h-11 lg:h-12 w-auto" />
+          </Link>
 
-        {/* Zone 2: Single-line navigation (1024px+ so tablets never crowd links) */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium"
-        >
-          <div ref={destRef} className="relative">
-            <button
-              type="button"
-              aria-expanded={destOpen}
-              onClick={() => setDestOpen((v) => !v)}
-              className={`relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer py-1.5 ${linkColor}`}
-            >
-              <span>{t.nav.destinations}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ease-out ${
-                  destOpen ? 'rotate-180' : ''
-                }`}
-                aria-hidden="true"
-              />
-              {pathname.startsWith('/destinations') && (
-                <motion.span
-                  layoutId={prefersReduced ? undefined : 'header-nav-indicator'}
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
-                    solidHeader ? 'bg-papaya' : 'bg-marigold'
-                  }`}
-                />
-              )}
-            </button>
-
-            <AnimatePresence>
-              {destOpen && (
-                <motion.div
-                  initial={prefersReduced ? false : { opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: prefersReduced ? 0 : 0.22, ease: EASE_OUT_EXPO }}
-                  className="absolute left-0 top-full mt-3 w-[410px] rounded-2xl border border-line bg-white text-ink shadow-2xl p-3 z-50 origin-top-left"
-                >
-                  <div className="px-2.5 py-2 flex items-center justify-between border-b border-line mb-2">
-                    <span className="text-xs font-semibold text-ink-500 uppercase tracking-wider">
-                      Our Houses
-                    </span>
-                    <Link
-                      to="/destinations"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-papaya-700 hover:underline whitespace-nowrap"
-                    >
-                      <span>Explore map & all houses</span>
-                      <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                    </Link>
-                  </div>
-                  <div className="space-y-1.5">
-                    {destinations.map((dest) => (
-                      <Link
-                        key={dest.id}
-                        to={`/destinations/${dest.slug}`}
-                        className="group flex items-center gap-3 rounded-xl p-2 hover:bg-cream-deep/60 transition-colors duration-200"
-                      >
-                        <div className="w-14 h-12 rounded-lg overflow-hidden shrink-0">
-                          <SafeImage
-                            src={dest.heroImage}
-                            alt={dest.name}
-                            className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="font-heading text-sm font-semibold text-ink truncate group-hover:text-papaya-700 transition-colors">
-                              {dest.name}
-                            </p>
-                            <span className="inline-flex items-center gap-1 text-[11px] font-heading font-semibold text-palm shrink-0 tabular-nums">
-                              <Wifi className="w-3 h-3" aria-hidden="true" />
-                              {dest.wifiMbps}M
-                            </span>
-                          </div>
-                          <p className="text-xs text-ink-700 truncate tabular-nums">
-                            {dest.region} · From {formatInr(dest.nightlyFromInr || Math.round(dest.monthlyFromInr / 28))}/night
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="mt-2 pt-2 border-t border-line px-2 flex items-center justify-between text-xs">
-                    <Link to="/colive" className="font-medium text-ink-700 hover:text-papaya-700 whitespace-nowrap">
-                      Compare all rooms
-                    </Link>
-                    <Link to="/trail" className="font-semibold text-papaya-700 hover:underline whitespace-nowrap">
-                      Build Kora Trail →
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {navLinks.map((item) => {
-            const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`relative py-1.5 whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                  active ? '' : 'link-draw'
-                } ${linkColor}`}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium"
+          >
+            <div ref={destRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={destOpen}
+                onClick={() => setDestOpen((v) => !v)}
+                className={`relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer py-1.5 ${linkColor}`}
               >
-                <span>{item.label}</span>
-                {active && (
+                <span>{t.nav.destinations}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ease-[var(--ease-out)] ${
+                    destOpen ? 'rotate-180' : ''
+                  }`}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                {pathname.startsWith('/destinations') && (
                   <motion.span
                     layoutId={prefersReduced ? undefined : 'header-nav-indicator'}
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
-                      solidHeader ? 'bg-papaya' : 'bg-marigold'
+                      solidHeader ? 'bg-[var(--accent)]' : 'bg-[var(--surface-raised)]'
                     }`}
                   />
                 )}
+              </button>
+
+              <AnimatePresence>
+                {destOpen && (
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, transform: 'translateY(8px) scale(0.98)' }}
+                    animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
+                    exit={prefersReduced ? undefined : { opacity: 0, transform: 'translateY(6px) scale(0.98)' }}
+                    transition={{ duration: prefersReduced ? 0 : 0.2, ease: EASE_OUT }}
+                    style={{ transformOrigin: 'top left' }}
+                    className="absolute left-0 top-full mt-3 w-[400px] rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-raised)] text-[var(--ink)] shadow-[var(--shadow-elevated)] p-3 z-50"
+                  >
+                    <div className="px-2.5 py-2 flex items-center justify-between border-b border-[var(--border-hairline)] mb-2">
+                      <span className="text-xs font-medium text-[var(--ink-subtle)]">
+                        Our houses
+                      </span>
+                      <Link
+                        to="/destinations"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline whitespace-nowrap"
+                      >
+                        <span>Explore all houses</span>
+                        <ArrowRight className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
+                      </Link>
+                    </div>
+                    <div className="space-y-1">
+                      {destinations.map((dest) => (
+                        <Link
+                          key={dest.id}
+                          to={`/destinations/${dest.slug}`}
+                          className="group flex items-center gap-3 rounded-xl p-2 hover:bg-[var(--surface)] transition-colors duration-150"
+                        >
+                          <div className="w-14 h-12 rounded-lg overflow-hidden shrink-0">
+                            <SafeImage
+                              src={dest.heroImage}
+                              alt={dest.name}
+                              className="w-full h-full object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-105"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="font-heading text-sm font-medium text-[var(--ink)] truncate group-hover:text-[var(--accent)] transition-colors">
+                                {dest.name}
+                              </p>
+                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] shrink-0 tabular-nums">
+                                <Wifi className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
+                                {dest.wifiMbps} Mbps
+                              </span>
+                            </div>
+                            <p className="text-xs text-[var(--ink-subtle)] truncate tabular-nums">
+                              {dest.region} — from {formatInr(dest.nightlyFromInr || Math.round(dest.monthlyFromInr / 28))}/night
+                            </p>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="mt-2 pt-2 border-t border-[var(--border-hairline)] px-2 flex items-center justify-between text-xs">
+                      <Link to="/colive" className="font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] whitespace-nowrap">
+                        Compare all rooms
+                      </Link>
+                      <Link to="/plan-with-nomi" className="font-medium text-[var(--accent)] hover:underline whitespace-nowrap">
+                        Plan with Nomi
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {navLinks.map((item) => {
+              const active = pathname === item.to || pathname.startsWith(`${item.to}/`);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`relative py-1.5 whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                    active ? '' : 'link-draw'
+                  } ${linkColor}`}
+                >
+                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : 'header-nav-indicator'}
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full ${
+                        solidHeader ? 'bg-[var(--accent)]' : 'bg-[var(--surface-raised)]'
+                      }`}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden lg:block">
+              <Link to="/join">
+                <Button
+                  size="sm"
+                  magnetic
+                  variant={solidHeader ? 'primary' : 'secondary'}
+                >
+                  {t.nav.join}
+                </Button>
               </Link>
-            );
-          })}
-        </nav>
-
-        {/* Zone 3: Primary CTA + mobile/tablet menu trigger */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div className="hidden lg:block">
-            <Button
-              size="sm"
-              magnetic
-              variant={solidHeader ? 'primary' : 'secondary'}
-              onClick={openNewsletter}
+            </div>
+            <button
+              type="button"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((v) => !v)}
+              className={`lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl transition-colors duration-200 cursor-pointer ${
+                solidHeader
+                  ? 'text-[var(--ink)] hover:bg-[var(--surface)]'
+                  : 'text-white hover:bg-[var(--surface-raised)]/15'
+              }`}
             >
-              {t.nav.join}
-            </Button>
+              {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
+            </button>
           </div>
-          <button
-            type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl transition-colors duration-200 cursor-pointer ${
-              solidHeader ? 'text-ink hover:bg-cream-deep' : 'text-white hover:bg-white/15'
-            }`}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
-      </div>
-    </header>
+      </header>
 
-      {/* Full-screen animated mobile & tablet menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: prefersReduced ? 0 : 0.24, ease: EASE_OUT_EXPO }}
-            className="lg:hidden fixed inset-x-0 top-14 bottom-0 bg-cream text-ink z-[59] flex flex-col justify-between overflow-y-auto border-t border-line"
+            initial={prefersReduced ? false : { opacity: 0, transform: 'translateY(-10px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            exit={prefersReduced ? undefined : { opacity: 0, transform: 'translateY(-10px)' }}
+            transition={{ duration: prefersReduced ? 0 : 0.22, ease: EASE_OUT }}
+            className="lg:hidden fixed inset-x-0 top-16 bottom-0 bg-[var(--bg)] text-[var(--ink)] z-[59] flex flex-col justify-between overflow-y-auto border-t border-[var(--border-hairline)]"
           >
             <div className="p-5 space-y-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
-                  Destinations
-                </p>
-                <Link
-                  to="/destinations"
-                  className="text-xs font-semibold text-papaya-700 hover:underline"
-                >
-                  All houses →
+                <p className="text-xs font-medium text-[var(--ink-subtle)]">Destinations</p>
+                <Link to="/destinations" className="text-xs font-medium text-[var(--accent)] hover:underline">
+                  All houses
                 </Link>
               </div>
               <div className="space-y-2">
@@ -290,7 +281,7 @@ export function Header() {
                   <Link
                     key={dest.id}
                     to={`/destinations/${dest.slug}`}
-                    className="flex items-center gap-3 rounded-xl border border-line bg-white p-2.5 hover:bg-cream-deep/40 transition-colors"
+                    className="flex items-center gap-3 rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-raised)] p-2.5 hover:bg-[var(--surface)] transition-colors"
                   >
                     <SafeImage
                       src={dest.heroImage}
@@ -298,31 +289,34 @@ export function Header() {
                       className="w-11 h-11 rounded-lg object-cover shrink-0"
                     />
                     <div>
-                      <p className="font-heading text-sm font-semibold text-ink">{dest.name}</p>
-                      <p className="text-xs text-ink-700">{dest.region}</p>
+                      <p className="font-heading text-sm font-medium text-[var(--ink)]">{dest.name}</p>
+                      <p className="text-xs text-[var(--ink-muted)]">{dest.region}</p>
                     </div>
                   </Link>
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 gap-1 border-t border-line pt-4">
+              <div className="grid grid-cols-1 gap-1 border-t border-[var(--border-hairline)] pt-4">
                 {[
-                  { to: '/trail', label: 'Kora Trail Builder' },
+                  { to: '/wellness', label: 'Wellness & Nomi AI' },
+                  { to: '/plan-with-nomi', label: 'Plan with Nomi' },
+                  { to: '/trail', label: 'Nomlyi Trail Builder' },
                   { to: '/colive', label: 'Coliving Rooms' },
                   { to: '/cowork', label: 'Coworking Studios' },
                   { to: '/deals', label: 'Extended Residencies' },
                   { to: '/team-retreats', label: 'Team Retreats' },
                   { to: '/events', label: 'Community Events' },
-                  { to: '/membership', label: 'Colive+ Membership' },
+                  { to: '/membership', label: 'Nomlyi One Membership' },
+                  { to: '/ecosystem', label: 'Ecosystem & Partners' },
+                  { to: '/business-ops', label: 'Business Ops' },
                   { to: '/the-post', label: 'The Post Journal' },
-                  { to: '/brand', label: 'Brand Kit' },
                   { to: '/account/bookings', label: 'My Bookings' },
                   { to: '/admin', label: 'House Admin' },
                 ].map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
-                    className="py-2.5 px-2 text-base font-medium text-ink hover:text-papaya-700 border-b border-line/60 transition-colors"
+                    className="py-2.5 px-2 text-base font-medium text-[var(--ink)] hover:text-[var(--accent)] border-b border-[var(--border-hairline)] transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -330,7 +324,7 @@ export function Header() {
               </div>
             </div>
 
-            <div className="p-5 border-t border-line bg-white flex gap-3">
+            <div className="p-5 border-t border-[var(--border-hairline)] bg-[var(--surface-raised)] flex gap-3">
               <Button
                 className="flex-1"
                 onClick={() => {
@@ -340,15 +334,11 @@ export function Header() {
               >
                 Book a stay
               </Button>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openNewsletter();
-                }}
-              >
-                {t.nav.join}
-              </Button>
+              <Link to="/join" onClick={() => setMobileOpen(false)}>
+                <Button variant="secondary">
+                  {t.nav.join}
+                </Button>
+              </Link>
             </div>
           </motion.div>
         )}
@@ -356,4 +346,3 @@ export function Header() {
     </>
   );
 }
-

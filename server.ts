@@ -9,6 +9,12 @@ async function startServer() {
   const app = createApiApp();
 
   if (env.NODE_ENV !== 'production') {
+    app.use((_req, res, next) => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      next();
+    });
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
@@ -30,8 +36,8 @@ async function startServer() {
     });
   }
 
-  app.listen(env.PORT, '0.0.0.0', () => {
-    console.log(`Kora Living server running on http://0.0.0.0:${env.PORT}`);
+  app.listen(env.PORT, () => {
+    console.log(`Nomlyi server running on http://localhost:${env.PORT}/`);
   });
 }
 

@@ -337,7 +337,7 @@ export const CURATED_TRAIL_ROUTES: readonly CuratedTrailPreset[] = [
     id: 'three-house-circuit',
     title: 'Full Three-House Circuit',
     seasonWindow: 'Year-round · 42 nights',
-    summary: 'Experience all three signature Kora architectures under one pass with 20% stay + Colive+ stacking.',
+    summary: 'Experience all three signature Nomlyi architectures under one pass with 20% stay + Colive+ stacking.',
     image: '/media/kerala/cliff.jpg',
     biome: 'kerala',
     legs: [

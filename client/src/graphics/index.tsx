@@ -209,7 +209,7 @@ export function RouteLine({ className = 'w-full h-16' }: { className?: string })
         strokeWidth="3"
         strokeDasharray="7 7"
         strokeLinecap="round"
-        className="kora-route-path"
+        className="nomlyi-route-path"
       />
       <circle cx="18" cy="32" r="6" fill="#0F2A2E" />
       <circle cx="210" cy="30" r="6" fill="#00A6A6" />

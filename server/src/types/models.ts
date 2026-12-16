@@ -248,6 +248,55 @@ export interface NewsletterSubscriber {
   createdAt: string;
 }
 
+export type WellnessGoal = 'reset' | 'deep-work' | 'community';
+
+export interface WellnessAssessment {
+  id: string;
+  userId?: string;
+  email?: string;
+  energy: number;
+  focus: number;
+  burnoutRisk: number;
+  goal: WellnessGoal;
+  wellnessScore: number;
+  recommendedHouse: string;
+  plan: string;
+  cadence: string;
+  createdAt: string;
+}
+
+export interface JournalEntry {
+  id: string;
+  userId: string;
+  title: string;
+  reflection: string;
+  mood: 'grounded' | 'energized' | 'reflective' | 'recharging';
+  houseOrEvent?: string;
+  createdAt: string;
+}
+
+export type PartnerCategory =
+  | 'Partner Property'
+  | 'Wellness Provider'
+  | 'Experience Partner'
+  | 'Cafe / Coworking Space'
+  | 'Corporate / Team Partner';
+
+export interface PartnerApplication {
+  id: string;
+  reference: string;
+  organizationName: string;
+  category: PartnerCategory;
+  contactName: string;
+  contactEmail: string;
+  location: string;
+  wellnessOfferings: string[];
+  notes?: string;
+  status: 'pending' | 'active' | 'paused';
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface SiteSettings {
   brandName: string;
   heroPriceLabel: string;
@@ -284,5 +333,8 @@ export interface DatabaseSchema {
   coworkEnquiries: CoworkEnquiry[];
   retreatLeads: RetreatLead[];
   subscribers: NewsletterSubscriber[];
+  wellnessAssessments?: WellnessAssessment[];
+  journalEntries?: JournalEntry[];
+  partnerApplications?: PartnerApplication[];
   settings: SiteSettings;
 }

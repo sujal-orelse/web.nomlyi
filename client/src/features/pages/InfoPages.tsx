@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+﻿import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Search, Wifi, Coffee, Compass, Sun as SunIcon } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -21,22 +21,22 @@ import { useToast } from '@/components/ui/Toast';
 import { useSiteData } from '@/hooks/useSiteData';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { apiRequest } from '@/lib/api';
-import { KoraLogo } from '@/graphics/KoraLogo';
+import { NomlyiLogo } from '@/graphics/NomlyiLogo';
 
 export function AboutPage() {
   const { openBooking } = useDrawers();
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
       <div className="space-y-4">
-        <KoraLogo variant="color" animateOnMount={false} className="h-20 w-auto mb-2" />
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
-          About Kora Living
+        <NomlyiLogo variant="color" animateOnMount={false} className="h-20 w-auto mb-2" />
+        <p className="text-xs font-semibold  text-[var(--accent)]">
+          About Nomlyi
         </p>
         <h1 className="font-heading text-4xl font-bold text-ink">
           Designed against hustle hotels and noisy cafés.
         </h1>
         <p className="text-base text-ink-700 leading-relaxed">
-          We started Kora Living because remote work promised geographic freedom, yet most stays forced an impossible trade-off between unreliable villa Wi-Fi and sterile city business hotels.
+          We started Nomlyi because remote work promised geographic freedom, yet most stays forced an impossible trade-off between unreliable villa Wi-Fi and sterile city business hotels.
         </p>
         <p className="text-base text-ink-700 leading-relaxed">
           Each house is restored with local craftspeople—lime plaster in Goa, river stone and cedar in Himachal, laterite and terrazzo in Kerala—paired with enterprise-grade dual fiber, acoustic call pods, and unhurried shared meals.
@@ -94,7 +94,7 @@ export function FaqsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">FAQs</p>
+        <p className="text-xs font-semibold  text-[var(--accent)]">FAQs</p>
         <h1 className="font-heading text-4xl font-bold text-ink">Common questions</h1>
       </div>
 
@@ -109,7 +109,7 @@ export function FaqsPage() {
           aria-label="Search FAQs"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="h-11 w-full rounded-xl border border-line bg-white pl-10 pr-4 text-sm text-ink placeholder:text-ink-500"
+          className="h-11 w-full rounded-xl border border-line bg-[var(--surface-raised)] pl-10 pr-4 text-sm text-ink placeholder:text-ink-500"
         />
       </div>
 
@@ -169,14 +169,14 @@ export function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
       <div className="md:col-span-5 space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">Concierge</p>
+        <p className="text-xs font-semibold  text-[var(--accent)]">Concierge</p>
         <h1 className="font-heading text-4xl font-bold text-ink">Get in touch</h1>
         <p className="text-sm text-ink-700 leading-relaxed">
           Questions about custom long stays, team buyouts, or monitor setups? Write to us anytime.
         </p>
         <div className="text-sm space-y-1 pt-2">
           <p className="font-semibold text-ink">
-            {data?.settings.contactEmail || 'concierge@koraliving.in'}
+            {data?.settings.contactEmail || 'concierge@nomlyi.in'}
           </p>
           <p className="text-ink-500 font-heading text-xs tabular-nums">
             {data?.settings.whatsappNumber || '+91 98200 45120'}
@@ -184,7 +184,7 @@ export function ContactPage() {
         </div>
       </div>
 
-      <div className="md:col-span-7 rounded-3xl border border-line bg-white p-7">
+      <div className="md:col-span-7 rounded-3xl border border-line bg-[var(--surface-raised)] p-7">
         {sent ? (
           <div className="space-y-3 py-6">
             <h2 className="font-heading text-2xl font-bold text-ink">Thank you, {name}.</h2>
@@ -220,12 +220,12 @@ export function LegalPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+        <p className="text-xs font-semibold  text-[var(--accent)]">
           House Guidelines & Privacy
         </p>
         <h1 className="font-heading text-4xl font-bold text-ink">Legal & House Rules</h1>
       </div>
-      <div className="rounded-3xl border border-line bg-white p-7 space-y-5 text-sm text-ink-700 leading-relaxed">
+      <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-5 text-sm text-ink-700 leading-relaxed">
         <div>
           <h2 className="font-heading text-lg font-bold text-ink mb-1">1. Stay Requests & Confirmation</h2>
           <p>
@@ -255,11 +255,11 @@ export function StyleguidePage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Design System · Tropical Modernism v3
           </p>
           <h1 className="font-heading text-4xl font-bold text-ink">
-            Kora Living Tokens, Graphics & UI Kit
+            Nomlyi Tokens, Graphics & UI Kit
           </h1>
         </div>
         <Link to="/brand">
@@ -303,9 +303,9 @@ export function StyleguidePage() {
         <h2 className="font-heading text-2xl font-bold text-ink">
           Typography · Outfit & Inter (Tabular Numerals)
         </h2>
-        <div className="rounded-3xl border border-line bg-white p-7 space-y-5">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+            <p className="text-xs font-semibold  text-ink-500">
               Display H1 · Outfit Bold
             </p>
             <p className="font-heading text-4xl sm:text-5xl font-bold text-ink mt-1">
@@ -313,7 +313,7 @@ export function StyleguidePage() {
             </p>
           </div>
           <div className="border-t border-line pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+            <p className="text-xs font-semibold  text-ink-500">
               Numeric Alignment · Outfit Tabular Nums
             </p>
             <p className="font-heading text-2xl font-bold text-ink tabular-nums mt-1">
@@ -321,7 +321,7 @@ export function StyleguidePage() {
             </p>
           </div>
           <div className="border-t border-line pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+            <p className="text-xs font-semibold  text-ink-500">
               Body Copy · Inter Regular
             </p>
             <p className="text-base text-ink-700 leading-relaxed max-w-2xl mt-1">
@@ -388,14 +388,14 @@ export function NotFoundPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-6">
       <div className="mx-auto flex justify-center">
-        <KoraLogo variant="color" animateOnMount={false} className="h-28 w-auto" />
+        <NomlyiLogo variant="color" animateOnMount={false} className="h-28 w-auto" />
       </div>
-      <p className="font-heading text-xs font-bold uppercase tracking-widest text-papaya-700">404</p>
+      <p className="font-heading text-xs font-bold  text-[var(--accent)]">404</p>
       <h1 className="font-heading text-4xl font-bold text-ink">
         This trail doesn’t lead to a house.
       </h1>
       <p className="text-sm text-ink-700 max-w-md mx-auto">
-        Head back to the Kora Living home courtyard or browse open rooms across Goa, Himachal, and Kerala.
+        Head back to the Nomlyi home courtyard or browse open rooms across Goa, Himachal, and Kerala.
       </p>
       <div className="flex justify-center gap-3">
         <Link to="/">

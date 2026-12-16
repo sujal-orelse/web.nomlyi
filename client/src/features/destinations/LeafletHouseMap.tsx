@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
@@ -10,7 +10,7 @@ import type { Destination } from '@/types/api';
 
 function createHouseIcon(label: string, color: string, selected: boolean) {
   return L.divIcon({
-    className: 'kora-leaflet-pin',
+    className: 'nomlyi-leaflet-pin',
     html: `<div style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9999px;background:${
       selected ? color : '#0F2A2E'
     };color:${
@@ -38,7 +38,7 @@ export function LeafletHouseMap({
   );
 
   return (
-    <div className="rounded-3xl border border-line bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+    <div className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
       <div className="lg:col-span-7 min-h-[380px] relative">
         <MapContainer
           center={[20.5, 76.2]}
@@ -73,7 +73,7 @@ export function LeafletHouseMap({
                     <p className="text-ink-700">{dest.wifiMbps} Mbps fiber</p>
                     <Link
                       to={`/destinations/${dest.slug}`}
-                      className="font-semibold text-papaya-700 underline"
+                      className="font-semibold text-[var(--accent)] underline"
                     >
                       Open house →
                     </Link>
@@ -86,7 +86,7 @@ export function LeafletHouseMap({
       </div>
 
       {/* Selected House Details Side Card */}
-      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5 bg-white">
+      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5 bg-[var(--surface-raised)]">
         {activeDest ? (
           <>
             <div className="space-y-4">

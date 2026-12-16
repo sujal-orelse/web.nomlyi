@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { Blob } from '@/graphics';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
 import { BookingWidget } from '@/components/home/BookingWidget';
-import { KoraTrailBuilder } from '@/components/features/KoraTrailBuilder';
+import { NomlyiTrailBuilder } from '@/components/features/NomlyiTrailBuilder';
+import { TestimonialsGrid } from '@/components/features/TestimonialsGrid';
+import { ExperienceJourneyBand } from '@/components/features/ExperienceJourneyBand';
 import { useSiteData } from '@/hooks/useSiteData';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { HeroVideo } from './HeroVideo';
@@ -13,16 +14,13 @@ import {
   DestinationsCarouselSection,
   EventsPreviewBand,
   FinalCtaSection,
-  FirstTimerAccordionSection,
   IncludedAndRateMatrixSection,
-  Marquee,
   MembershipHomeSection,
-  OperationalStrip,
-  PillarsBandSection,
   PostsPreviewSection,
   StayCalculatorSection,
-  StoriesCarouselSection,
 } from './HomeSections';
+
+const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export function HomePage() {
   const prefersReduced = useReducedMotion();
@@ -32,90 +30,127 @@ export function HomePage() {
   const destinations = data?.destinations || [];
   const rooms = data?.roomTypes || [];
   const events = data?.events || [];
-  const stories = data?.stories || [];
   const posts = (data?.posts || []).slice(0, 3);
   const settings = data?.settings;
 
-  const marqueeItems =
-    destinations.length > 0
-      ? [
-          ...destinations.map((d) => d.name),
-          'Dhauladhar Cedar Studio',
-          'Konkan Courtyard',
-          'South Cliff Pavilion',
-        ]
-      : ['Anjuna, Goa', 'Bir, Himachal', 'Varkala, Kerala'];
-
   return (
-    <div>
-      {/* 1. Full-bleed Looping Video / Geometric Hero */}
+    <div className="bg-[var(--bg)] text-[var(--ink)]">
+      {/* Chapter 1: Scene Hero + Anchored Quick-Book Bar */}
       <HeroVideo />
-
-      {/* 2. Overlapping BookingWidget */}
-      <section className="relative z-20 -mt-10 md:-mt-14 px-4 sm:px-6 lg:px-8 mb-8">
+      <section className="relative z-20 -mt-10 md:-mt-12 px-4 sm:px-6 lg:px-8 mb-6">
         <BookingWidget />
       </section>
 
-      {/* 3. Destination Names Marquee */}
-      <Marquee items={marqueeItems} />
+      {/* Chapter 2: 8-Step Experience Journey & 4 Core Platform Pillars */}
+      <ExperienceJourneyBand />
 
-      {/* 4. Honest Operational Pillars + Scrubbing Mission Statement */}
-      <OperationalStrip settings={settings} />
-
-      {/* 5. How It Works + (01) (02) (03) Numbered Pillars on Marigold Color-Block Band */}
-      <PillarsBandSection />
-
-      {/* 6. Destinations Arch Cards + Coordinates + RouteLine */}
+      {/* Chapter 3: Houses & Spaces */}
       <DestinationsCarouselSection
         destinations={destinations}
         rooms={rooms}
         loading={loading}
       />
 
-      {/* 7. Kora Trail Multi-House Sequencer */}
-      <section id="trail" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <KoraTrailBuilder compact />
+      {/* Chapter 4: Plan with Nomi & Hairline Trail Diagram */}
+      <section id="trail" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
+            <p className="text-sm font-medium text-[var(--accent)]">Plan with Nomi</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
+              Connect coast, mountains, and cliff in one stay
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 self-start">
+            <Link
+              to="/plan-with-nomi"
+              className="text-sm font-heading font-semibold text-[var(--accent)] hover:underline"
+            >
+              Open Plan with Nomi form →
+            </Link>
+            <Link
+              to="/wellness"
+              className="text-sm font-heading font-medium text-ink-700 hover:text-[var(--accent)] hover:underline"
+            >
+              Run 60s wellness check
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              stop: 'Stop 01 · Coast',
+              title: 'Anjuna Courtyard, Goa',
+              detail: 'Laterite courtyards, morning surf & 300 Mbps dual-fiber studios',
+              image: '/media/hero/goa-courtyard.jpg',
+              to: '/destinations/anjuna-goa',
+            },
+            {
+              stop: 'Stop 02 · Mountains',
+              title: 'Bir & Dharamkot, Himachal',
+              detail: 'Cedar-ridge domes, tree houses & mountain-view acoustic desks',
+              image: '/media/loghuts/hero-loghuts.jpg',
+              to: '/destinations/dharamkot-dharamshala',
+            },
+            {
+              stop: 'Stop 03 · Cliff',
+              title: 'Varkala Cliff, Kerala',
+              detail: 'Ocean-breeze terraces, Ayurveda rituals & sunset community tables',
+              image: '/media/kerala/cliff.jpg',
+              to: '/destinations/varkala-kerala',
+            },
+          ].map((item) => (
+            <Link
+              key={item.stop}
+              to={item.to}
+              className="group rounded-2xl border border-line bg-[var(--surface-raised)] overflow-hidden hover:border-ink/30 transition-colors"
+            >
+              <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div className="p-4 space-y-1">
+                <p className="text-xs font-semibold text-[var(--accent)]">{item.stop}</p>
+                <h3 className="font-heading text-base font-bold text-ink group-hover:text-[var(--accent)] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-ink-700 leading-relaxed">{item.detail}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <NomlyiTrailBuilder compact />
       </section>
 
-      {/* 8. A Day at Kora (Sky Shift + Arcing Sun + Crossfading Scenes) */}
+      {/* Chapter 5: A Day at Nomlyi (Stay · Work · Unwind) */}
       <DayInTheLifeSection />
 
-      {/* 9. Restyled Stay Longer Calculator */}
+      {/* Chapter 6: Transparent Stays & Calculator */}
       <StayCalculatorSection destinations={destinations} />
-
-      {/* 10. Included vs Not Included + Transparent Rate Matrix */}
       <IncludedAndRateMatrixSection rooms={rooms} />
 
-      {/* 11. Colive+ Membership Grid + Stamp */}
+      {/* Chapter 7: Community, Team Retreats & Nomlyi One */}
       <MembershipHomeSection settings={settings} />
-
-      {/* 12. First Time in Coliving Accordion */}
-      <FirstTimerAccordionSection />
-
-      {/* 13. Full-Bleed Hibiscus Events Preview Band */}
       <EventsPreviewBand events={events} destinations={destinations} />
 
-      {/* 14. Full-Bleed Indigo Night Team Retreats Band */}
-      <section className="relative overflow-hidden bg-indigo-night text-white">
-        <Blob
-          variant="lagoon"
-          className="hidden sm:block absolute -left-24 -bottom-24 w-80 h-72 opacity-40"
-        />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--surface)] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReduced ? false : { opacity: 0, transform: 'translateY(16px)' }}
+            whileInView={{ opacity: 1, transform: 'translateY(0px)' }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: prefersReduced ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-center space-y-5"
+            transition={{ duration: prefersReduced ? 0 : 0.45, ease: EASE_OUT }}
+            className="lg:col-span-6 space-y-4"
           >
-            <p className="text-xs font-semibold uppercase tracking-wider text-marigold">
-              For distributed teams
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold leading-tight">
-              Full-house buyouts built for deep strategy sprints.
+            <p className="text-sm font-medium text-[var(--accent)]">For distributed teams</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold leading-tight text-[var(--ink)]">
+              Full-house buyouts built for deep strategy sprints
             </h2>
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed max-w-lg">
               Host 8 to 32 teammates in Goa or Himachal with dedicated workshop rooms, dual-fiber redundancy, airport logistics, and local courtyard dining.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -127,33 +162,31 @@ export function HomePage() {
               </Link>
             </div>
           </motion.div>
+
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReduced ? false : { opacity: 0, transform: 'translateY(16px)' }}
+            whileInView={{ opacity: 1, transform: 'translateY(0px)' }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: prefersReduced ? 0 : 0.45, delay: prefersReduced ? 0 : 0.06, ease: EASE_OUT }}
             className="lg:col-span-6"
           >
-            <div className="group rounded-3xl overflow-hidden border border-white/15 h-full min-h-[290px] shadow-2xl">
+            <div className="group rounded-2xl overflow-hidden border border-[var(--border-hairline)] min-h-[280px]">
               <Picture
                 src="/media/community/dinner-long-table.jpg"
                 alt="Distributed team gathered for dinner in a sunlit retreat courtyard"
                 biome="community"
-                caption="Team retreats & offsites"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                caption="Team retreats and offsites"
+                className="w-full h-full object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]"
               />
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 15. Resident Stories Carousel (with Sample Content badge) */}
-      <StoriesCarouselSection stories={stories} />
+      <TestimonialsGrid />
 
-      {/* 16. The Post Journal Preview */}
+      {/* Chapter 8: Journal & Final CTA */}
       <PostsPreviewSection posts={posts} />
-
-      {/* 17. Final CTA Banner */}
       <FinalCtaSection rooms={rooms} />
     </div>
   );

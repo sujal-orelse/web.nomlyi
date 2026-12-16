@@ -80,7 +80,7 @@ test('calculateBookingPrice applies proportional monthly pricing and valid vouch
   const room = { nightlyRateInr: 2000, monthlyRateInr: 45000 };
   const voucher = {
     id: 'v1',
-    code: 'KORA10',
+    code: 'NOMLYI10',
     discountPercent: 10,
     minNights: 7,
     expiresAt: '2027-12-31',
@@ -172,7 +172,7 @@ test('validateBookingWidgetSubmission validates required fields and builds targe
       destinationSlug: 'anjuna-goa',
       checkInDate: '2027-01-10',
       nights: 14,
-      voucherCode: 'kora10',
+      voucherCode: 'nomlyi10',
       deskType: 'Coworking space',
     },
     '2026-12-11'
@@ -180,7 +180,7 @@ test('validateBookingWidgetSubmission validates required fields and builds targe
   assert.equal(liveValid.valid, true);
   assert.equal(
     liveValid.targetUrl,
-    '/colive?destination=anjuna-goa&checkIn=2027-01-10&nights=14&voucher=KORA10'
+    '/colive?destination=anjuna-goa&checkIn=2027-01-10&nights=14&voucher=NOMLYI10'
   );
 
   const coworkValid = validateBookingWidgetSubmission(

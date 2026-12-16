@@ -2,7 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { verifySessionToken, type SessionPayload } from '../services/authService';
 import { AppError } from './errorHandler';
 
-export const SESSION_COOKIE_NAME = 'kora_session';
+export const SESSION_COOKIE_NAME = 'nomlyi_session';
 
 export interface AuthenticatedRequest extends Request {
   user?: SessionPayload;

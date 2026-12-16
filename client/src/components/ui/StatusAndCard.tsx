@@ -4,11 +4,11 @@ import { CheckCircle2, Clock, AlertCircle, XCircle, Award } from 'lucide-react';
 export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral' | 'info';
 
 const toneMap: Record<StatusTone, string> = {
-  success: 'bg-palm-600/12 text-palm-600 border-palm-600/30',
-  warning: 'bg-sun-400/25 text-ink-900 border-warning/35',
-  danger: 'bg-danger/10 text-danger border-danger/30',
-  info: 'bg-lagoon-500/15 text-ink-900 border-lagoon-500/40',
-  neutral: 'bg-cream-100 text-ink-700 border-line',
+  success: 'bg-[var(--accent-soft)] text-[var(--ink)] border-[var(--border-strong)]',
+  warning: 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-strong)]',
+  danger: 'bg-[var(--danger)]/10 text-[var(--danger)] border-[var(--danger)]/30',
+  info: 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/30',
+  neutral: 'bg-[var(--surface)] text-[var(--ink-muted)] border-[var(--border-hairline)]',
 };
 
 export function StatusBadge({
@@ -40,9 +40,9 @@ export function StatusBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-medium capitalize whitespace-nowrap ${toneMap[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium capitalize whitespace-nowrap ${toneMap[tone]}`}
     >
-      <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>{label || status}</span>
     </span>
   );
@@ -56,7 +56,9 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-line bg-white ${className}`}>
+    <div
+      className={`rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-raised)] text-[var(--ink)] ${className}`}
+    >
       {children}
     </div>
   );
@@ -66,7 +68,7 @@ export function Skeleton({ className = '' }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-xl bg-cream-100 ${className}`}
+      className={`animate-pulse rounded-xl bg-[var(--surface)] ${className}`}
     />
   );
 }

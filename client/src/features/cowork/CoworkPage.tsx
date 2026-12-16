@@ -47,65 +47,103 @@ export function CoworkPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-14">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
-            Coworking Studios
-          </p>
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink leading-[1.08]">
-            Architectural studios engineered for uninterrupted focus.
-          </h1>
-          <p className="text-base text-ink-700 leading-relaxed">
-            Book a single quiet oak desk by the day, week, or month, or reserve an enclosed acoustic studio for your visiting product team.
-          </p>
-        </div>
+      {/* Editorial Split Hero */}
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-6 p-8 sm:p-10 md:p-12 flex flex-col justify-between gap-6">
+          <div className="space-y-4">
+            <p className="text-xs font-heading font-semibold text-[var(--accent)]">
+              Coworking Studios
+            </p>
+            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink leading-[1.06] tracking-tight">
+              Architectural studios engineered for uninterrupted focus.
+            </h1>
+            <p className="text-base text-ink-700 leading-relaxed max-w-xl">
+              Book a single quiet oak desk by the day, week, or month, or reserve an enclosed acoustic studio for your visiting product team.
+            </p>
+          </div>
 
-        {/* Studio Pass Rate Switcher */}
-        <div className="space-y-1.5 shrink-0">
-          <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-ink-500">
-            Show studio rates as
-          </p>
-          <div
-            role="group"
-            aria-label="Coworking pass rate view"
-            className="inline-flex items-center gap-1 rounded-2xl border border-line bg-cream-deep p-1"
-          >
-            {(
-              [
-                { id: 'day', label: 'Day Pass' },
-                { id: 'weekly', label: 'Weekly Sprint' },
-                { id: 'monthly', label: 'Monthly Dedicated' },
-              ] as const
-            ).map((opt) => {
-              const active = passRateView === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setPassRateView(opt.id)}
-                  className={`relative px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                    active ? 'text-ink' : 'text-ink-700 hover:text-ink'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId={prefersReduced ? undefined : 'cowork-rate-mode'}
-                      transition={{ type: 'spring', stiffness: 430, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{opt.label}</span>
-                </button>
-              );
-            })}
+          <div className="space-y-4 pt-2">
+            {/* Studio Pass Rate Switcher */}
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-heading font-semibold text-ink-500">
+                Show studio rates as
+              </p>
+              <div
+                role="group"
+                aria-label="Coworking pass rate view"
+                className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-line bg-cream-deep p-1"
+              >
+                {(
+                  [
+                    { id: 'day', label: 'Day Pass' },
+                    { id: 'weekly', label: 'Weekly Sprint' },
+                    { id: 'monthly', label: 'Monthly Dedicated' },
+                  ] as const
+                ).map((opt) => {
+                  const active = passRateView === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setPassRateView(opt.id)}
+                      className={`relative px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        active ? 'text-ink' : 'text-ink-700 hover:text-ink'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId={prefersReduced ? undefined : 'cowork-rate-mode'}
+                          transition={{ type: 'spring', stiffness: 430, damping: 32 }}
+                          className="absolute inset-0 rounded-xl bg-[var(--surface-raised)] shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Button onClick={() => openCowork({ deskType: 'Coworking space' })}>
+                Reserve a desk
+              </Button>
+              <Link to="/plan-with-nomi">
+                <Button variant="secondary">Plan with Nomi</Button>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+
+        <div className="lg:col-span-6 flex flex-col border-t lg:border-t-0 lg:border-l border-line">
+          <div className="flex-1 aspect-[16/10] lg:aspect-auto bg-cream-deep overflow-hidden">
+            <img
+              src="/media/work/ergonomic-desks.jpg"
+              alt="Ergonomic oak coworking desks with natural daylight at Nomlyi"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="grid grid-cols-3 divide-x divide-line border-t border-line bg-cream/40 text-left">
+            <div className="p-4">
+              <p className="text-[11px] font-medium text-ink-500">Dual Fiber</p>
+              <p className="font-heading text-sm font-bold text-ink mt-0.5 tabular-nums">250–300 Mbps</p>
+            </div>
+            <div className="p-4">
+              <p className="text-[11px] font-medium text-ink-500">Studio Hours</p>
+              <p className="font-heading text-sm font-bold text-ink mt-0.5 tabular-nums">08:00–22:00</p>
+            </div>
+            <div className="p-4">
+              <p className="text-[11px] font-medium text-ink-500">Call Booths</p>
+              <p className="font-heading text-sm font-bold text-ink mt-0.5">Included</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {passMode && (
         <div className="rounded-3xl bg-marigold text-ink p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-ink/10">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 text-xs font-heading font-bold ">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
               Day Pass Selected
             </span>
@@ -124,7 +162,7 @@ export function CoworkPage() {
       )}
 
       {/* Filters */}
-      <div className="rounded-2xl border border-line bg-white p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -199,7 +237,7 @@ export function CoworkPage() {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.36, delay: prefersReduced ? 0 : idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
+              className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
             >
               <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
                 <Picture
@@ -276,7 +314,7 @@ export function CoworkPage() {
       <section className="space-y-6 pt-2">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="max-w-xl space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Studio Architecture
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
@@ -323,7 +361,7 @@ export function CoworkPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: prefersReduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-3xl border border-line bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+            className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
           >
             <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-cream-deep">
               <Picture
@@ -361,7 +399,7 @@ export function CoworkPage() {
                 </Button>
                 <Link
                   to="/destinations"
-                  className="link-draw inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-papaya-700 ml-1"
+                  className="link-draw inline-flex items-center gap-1 text-xs font-semibold text-ink hover:text-[var(--accent)] ml-1"
                 >
                   <span>Inspect houses</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -375,7 +413,7 @@ export function CoworkPage() {
       {/* Desk Plan Comparison Table */}
       <section className="space-y-5 pt-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Pass Comparison
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1">
@@ -383,7 +421,7 @@ export function CoworkPage() {
           </h2>
         </div>
 
-        <div className="rounded-3xl border border-line bg-white overflow-hidden">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden">
           <div className="md:hidden divide-y divide-line">
             {[
               {
@@ -419,7 +457,7 @@ export function CoworkPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-heading text-base font-bold text-ink">{row.plan}</p>
-                    <p className="font-heading text-xs font-semibold text-papaya-700 tabular-nums mt-0.5">
+                    <p className="font-heading text-xs font-semibold text-[var(--accent)] tabular-nums mt-0.5">
                       {row.rate}
                     </p>
                   </div>
@@ -440,7 +478,7 @@ export function CoworkPage() {
 
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-cream-deep text-xs uppercase tracking-wider text-ink-700">
+              <thead className="bg-cream-deep text-xs  text-ink-700">
                 <tr>
                   <th className="py-4 px-5">Plan</th>
                   <th className="py-4 px-5">Typical Rate</th>
@@ -505,7 +543,7 @@ export function CoworkPage() {
       </section>
 
       {/* Photo-led Coworker Weekly Social & Skillshare Inclusions */}
-      <section className="group rounded-3xl border border-line bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <section className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-5 aspect-[16/10] lg:aspect-auto lg:min-h-[260px] overflow-hidden bg-cream-deep">
           <Picture
             src="/media/community/game-night.jpg"
@@ -516,7 +554,7 @@ export function CoworkPage() {
           />
         </div>
         <div className="lg:col-span-7 p-7 sm:p-9 bg-cream-deep/55 flex flex-col justify-center space-y-4">
-          <p className="text-xs font-heading font-bold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-heading font-bold  text-[var(--accent)]">
             Included with every pass
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">

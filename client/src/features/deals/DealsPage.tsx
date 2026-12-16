@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
-import { OrganicShapes } from '@/components/ui/OrganicShapes';
 import { useSiteData } from '@/hooks/useSiteData';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 
@@ -19,9 +18,9 @@ export function DealsPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-12">
       <div className="relative rounded-3xl border border-line bg-cream-100 bg-tropical-pattern p-8 md:p-12 overflow-hidden">
-        <OrganicShapes variant="hero" className="hidden sm:block absolute -right-12 -bottom-10 w-64 h-48 opacity-40" />
+        
         <div className="relative z-10 max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Extended Residencies
           </p>
           <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink-900">
@@ -44,7 +43,7 @@ export function DealsPage() {
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.38, delay: prefersReduced ? 0 : idx * 0.06, ease: EASE_OUT_EXPO }}
-              className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col justify-between transition-shadow duration-300 hover:shadow-md"
+              className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between transition-shadow duration-300 hover:shadow-md"
             >
               <div>
                 <div className="aspect-[16/10] overflow-hidden bg-cream-deep relative">
@@ -57,7 +56,7 @@ export function DealsPage() {
                 </div>
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs text-ink-500 font-heading tabular-nums">
-                    <span className="font-bold uppercase tracking-wider text-papaya-700">
+                    <span className="font-bold  text-[var(--accent)]">
                       {deal.discountBadge}
                     </span>
                     <span>{deal.validWindow}</span>
@@ -99,7 +98,7 @@ export function DealsPage() {
         })}
       </div>
 
-      <div className="rounded-3xl border border-line bg-white p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-heading text-xl font-bold text-ink-900">
             Splitting your year across coast and mountains?

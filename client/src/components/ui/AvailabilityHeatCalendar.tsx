@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import {
   addMonths,
   eachDayOfInterval,
@@ -40,10 +40,10 @@ export function AvailabilityHeatCalendar({ rooms, selectedRoomId }: Availability
   }
 
   return (
-    <div className="rounded-3xl border border-line bg-white p-6 space-y-4">
+    <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Monthly Availability Heatmap
           </p>
           <h3 className="font-heading text-lg font-bold text-ink">

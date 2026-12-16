@@ -7,7 +7,7 @@ const envSchema = z.object({
   APP_URL: z.string().optional().default('http://localhost:3000'),
   ALLOWED_ORIGINS: z.string().optional().default(''),
   ADMIN_PASSCODE: z.string().optional().default(''),
-  ADMIN_EMAIL: z.string().email().optional().default('concierge@koraliving.in'),
+  ADMIN_EMAIL: z.string().email().optional().default('concierge@nomlyi.in'),
   SESSION_SECRET: z.string().optional().default(''),
 });
 

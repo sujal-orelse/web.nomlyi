@@ -58,14 +58,14 @@ export function DestinationsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Our Houses
           </p>
           <h1 className="font-heading text-4xl font-bold text-ink">
             Coastal and mountain houses built for deep work.
           </h1>
           <p className="text-base text-ink-700 leading-relaxed">
-            Every Kora house pairs restored regional architecture with dual-fiber internet, acoustic workrooms, and shared courtyard kitchens.
+            Every Nomlyi house pairs restored regional architecture with dual-fiber internet, acoustic workrooms, and shared courtyard kitchens.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export function DestinationsPage() {
                       <motion.span
                         layoutId={prefersReduced ? undefined : 'dest-map-mode-pill'}
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-white shadow-xs"
+                        className="absolute inset-0 rounded-lg bg-[var(--surface-raised)] shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{opt.label}</span>
@@ -105,6 +105,9 @@ export function DestinationsPage() {
             <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{showMap ? 'Hide map' : 'Show map'}</span>
           </Button>
+          <Link to="/plan-with-nomi">
+            <Button size="sm">Plan with Nomi</Button>
+          </Link>
         </div>
       </div>
 
@@ -120,7 +123,7 @@ export function DestinationsPage() {
               className={`relative rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 active
                   ? 'text-white'
-                  : 'bg-white border border-line text-ink-700 hover:bg-cream-deep'
+                  : 'bg-[var(--surface-raised)] border border-line text-ink-700 hover:bg-cream-deep'
               }`}
             >
               {active && (
@@ -153,7 +156,7 @@ export function DestinationsPage() {
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-white p-12 text-center space-y-3">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-12 text-center space-y-3">
           <h2 className="font-heading text-xl font-bold text-ink">No {filter} house open yet</h2>
           <p className="text-sm text-ink-700">Explore our active coastal and Himalayan coliving houses.</p>
           <Button variant="secondary" onClick={() => setFilter('All')}>
@@ -173,7 +176,7 @@ export function DestinationsPage() {
             return (
               <div
                 key={dest.id}
-                className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-[transform,background-color,border-color,color,opacity] duration-300"
               >
                 <Link to={`/destinations/${dest.slug}`} className="aspect-[4/3] overflow-hidden block relative bg-cream-deep">
                   <HousePhotoScrubber
@@ -358,7 +361,7 @@ export function DestinationDetailPage() {
       <div className="space-y-5">
         <Link
           to="/destinations"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-papaya-700"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-[var(--accent)]"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           <span>All destinations</span>
@@ -411,12 +414,12 @@ export function DestinationDetailPage() {
             )}
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl border border-line bg-white p-5 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden">
+          <div className="lg:col-span-5 rounded-3xl border border-line bg-[var(--surface-raised)] p-5 sm:p-7 flex flex-col justify-between gap-6 relative overflow-hidden">
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-ink-500">
-                    <MapPin className="w-3.5 h-3.5 text-papaya-700" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
                     <span>{dest.region}</span>
                     <span aria-hidden="true">·</span>
                     <Wifi className="w-3.5 h-3.5 text-palm" aria-hidden="true" />
@@ -432,7 +435,7 @@ export function DestinationDetailPage() {
                   title={theme.stampTitle}
                   subtitle={theme.coords}
                   color={theme.accent2}
-                  className="kora-stamp-drop w-16 h-16 sm:w-20 sm:h-20 shrink-0"
+                  className="nomlyi-stamp-drop w-16 h-16 sm:w-20 sm:h-20 shrink-0"
                 />
               </div>
 
@@ -467,10 +470,10 @@ export function DestinationDetailPage() {
 
       {/* Community Curator Note & Walkable Neighborhood Immersion */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 rounded-3xl border border-line bg-white p-7 space-y-4">
+        <div className="lg:col-span-6 rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+              <p className="text-xs font-semibold  text-[var(--accent)]">
                 House Curator Note
               </p>
               <h2 className="font-heading text-xl font-bold text-ink mt-1">
@@ -488,9 +491,9 @@ export function DestinationDetailPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 rounded-3xl border border-line bg-white p-7 space-y-4">
+        <div className="lg:col-span-6 rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Local Immersion Guide
             </p>
             <h2 className="font-heading text-xl font-bold text-ink mt-1">
@@ -501,7 +504,7 @@ export function DestinationDetailPage() {
             {curator.walkablePlaces.map((item) => (
               <div key={item.place} className="py-2.5 flex items-center justify-between gap-4 text-sm">
                 <span className="text-ink font-medium">{item.place}</span>
-                <span className="font-heading text-xs font-semibold text-papaya-700 tabular-nums whitespace-nowrap">
+                <span className="font-heading text-xs font-semibold text-[var(--accent)] tabular-nums whitespace-nowrap">
                   {item.time}
                 </span>
               </div>
@@ -522,7 +525,7 @@ export function DestinationDetailPage() {
         <section className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+              <p className="text-xs font-semibold  text-[var(--accent)]">
                 House Lookbook
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1">
@@ -542,7 +545,7 @@ export function DestinationDetailPage() {
                       className={`relative rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         active
                           ? 'text-white'
-                          : 'bg-white border border-line text-ink-700 hover:bg-cream-deep'
+                          : 'bg-[var(--surface-raised)] border border-line text-ink-700 hover:bg-cream-deep'
                       }`}
                     >
                       {active && (
@@ -582,7 +585,7 @@ export function DestinationDetailPage() {
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent text-white flex items-center justify-between gap-2">
                   <span className="text-xs font-medium truncate">{item.caption}</span>
-                  <span className="rounded-md bg-white/90 text-ink px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider shrink-0">
+                  <span className="rounded-md bg-[var(--surface-raised)]/90 text-ink px-2 py-0.5 text-[10px] font-heading font-bold  shrink-0">
                     {item.category}
                   </span>
                 </div>
@@ -605,7 +608,7 @@ export function DestinationDetailPage() {
           </div>
           <Link
             to={`/colive?destination=${dest.slug}`}
-            className="text-sm font-semibold text-papaya-700 hover:underline"
+            className="text-sm font-semibold text-[var(--accent)] hover:underline"
           >
             Compare all rooms
           </Link>
@@ -615,7 +618,7 @@ export function DestinationDetailPage() {
           {rooms.map((room) => (
             <div
               key={room.id}
-              className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+              className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-[transform,background-color,border-color,color,opacity] duration-300"
             >
               <div className="aspect-[4/3] overflow-hidden bg-cream-deep relative">
                 <Picture
@@ -680,7 +683,7 @@ export function DestinationDetailPage() {
                       type="button"
                       onClick={() => setSelectedHeatRoomId(r.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${
-                        active ? 'bg-ink text-white' : 'bg-white border border-line text-ink-700'
+                        active ? 'bg-ink text-white' : 'bg-[var(--surface-raised)] border border-line text-ink-700'
                       }`}
                     >
                       {r.name}
@@ -704,7 +707,7 @@ export function DestinationDetailPage() {
             <div className="space-y-4">
               <h2 className="font-heading text-2xl font-bold text-ink">Workspace here</h2>
               {cowork.map((c) => (
-                <div key={c.id} className="rounded-2xl border border-line bg-white p-5 space-y-3">
+                <div key={c.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-3">
                   <p className="text-xs text-ink-500">
                     {c.deskType} · {c.seatsAvailable} seats
                   </p>
@@ -731,7 +734,7 @@ export function DestinationDetailPage() {
             <div className="space-y-4">
               <h2 className="font-heading text-2xl font-bold text-ink">Upcoming house events</h2>
               {events.map((evt) => (
-                <div key={evt.id} className="rounded-2xl border border-line bg-white p-5 space-y-3">
+                <div key={evt.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-3">
                   <p className="text-xs text-ink-500">
                     {evt.category} · {formatReadableDate(evt.dateIso)} · {evt.timeLabel}
                   </p>
@@ -773,7 +776,7 @@ export function DestinationDetailPage() {
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
                 aria-label={zoomed ? 'Reset zoom' : 'Zoom in'}
-                className="p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer transition-colors"
+                className="p-2.5 rounded-full bg-[var(--surface-raised)]/15 text-white hover:bg-[var(--surface-raised)]/25 cursor-pointer transition-colors"
               >
                 {zoomed ? <ZoomOut className="w-5 h-5" /> : <ZoomIn className="w-5 h-5" />}
               </button>
@@ -784,7 +787,7 @@ export function DestinationDetailPage() {
                   setZoomed(false);
                 }}
                 aria-label="Close gallery"
-                className="p-2.5 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer transition-colors"
+                className="p-2.5 rounded-full bg-[var(--surface-raised)]/15 text-white hover:bg-[var(--surface-raised)]/25 cursor-pointer transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -800,7 +803,7 @@ export function DestinationDetailPage() {
                   );
                 }}
                 aria-label="Previous photo"
-                className="absolute left-4 z-20 p-3 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer transition-colors"
+                className="absolute left-4 z-20 p-3 rounded-full bg-[var(--surface-raised)]/15 text-white hover:bg-[var(--surface-raised)]/25 cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
@@ -833,7 +836,7 @@ export function DestinationDetailPage() {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-white/90 font-heading tabular-nums">
-                <span className="rounded-md bg-white/15 px-2 py-0.5 text-[11px] uppercase tracking-wider">
+                <span className="rounded-md bg-[var(--surface-raised)]/15 px-2 py-0.5 text-[11px] ">
                   {filteredGallery[lightboxIdx].category}
                 </span>
                 <span>
@@ -855,7 +858,7 @@ export function DestinationDetailPage() {
                         }}
                         aria-label={`View photo ${idx + 1}: ${entry.caption}`}
                         aria-current={active ? 'true' : undefined}
-                        className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 transition-all cursor-pointer ${
+                        className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 transition-[transform,background-color,border-color,color,opacity] cursor-pointer ${
                           active
                             ? 'ring-2 ring-marigold opacity-100 scale-105'
                             : 'opacity-55 hover:opacity-85'
@@ -881,7 +884,7 @@ export function DestinationDetailPage() {
                   setLightboxIdx((lightboxIdx + 1) % filteredGallery.length);
                 }}
                 aria-label="Next photo"
-                className="absolute right-4 z-20 p-3 rounded-full bg-white/15 text-white hover:bg-white/25 cursor-pointer transition-colors"
+                className="absolute right-4 z-20 p-3 rounded-full bg-[var(--surface-raised)]/15 text-white hover:bg-[var(--surface-raised)]/25 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>

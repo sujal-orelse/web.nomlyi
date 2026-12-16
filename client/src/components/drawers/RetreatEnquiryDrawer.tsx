@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Drawer } from '@/components/ui/Drawer';
 import { Button } from '@/components/ui/Button';
@@ -214,7 +214,7 @@ export function RetreatEnquiryDrawer() {
               ]}
             />
           </div>
-          <label className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-2.5 text-xs font-medium text-ink cursor-pointer">
+          <label className="flex items-center gap-2.5 rounded-xl border border-line bg-[var(--surface-raised)] px-3.5 py-2.5 text-xs font-medium text-ink cursor-pointer">
             <input
               type="checkbox"
               checked={needMonitor}

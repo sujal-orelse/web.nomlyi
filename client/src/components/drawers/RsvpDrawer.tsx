@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+﻿import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Clock } from 'lucide-react';
 import { Drawer } from '@/components/ui/Drawer';
 import { Button } from '@/components/ui/Button';
@@ -114,7 +114,7 @@ export function RsvpDrawer() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {event && (
-            <div className="rounded-2xl border border-line bg-white p-4 text-xs text-ink-700 space-y-1">
+            <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 text-xs text-ink-700 space-y-1">
               <p className="text-ink-900 font-medium">{event.description}</p>
               <p className="tabular-nums pt-1">
                 {event.rsvpCount} / {event.capacity} spots claimed · Hosted by {event.hostName}

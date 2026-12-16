@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -85,7 +85,7 @@ export function OperationalStrip({ settings }: { settings?: SiteSettings }) {
   ];
 
   return (
-    <section className="border-b border-line bg-white">
+    <section className="border-b border-line bg-[var(--surface-raised)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {pillars.map((p) => (
@@ -153,7 +153,7 @@ export function PillarsBandSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((s) => (
             <div key={s.num} className="flex items-start gap-4">
-              <span className="font-heading text-sm font-bold text-papaya-700 bg-cream-deep px-2.5 py-1 rounded-lg tabular-nums shrink-0">
+              <span className="font-heading text-sm font-bold text-[var(--accent)] bg-cream-deep px-2.5 py-1 rounded-lg tabular-nums shrink-0">
                 {s.num}
               </span>
               <div>
@@ -165,11 +165,11 @@ export function PillarsBandSection() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-marigold text-ink border-b border-line">
+      <section className="relative overflow-hidden bg-[var(--surface)] text-[var(--ink)] border-b border-line">
         <PatternFan className="absolute inset-0 opacity-75" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-10">
           <div className="max-w-xl space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-ink/80">
+            <p className="text-xs font-bold  text-ink/80">
               Three House Standards
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -185,7 +185,7 @@ export function PillarsBandSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: prefersReduced ? 0 : 0.4, delay: prefersReduced ? 0 : idx * 0.08 }}
-                className="rounded-3xl bg-cream border border-ink/10 p-7 space-y-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                className="rounded-3xl bg-cream border border-ink/10 p-7 space-y-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-[transform,background-color,border-color,color,opacity] duration-300"
               >
                 <div className="flex items-center justify-between">
                   <IconTile icon={p.icon} tone={p.tone} />
@@ -248,7 +248,7 @@ export function DestinationsCarouselSection({
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700 mb-2">
+          <p className="text-xs font-semibold  text-[var(--accent)] mb-2">
             Destinations
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -262,7 +262,7 @@ export function DestinationsCarouselSection({
               type="button"
               onClick={() => scrollTrack(-1)}
               aria-label="Scroll destinations left"
-              className="w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center text-ink hover:bg-cream-deep cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-line bg-[var(--surface-raised)] flex items-center justify-center text-ink hover:bg-cream-deep cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -270,14 +270,14 @@ export function DestinationsCarouselSection({
               type="button"
               onClick={() => scrollTrack(1)}
               aria-label="Scroll destinations right"
-              className="w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center text-ink hover:bg-cream-deep cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-line bg-[var(--surface-raised)] flex items-center justify-center text-ink hover:bg-cream-deep cursor-pointer"
             >
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
           <Link
             to="/destinations"
-            className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-papaya-700 whitespace-nowrap"
+            className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-[var(--accent)] whitespace-nowrap"
           >
             <span>Map & all houses</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -298,7 +298,7 @@ export function DestinationsCarouselSection({
                 className={`relative rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'text-white'
-                    : 'bg-white text-ink-700 border border-line hover:bg-cream-deep'
+                    : 'bg-[var(--surface-raised)] text-ink-700 border border-line hover:bg-cream-deep'
                 }`}
               >
                 {active && (
@@ -323,7 +323,7 @@ export function DestinationsCarouselSection({
           ))}
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-2xl border border-line bg-white p-10 text-center space-y-3">
+        <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-10 text-center space-y-3">
           <p className="font-heading text-lg font-semibold text-ink">
             No {filter} house open right now
           </p>
@@ -386,7 +386,7 @@ export function DestinationsCarouselSection({
 
                   <div className="pointer-events-none absolute bottom-0 inset-x-0 z-20 p-6 text-white flex items-end justify-between gap-3">
                     <div>
-                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-marigold mb-1 tabular-nums">
+                      <p className="text-[11px] font-heading font-semibold  text-marigold mb-1 tabular-nums">
                         {theme.coords}
                       </p>
                       <h3 className="font-heading text-2xl font-bold">{dest.name}</h3>
@@ -424,7 +424,7 @@ export function DestinationsCarouselSection({
 }
 
 /* -------------------------------------------------------------------------- */
-/* A Day at Kora: Scroll Sky Shift + Arcing Sun + Crossfading Scenes          */
+/* A Day at Nomlyi: Scroll Sky Shift + Arcing Sun + Crossfading Scenes          */
 /* -------------------------------------------------------------------------- */
 const DAY_TABS = [
   {
@@ -469,13 +469,13 @@ export function DayInTheLifeSection() {
     WEEKLY_HOUSE_RHYTHM.find((d) => d.id === activeDay) || WEEKLY_HOUSE_RHYTHM[0];
 
   return (
-    <section className="day-kora-band relative overflow-hidden border-y border-line bg-cream transition-colors">
+    <section className="day-nomlyi-band relative overflow-hidden border-y border-line bg-cream transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-14">
         <div>
           <div className="flex items-start justify-between gap-4 mb-10">
             <div className="space-y-2 max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
-                A day & week at Kora
+              <p className="text-xs font-semibold  text-[var(--accent)]">
+                A day & week at Nomlyi
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
                 Built around the rhythm of real deep work.
@@ -487,7 +487,7 @@ export function DayInTheLifeSection() {
           {/* Desktop interactive tabs + crossfading scene */}
           <div className="hidden md:grid grid-cols-12 gap-10 items-center">
             <div className="col-span-5 space-y-5">
-              <div role="tablist" aria-label="Daily schedule" className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-white/80 p-1.5 border border-line">
+              <div role="tablist" aria-label="Daily schedule" className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-[var(--surface-raised)]/80 p-1.5 border border-line">
                 {DAY_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const active = tab.id === activeId;
@@ -516,7 +516,7 @@ export function DayInTheLifeSection() {
                 })}
               </div>
 
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-sm overflow-hidden">
+              <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 shadow-sm overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={current.id}
@@ -526,7 +526,7 @@ export function DayInTheLifeSection() {
                     transition={{ duration: prefersReduced ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
                     className="space-y-3"
                   >
-                    <p className="font-heading text-xs font-bold uppercase tracking-wider text-papaya-700 tabular-nums">
+                    <p className="font-heading text-xs font-bold  text-[var(--accent)] tabular-nums">
                       {current.time}
                     </p>
                     <h3 className="font-heading text-xl font-bold text-ink">{current.title}</h3>
@@ -563,7 +563,7 @@ export function DayInTheLifeSection() {
           {/* Mobile stacked timeline cards (clean scroll without pin lock) */}
           <div className="md:hidden space-y-5">
             {DAY_TABS.map((tab) => (
-              <div key={tab.id} className="rounded-3xl border border-line bg-white overflow-hidden">
+              <div key={tab.id} className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden">
                 <div className="aspect-[16/10] overflow-hidden">
                   <Picture
                     src={tab.image}
@@ -574,7 +574,7 @@ export function DayInTheLifeSection() {
                   />
                 </div>
                 <div className="p-5 space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-papaya-700 tabular-nums">
+                  <p className="text-xs font-bold  text-[var(--accent)] tabular-nums">
                     {tab.label} · {tab.time}
                   </p>
                   <h3 className="font-heading text-lg font-bold text-ink">{tab.title}</h3>
@@ -589,7 +589,7 @@ export function DayInTheLifeSection() {
         <div className="pt-10 border-t border-line space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+              <p className="text-xs font-semibold  text-[var(--accent)]">
                 Standing House Cadence
               </p>
               <h3 className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1">
@@ -598,7 +598,7 @@ export function DayInTheLifeSection() {
             </div>
             <Link
               to="/events"
-              className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-papaya-700 whitespace-nowrap"
+              className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-[var(--accent)] whitespace-nowrap"
             >
               <span>Browse full house calendar</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -622,7 +622,7 @@ export function DayInTheLifeSection() {
                   className={`relative snap-start min-w-[48px] min-h-[44px] flex-1 sm:min-w-0 rounded-2xl border px-2 py-2.5 sm:py-3 text-center transition-colors cursor-pointer ${
                     selected
                       ? 'border-ink text-white shadow-sm'
-                      : 'bg-white border-line text-ink hover:bg-cream-deep'
+                      : 'bg-[var(--surface-raised)] border-line text-ink hover:bg-cream-deep'
                   }`}
                 >
                   {selected && (
@@ -647,7 +647,7 @@ export function DayInTheLifeSection() {
             })}
           </div>
 
-          <div className="rounded-3xl border border-line bg-white p-6 sm:p-8 overflow-hidden">
+          <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 sm:p-8 overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={currentDay.id}
@@ -658,8 +658,8 @@ export function DayInTheLifeSection() {
                 className="flex flex-col md:flex-row md:items-center justify-between gap-6"
               >
                 <div className="space-y-2 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-ink-500 font-heading font-semibold uppercase tracking-wider">
-                    <span className="text-papaya-700">{currentDay.fullDay}</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-ink-500 font-heading font-semibold ">
+                    <span className="text-[var(--accent)]">{currentDay.fullDay}</span>
                     <span aria-hidden="true">·</span>
                     <span>{currentDay.category}</span>
                     <span aria-hidden="true">·</span>
@@ -671,7 +671,7 @@ export function DayInTheLifeSection() {
                   <p className="text-sm text-ink-700 leading-relaxed">{currentDay.summary}</p>
                 </div>
                 <div className="md:text-right shrink-0 space-y-1 border-t md:border-t-0 md:border-l border-line pt-4 md:pt-0 md:pl-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+                  <p className="text-xs font-semibold  text-ink-500">
                     Where & Access
                   </p>
                   <p className="font-heading text-sm font-bold text-ink">{currentDay.houses}</p>
@@ -711,7 +711,7 @@ export function StayCalculatorSection({ destinations }: { destinations: Destinat
         <PatternFan className="absolute inset-0 opacity-70" />
         <div className="relative z-10 lg:col-span-7 space-y-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700 mb-2">
+            <p className="text-xs font-semibold  text-[var(--accent)] mb-2">
               Stay longer, save more
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -728,7 +728,7 @@ export function StayCalculatorSection({ destinations }: { destinations: Destinat
                   type="button"
                   onClick={() => setSelectedDestId(dest.id)}
                   className={`relative rounded-xl px-3.5 py-2 text-xs font-heading font-semibold transition-colors cursor-pointer ${
-                    active ? 'text-white' : 'bg-white border border-line text-ink hover:bg-cream'
+                    active ? 'text-white' : 'bg-[var(--surface-raised)] border border-line text-ink hover:bg-cream'
                   }`}
                 >
                   {active && (
@@ -744,7 +744,7 @@ export function StayCalculatorSection({ destinations }: { destinations: Destinat
             })}
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-5 space-y-4">
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label htmlFor="stay-slider" className="text-sm font-semibold text-ink">
                 Length of stay
@@ -763,7 +763,7 @@ export function StayCalculatorSection({ destinations }: { destinations: Destinat
                 value={nights}
                 onChange={(e) => setNights(Number(e.target.value))}
                 style={{ '--slider-pct': `${sliderPct}%` } as React.CSSProperties}
-                className="kora-slider w-full cursor-pointer"
+                className="nomlyi-slider w-full cursor-pointer"
               />
             </div>
 
@@ -777,9 +777,9 @@ export function StayCalculatorSection({ destinations }: { destinations: Destinat
           </div>
         </div>
 
-        <div className="relative z-10 lg:col-span-5 rounded-3xl border border-line bg-white p-6 sm:p-7 shadow-lg space-y-5">
+        <div className="relative z-10 lg:col-span-5 rounded-3xl border border-line bg-[var(--surface-raised)] p-6 sm:p-7 shadow-lg space-y-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+            <span className="text-xs font-semibold  text-ink-500">
               Estimated Quote
             </span>
             {breakdown.discountPercent > 0 && (
@@ -869,8 +869,8 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
       {/* What's Included vs Optional Add-ons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-3xl border border-line bg-white p-7 space-y-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-palm">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
+          <p className="text-xs font-bold  text-palm">
             Included in every stay
           </p>
           <ul className="space-y-2.5 text-sm text-ink">
@@ -889,8 +889,8 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
           </ul>
         </div>
 
-        <div className="rounded-3xl border border-line bg-white p-7 space-y-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-ink-500">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
+          <p className="text-xs font-bold  text-ink-500">
             Optional add-ons (priced upfront)
           </p>
           <ul className="space-y-2.5 text-sm text-ink-700">
@@ -910,10 +910,10 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
       </div>
 
       {/* Clear Rate Matrix Table with All-Inclusive Switcher */}
-      <div className="rounded-3xl border border-line bg-white overflow-hidden shadow-xs">
+      <div className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden shadow-xs">
         <div className="p-6 sm:p-7 border-b border-line flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Transparent Rate Card
             </p>
             <h3 className="font-heading text-2xl font-bold text-ink mt-1">
@@ -953,7 +953,7 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
                       <motion.span
                         layoutId={prefersReduced ? undefined : 'rate-plan-pill'}
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                        className="absolute inset-0 rounded-xl bg-[var(--surface-raised)] shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{opt.label}</span>
@@ -964,7 +964,7 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
 
             <Link
               to="/cowork?pass=day"
-              className="text-xs font-heading font-semibold text-papaya-700 hover:underline whitespace-nowrap"
+              className="text-xs font-heading font-semibold text-[var(--accent)] hover:underline whitespace-nowrap"
             >
               Day pass from ₹750 →
             </Link>
@@ -981,20 +981,20 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
               </div>
               <div className="grid grid-cols-3 gap-2 rounded-2xl bg-cream p-3 text-center border border-line/70">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-500">Daily</p>
+                  <p className="text-[10px] font-semibold  text-ink-500">Daily</p>
                   <p className="font-heading text-xs font-bold text-ink tabular-nums mt-0.5">
                     {formatInr(row.daily)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-500">7 nights</p>
+                  <p className="text-[10px] font-semibold  text-ink-500">7 nights</p>
                   <p className="font-heading text-xs font-bold text-ink tabular-nums mt-0.5">
                     {formatInr(row.weekly)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-500">28+ nights</p>
-                  <p className="font-heading text-xs font-bold text-papaya-700 tabular-nums mt-0.5">
+                  <p className="text-[10px] font-semibold  text-ink-500">28+ nights</p>
+                  <p className="font-heading text-xs font-bold text-[var(--accent)] tabular-nums mt-0.5">
                     {formatInr(row.monthly)}
                   </p>
                 </div>
@@ -1010,7 +1010,7 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-line bg-cream text-xs font-heading font-bold uppercase tracking-wider text-ink-500">
+              <tr className="border-b border-line bg-cream text-xs font-heading font-bold  text-ink-500">
                 <th className="py-3.5 px-6">Room Category</th>
                 <th className="py-3.5 px-4">Daily Rate</th>
                 <th className="py-3.5 px-4">Weekly (7n)</th>
@@ -1031,7 +1031,7 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
                   <td className="py-4 px-4 font-heading font-semibold text-ink tabular-nums">
                     {formatInr(row.weekly)}
                   </td>
-                  <td className="py-4 px-4 font-heading font-bold text-papaya-700 tabular-nums">
+                  <td className="py-4 px-4 font-heading font-bold text-[var(--accent)] tabular-nums">
                     {formatInr(row.monthly)}
                   </td>
                   <td className="py-4 px-6 text-right">
@@ -1053,7 +1053,7 @@ export function IncludedAndRateMatrixSection({ rooms }: { rooms: RoomType[] }) {
       {/* Loghuts by Nomlyi (Dharamkot, Dharamshala) Nightly Rate Highlight */}
       <div className="rounded-3xl border border-line bg-cream-deep/65 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Loghuts by Nomlyi · Dharamkot, Dharamshala
           </p>
           <h3 className="font-heading text-xl font-bold text-ink">
@@ -1129,7 +1129,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-t border-line space-y-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700 mb-2">
+          <p className="text-xs font-semibold  text-[var(--accent)] mb-2">
             Colive+ Membership
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -1158,7 +1158,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
                   <motion.span
                     layoutId={prefersReduced ? undefined : 'home-membership-billing-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                    className="absolute inset-0 rounded-xl bg-[var(--surface-raised)] shadow-xs"
                   />
                 )}
                 <span className="relative z-10">{opt.label}</span>
@@ -1177,7 +1177,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: prefersReduced ? 0 : 0.36, delay: prefersReduced ? 0 : idx * 0.06, ease: EASE_OUT_EXPO }}
-            className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
+            className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
           >
             <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
               <Picture
@@ -1200,15 +1200,15 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
       {/* Interactive Annual Nights Break-Even Bar */}
       <div className="rounded-3xl border border-line bg-cream-deep/65 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1">
-          <p className="text-xs font-heading font-bold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-heading font-bold  text-[var(--accent)]">
             Yearly stay calculator · Breaks even at {valueBreakdown.breakEvenNights} nights
           </p>
           <p className="text-sm text-ink-700">
-            Select how many nights you travel across Kora houses per year to preview your 15% Colive+ savings:
+            Select how many nights you travel across Nomlyi houses per year to preview your 15% Colive+ savings:
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <div className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-white p-1 border border-line">
+          <div className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-[var(--surface-raised)] p-1 border border-line">
             {[14, 28, 56, 84].map((n) => {
               const active = nightsPerYear === n;
               return (
@@ -1256,7 +1256,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
 
       {/* Photo-Led Tier Comparison Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
+        <article className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
           <div className="aspect-[16/9] overflow-hidden bg-cream-deep relative">
             <Picture
               src="/media/kerala/room-1.jpg"
@@ -1269,7 +1269,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
             />
-            <span className="absolute bottom-3.5 left-6 text-xs font-heading font-semibold uppercase tracking-wider text-white/95">
+            <span className="absolute bottom-3.5 left-6 text-xs font-heading font-semibold  text-white/95">
               Standard Stays
             </span>
           </div>
@@ -1290,7 +1290,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
           </div>
         </article>
 
-        <article className="group rounded-3xl bg-indigo-night text-white overflow-hidden flex flex-col justify-between shadow-xl">
+        <article className="group rounded-3xl bg-indigo-night text-white overflow-hidden flex flex-col justify-between shadow-[var(--shadow-elevated)]">
           <div className="aspect-[16/9] overflow-hidden bg-indigo-night relative">
             <Picture
               src="/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.15.06__2__ec7e9a4d.jpeg"
@@ -1303,7 +1303,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-night via-indigo-night/25 to-transparent"
             />
-            <span className="absolute bottom-3.5 left-6 text-xs font-heading font-semibold uppercase tracking-wider text-marigold">
+            <span className="absolute bottom-3.5 left-6 text-xs font-heading font-semibold  text-marigold">
               Multi-House Residency · 15% Off Stays
             </span>
           </div>
@@ -1364,7 +1364,7 @@ export function MembershipHomeSection({ settings }: { settings?: SiteSettings })
 const FIRST_TIMER_FAQS = [
   {
     q: 'Do I share a bedroom or get my own space?',
-    a: 'Every room type at Kora—En-suite Room, Private Studio, and Garden Loft—is 100% private with its own lock and attached bathroom. Only dining courtyards, kitchens, and studios are shared.',
+    a: 'Every room type at Nomlyi—En-suite Room, Private Studio, and Garden Loft—is 100% private with its own lock and attached bathroom. Only dining courtyards, kitchens, and studios are shared.',
   },
   {
     q: 'Is it loud or distracting when I have client calls?',
@@ -1379,8 +1379,8 @@ const FIRST_TIMER_FAQS = [
     a: 'Our house host greets every arrival, adds you to the house calendar, and introduces new arrivals at Monday morning coffee.',
   },
   {
-    q: 'Can I split a month between two Kora houses?',
-    a: 'Yes—use our Kora Trail Builder to sequence 2 or 3 houses (like 14 nights in Goa followed by 14 in Bir) so your stay discounts stack across both.',
+    q: 'Can I split a month between two Nomlyi houses?',
+    a: 'Yes—use our Nomlyi Trail Builder to sequence 2 or 3 houses (like 14 nights in Goa followed by 14 in Bir) so your stay discounts stack across both.',
   },
   {
     q: 'Are meals included or cooked together?',
@@ -1395,7 +1395,7 @@ export function FirstTimerAccordionSection() {
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-line space-y-8">
       <div className="text-center max-w-2xl mx-auto space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+        <p className="text-xs font-semibold  text-[var(--accent)]">
           First time in coliving?
         </p>
         <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -1403,7 +1403,7 @@ export function FirstTimerAccordionSection() {
         </h2>
       </div>
 
-      <div className="rounded-3xl border border-line bg-white divide-y divide-line overflow-hidden">
+      <div className="rounded-3xl border border-line bg-[var(--surface-raised)] divide-y divide-line overflow-hidden">
         {FIRST_TIMER_FAQS.map((item, idx) => {
           const open = openIdx === idx;
           return (
@@ -1414,12 +1414,12 @@ export function FirstTimerAccordionSection() {
                 onClick={() => setOpenIdx(open ? null : idx)}
                 className="w-full flex items-center justify-between gap-4 text-left py-1 cursor-pointer group"
               >
-                <span className="font-heading text-base sm:text-lg font-bold text-ink group-hover:text-papaya-700 transition-colors">
+                <span className="font-heading text-base sm:text-lg font-bold text-ink group-hover:text-[var(--accent)] transition-colors">
                   {item.q}
                 </span>
                 <ChevronDown
                   className={`w-4 h-4 text-ink-500 shrink-0 transition-transform duration-200 ease-out ${
-                    open ? 'rotate-180 text-papaya-700' : ''
+                    open ? 'rotate-180 text-[var(--accent)]' : ''
                   }`}
                   aria-hidden="true"
                 />
@@ -1460,11 +1460,11 @@ export function EventsPreviewBand({
   if (events.length === 0) return null;
 
   return (
-    <section className="bg-hibiscus text-white">
+    <section className="bg-indigo-night text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 space-y-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-marigold">
+            <p className="text-xs font-bold  text-marigold">
               Beds are limited, stories endless
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">
@@ -1490,7 +1490,7 @@ export function EventsPreviewBand({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: prefersReduced ? 0 : 0.36, delay: prefersReduced ? 0 : idx * 0.06, ease: EASE_OUT_EXPO }}
-                className="group rounded-3xl bg-white text-ink overflow-hidden flex flex-col justify-between shadow-lg transition-transform duration-300 hover:-translate-y-0.5"
+                className="group rounded-3xl bg-[var(--surface-raised)] text-ink overflow-hidden flex flex-col justify-between shadow-lg transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-cream-deep">
                   <Picture
@@ -1504,7 +1504,7 @@ export function EventsPreviewBand({
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs text-ink-500">
-                      <span className="font-heading font-bold text-hibiscus uppercase tracking-wider">
+                      <span className="font-heading font-bold text-hibiscus ">
                         {evt.category}
                       </span>
                       <span className="font-heading font-semibold tabular-nums">
@@ -1521,8 +1521,8 @@ export function EventsPreviewBand({
                   <div className="pt-4 border-t border-line flex items-center justify-between gap-2">
                     <button
                       type="button"
-                      onClick={() => downloadEventIcs(evt, dest?.name || 'Kora Living')}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-papaya-700 cursor-pointer transition-colors"
+                      onClick={() => downloadEventIcs(evt, dest?.name || 'Nomlyi')}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-[var(--accent)] cursor-pointer transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Add to .ics</span>
@@ -1565,11 +1565,11 @@ export function StoriesCarouselSection({ stories }: { stories: MemberStory[] }) 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Resident Voices
             </p>
             {SITE_CONFIG.isDemoContent && (
-              <span className="rounded-md border border-line bg-cream-deep px-2 py-0.5 text-[10px] font-heading font-bold uppercase tracking-wider text-ink-700">
+              <span className="rounded-md border border-line bg-cream-deep px-2 py-0.5 text-[10px] font-heading font-bold  text-ink-700">
                 {SITE_CONFIG.demoBadgeLabel}
               </span>
             )}
@@ -1584,7 +1584,7 @@ export function StoriesCarouselSection({ stories }: { stories: MemberStory[] }) 
             type="button"
             onClick={() => setIdx((p) => (p - 1 + stories.length) % stories.length)}
             aria-label="Previous story"
-            className="w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center hover:bg-cream-deep cursor-pointer transition-colors"
+            className="w-10 h-10 rounded-xl border border-line bg-[var(--surface-raised)] flex items-center justify-center hover:bg-cream-deep cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -1592,7 +1592,7 @@ export function StoriesCarouselSection({ stories }: { stories: MemberStory[] }) 
             type="button"
             onClick={() => setIdx((p) => (p + 1) % stories.length)}
             aria-label="Next story"
-            className="w-10 h-10 rounded-xl border border-line bg-white flex items-center justify-center hover:bg-cream-deep cursor-pointer transition-colors"
+            className="w-10 h-10 rounded-xl border border-line bg-[var(--surface-raised)] flex items-center justify-center hover:bg-cream-deep cursor-pointer transition-colors"
           >
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -1602,7 +1602,7 @@ export function StoriesCarouselSection({ stories }: { stories: MemberStory[] }) 
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="rounded-3xl border border-line bg-white p-7 sm:p-10 shadow-sm space-y-6 overflow-hidden"
+        className="rounded-3xl border border-line bg-[var(--surface-raised)] p-7 sm:p-10 shadow-sm space-y-6 overflow-hidden"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -1638,7 +1638,7 @@ export function StoriesCarouselSection({ stories }: { stories: MemberStory[] }) 
               type="button"
               onClick={() => setIdx(i)}
               aria-label={`View story from ${s.memberName}`}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              className={`h-2 rounded-full transition-[transform,background-color,border-color,color,opacity] duration-300 cursor-pointer ${
                 i === idx ? 'w-7 bg-papaya' : 'w-2 bg-line hover:bg-ink-500/40'
               }`}
             />
@@ -1658,7 +1658,7 @@ export function PostsPreviewSection({ posts }: { posts: JournalPost[] }) {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-line">
       <div className="flex items-end justify-between gap-4 mb-10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700 mb-2">
+          <p className="text-xs font-semibold  text-[var(--accent)] mb-2">
             The Post
           </p>
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-ink">
@@ -1667,7 +1667,7 @@ export function PostsPreviewSection({ posts }: { posts: JournalPost[] }) {
         </div>
         <Link
           to="/the-post"
-          className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-papaya-700 whitespace-nowrap"
+          className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-[var(--accent)] whitespace-nowrap"
         >
           <span>Read journal</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1686,7 +1686,7 @@ export function PostsPreviewSection({ posts }: { posts: JournalPost[] }) {
             <Link
               to={`/the-post/${post.slug}`}
               data-cursor="View"
-              className="group h-full rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+              className="group h-full rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md hover:-translate-y-0.5 transition-[transform,background-color,border-color,color,opacity] duration-300"
             >
               <div className="aspect-[4/3] overflow-hidden bg-cream-deep">
                 <Picture
@@ -1699,11 +1699,11 @@ export function PostsPreviewSection({ posts }: { posts: JournalPost[] }) {
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs text-ink-500">
-                    <span className="font-semibold text-papaya-700">{post.category}</span>
+                    <span className="font-semibold text-[var(--accent)]">{post.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{post.readMinutes} min read</span>
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-ink leading-snug group-hover:text-papaya-700 transition-colors">
+                  <h3 className="font-heading text-lg font-bold text-ink leading-snug group-hover:text-[var(--accent)] transition-colors">
                     {post.title}
                   </h3>
                   <p className="text-xs text-ink-700 line-clamp-2 leading-relaxed">{post.excerpt}</p>
@@ -1736,7 +1736,7 @@ export function FinalCtaSection({ rooms }: { rooms: RoomType[] }) {
         <Monstera className="hidden lg:block absolute right-12 -top-8 w-24 h-24 opacity-40" />
 
         <div className="relative z-10 space-y-2 max-w-xl">
-          <p className="inline-flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-papaya-700 tabular-nums">
+          <p className="inline-flex items-center gap-2 text-xs font-heading font-bold  text-[var(--accent)] tabular-nums">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             <span>
               {totalOpenUnits > 0

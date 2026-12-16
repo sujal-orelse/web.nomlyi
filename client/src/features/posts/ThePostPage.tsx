@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Drawer } from '@/components/ui/Drawer';
 import { Picture } from '@/components/ui/Picture';
@@ -44,7 +44,7 @@ export function ThePostPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
       <div className="max-w-2xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">The Post</p>
+        <p className="text-xs font-semibold  text-[var(--accent)]">The Post</p>
         <h1 className="font-heading text-4xl font-bold text-ink">
           Field notes on architectural quiet, slow travel, and distributed work.
         </h1>
@@ -59,7 +59,7 @@ export function ThePostPage() {
             className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
               category === cat
                 ? 'bg-ink text-white'
-                : 'bg-white border border-line text-ink-700 hover:bg-cream-deep'
+                : 'bg-[var(--surface-raised)] border border-line text-ink-700 hover:bg-cream-deep'
             }`}
           >
             {cat === 'all' ? 'All essays' : cat}
@@ -73,7 +73,7 @@ export function ThePostPage() {
             key={post.id}
             type="button"
             onClick={() => openPost(post.slug)}
-            className="text-left group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-all cursor-pointer"
+            className="text-left group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-[transform,background-color,border-color,color,opacity] cursor-pointer"
           >
             <div className="aspect-[4/3] overflow-hidden bg-cream-deep w-full">
               <Picture
@@ -90,7 +90,7 @@ export function ThePostPage() {
                   <span aria-hidden="true">·</span>
                   <span>{post.readMinutes} min read</span>
                 </div>
-                <h2 className="font-heading text-xl font-bold text-ink leading-snug group-hover:text-papaya-700 transition-colors">
+                <h2 className="font-heading text-xl font-bold text-ink leading-snug group-hover:text-[var(--accent)] transition-colors">
                   {post.title}
                 </h2>
                 <p className="text-xs text-ink-700 leading-relaxed">{post.excerpt}</p>
@@ -119,7 +119,7 @@ export function ThePostPage() {
             <div className="sticky top-0 z-10 -mx-6 -mt-6 px-6 pt-2 pb-2 bg-cream/95 backdrop-blur-xs">
               <div className="h-1.5 w-full rounded-full bg-line overflow-hidden">
                 <div
-                  className="h-full bg-papaya transition-all duration-150"
+                  className="h-full bg-papaya transition-[transform,background-color,border-color,color,opacity] duration-150"
                   style={{ width: `${Math.max(12, readProgress)}%` }}
                 />
               </div>
@@ -148,7 +148,7 @@ export function ThePostPage() {
 
               {relatedPosts.length > 0 && (
                 <div className="pt-5 border-t border-line space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
+                  <p className="text-xs font-semibold  text-ink-500">
                     Read next
                   </p>
                   <div className="space-y-2">
@@ -157,7 +157,7 @@ export function ThePostPage() {
                         key={rp.id}
                         type="button"
                         onClick={() => openPost(rp.slug)}
-                        className="w-full rounded-2xl border border-line bg-white p-3.5 text-left hover:border-papaya transition-colors cursor-pointer"
+                        className="w-full rounded-2xl border border-line bg-[var(--surface-raised)] p-3.5 text-left hover:border-papaya transition-colors cursor-pointer"
                       >
                         <p className="text-[11px] font-semibold text-[#006E6E]">{rp.category}</p>
                         <p className="font-heading text-sm font-bold text-ink mt-0.5">

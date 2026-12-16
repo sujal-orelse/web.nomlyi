@@ -45,7 +45,7 @@ export function NewsletterDrawer() {
         }),
       });
       setDone(true);
-      showToast('Subscribed to Kora Living dispatches.');
+      showToast('Subscribed to Nomlyi dispatches.');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Subscription failed.');
     } finally {
@@ -57,7 +57,7 @@ export function NewsletterDrawer() {
     <Drawer
       open={isOpen}
       onClose={closeDrawer}
-      title="Join the Kora dispatch"
+      title="Join the Nomlyi dispatch"
       subtitle="Seasonal room releases, new house openings, and slow-travel essays once a month."
     >
       {done ? (

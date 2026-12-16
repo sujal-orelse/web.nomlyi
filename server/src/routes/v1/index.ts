@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Router, type Response } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { env } from '../../config/env';
 import { mutateDb, readDb } from '../../db/store';
 import {
@@ -31,7 +31,11 @@ import {
   dealUpsertSchema,
   destinationUpsertSchema,
   eventUpsertSchema,
+  journalEntrySchema,
   loginSchema,
+  nomiRecommendSchema,
+  partnerOnboardSchema,
+  partnerStatusSchema,
   postUpsertSchema,
   registerSchema,
   retreatLeadSchema,
@@ -41,7 +45,9 @@ import {
   subscriberSchema,
   voucherUpsertSchema,
   voucherValidateSchema,
+  wellnessAssessmentSchema,
 } from '../../validators/schemas';
+import { generateNomiRecommendation } from '../../services/nomiIntelligence';
 
 const router = Router();
 
@@ -725,7 +731,7 @@ router.post(
           ...existingRsvps,
           // Account for seeded initial rsvpCount when no individual records exist yet
           ...Array.from({ length: Math.max(0, event.rsvpCount - existingRsvps.length) }).map(
-            (_, idx) => ({ email: `seed-${idx}@kora.internal`, status: 'confirmed' as const })
+            (_, idx) => ({ email: `seed-${idx}@nomlyi.internal`, status: 'confirmed' as const })
           ),
         ],
         email: input.email,
@@ -855,11 +861,17 @@ router.get(
           openRetreats,
           subscribersCount: db.subscribers.length,
           coworkNewCount: db.coworkEnquiries.filter((c) => c.status === 'new').length,
+          wellnessAssessmentsCount: (db.wellnessAssessments || []).length,
+          activePartnersCount: (db.partnerApplications || []).filter((p) => p.status === 'active').length,
+          pendingPartnersCount: (db.partnerApplications || []).filter((p) => p.status === 'pending').length,
+          journalEntriesCount: (db.journalEntries || []).length,
         },
         bookings: db.bookings,
         coworkEnquiries: db.coworkEnquiries,
         retreatLeads: db.retreatLeads,
         subscribers: db.subscribers,
+        wellnessAssessments: db.wellnessAssessments || [],
+        partnerApplications: db.partnerApplications || [],
         destinations: db.destinations,
         roomTypes: db.roomTypes,
         coworkSpaces: db.coworkSpaces,
@@ -1231,8 +1243,168 @@ router.get(
     }
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="kora-${type}-${todayIso()}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="nomlyi-${type}-${todayIso()}.csv"`);
     res.send(lines.join('\n'));
+  })
+);
+
+// ================= WELLNESS, NOMI AI & ECOSYSTEM =================
+
+router.post(
+  '/nomi/recommend',
+  publicWriteLimiter,
+  asyncHandler(async (req, res) => {
+    const input = nomiRecommendSchema.parse(req.body);
+    const recommendation = await generateNomiRecommendation(input);
+    res.json({ success: true, data: recommendation });
+  })
+);
+
+router.post(
+  '/wellness/assessments',
+  publicWriteLimiter,
+  optionalAuth,
+  asyncHandler(async (req: AuthenticatedRequest, res) => {
+    const input = wellnessAssessmentSchema.parse(req.body);
+    const recommendation = await generateNomiRecommendation({
+      energy: input.energy,
+      focus: input.focus,
+      burnoutRisk: input.burnoutRisk,
+      goal: input.goal,
+    });
+
+    const saved = await mutateDb((db) => {
+      db.wellnessAssessments ??= [];
+      const entry = {
+        id: `wa_${crypto.randomUUID().slice(0, 8)}`,
+        userId: req.user?.sub,
+        email: input.email || req.user?.email,
+        energy: input.energy,
+        focus: input.focus,
+        burnoutRisk: input.burnoutRisk,
+        goal: input.goal,
+        wellnessScore: recommendation.wellnessScore,
+        recommendedHouse: recommendation.recommendedHouse,
+        plan: recommendation.plan,
+        cadence: recommendation.cadence,
+        createdAt: new Date().toISOString(),
+      };
+      db.wellnessAssessments.unshift(entry);
+      return entry;
+    });
+
+    res.status(201).json({
+      success: true,
+      data: {
+        assessment: saved,
+        recommendation,
+      },
+    });
+  })
+);
+
+router.get(
+  '/account/nomlyi-one',
+  requireAuth,
+  asyncHandler(async (req: AuthenticatedRequest, res) => {
+    const db = readDb();
+    const userId = req.user!.sub;
+    const email = req.user!.email;
+    const assessments = (db.wellnessAssessments || []).filter(
+      (a) => a.userId === userId || (a.email && a.email.toLowerCase() === email.toLowerCase())
+    );
+    const journalEntries = (db.journalEntries || []).filter((j) => j.userId === userId);
+    const bookingsCount = db.bookings.filter(
+      (b) => b.userId === userId || b.guestEmail.toLowerCase() === email.toLowerCase()
+    ).length;
+
+    res.json({
+      success: true,
+      data: {
+        assessments,
+        journalEntries,
+        loyalty: {
+          tier: bookingsCount >= 2 ? 'Nomlyi One Voyager' : 'Nomlyi One Explorer',
+          staysCount: bookingsCount,
+          memberDiscountPercent: 15,
+          nextReward: bookingsCount >= 2 ? 'Complimentary airport transfer + 2 guest studio passes' : 'Complete 2 stays for Voyager perks',
+        },
+      },
+    });
+  })
+);
+
+router.post(
+  '/account/journal',
+  requireAuth,
+  asyncHandler(async (req: AuthenticatedRequest, res) => {
+    const input = journalEntrySchema.parse(req.body);
+    const entry = await mutateDb((db) => {
+      db.journalEntries ??= [];
+      const created = {
+        id: `jrn_${crypto.randomUUID().slice(0, 8)}`,
+        userId: req.user!.sub,
+        title: input.title,
+        reflection: input.reflection,
+        mood: input.mood,
+        houseOrEvent: input.houseOrEvent,
+        createdAt: new Date().toISOString(),
+      };
+      db.journalEntries.unshift(created);
+      return created;
+    });
+    res.status(201).json({ success: true, data: entry });
+  })
+);
+
+router.post(
+  '/partners/onboard',
+  publicWriteLimiter,
+  asyncHandler(async (req, res) => {
+    const input = partnerOnboardSchema.parse(req.body);
+    const created = await mutateDb((db) => {
+      db.partnerApplications ??= [];
+      const now = new Date().toISOString();
+      const reference = nextSequenceReference(
+        'PRT',
+        db.partnerApplications.map((p) => p.reference),
+        new Date().getUTCFullYear()
+      );
+      const record = {
+        id: `prt_${crypto.randomUUID().slice(0, 8)}`,
+        reference,
+        organizationName: input.organizationName,
+        category: input.category,
+        contactName: input.contactName,
+        contactEmail: input.contactEmail,
+        location: input.location,
+        wellnessOfferings: input.wellnessOfferings,
+        notes: input.notes,
+        status: 'pending' as const,
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.partnerApplications.unshift(record);
+      return record;
+    });
+    res.status(201).json({ success: true, data: created });
+  })
+);
+
+router.patch(
+  '/admin/partners/:id/status',
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const input = partnerStatusSchema.parse(req.body);
+    const updated = await mutateDb((db) => {
+      db.partnerApplications ??= [];
+      const item = db.partnerApplications.find((p) => p.id === req.params.id);
+      if (!item) throw new AppError(404, 'NOT_FOUND', 'Partner application not found.');
+      item.status = input.status;
+      item.updatedAt = new Date().toISOString();
+      return item;
+    });
+    res.json({ success: true, data: updated });
   })
 );
 

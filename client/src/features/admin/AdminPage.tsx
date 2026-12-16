@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+﻿import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -17,7 +17,7 @@ import { Drawer } from '@/components/ui/Drawer';
 import { Input, Textarea } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { StatusBadge, Skeleton } from '@/components/ui/StatusAndCard';
-import { KoraLogo } from '@/graphics/KoraLogo';
+import { NomlyiLogo } from '@/graphics/NomlyiLogo';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/hooks/useAuth';
 import { useSiteData } from '@/hooks/useSiteData';
@@ -31,10 +31,12 @@ import type {
   Destination,
   JournalPost,
   NewsletterSubscriber,
+  PartnerApplication,
   RetreatLead,
   RoomType,
   SiteSettings,
   Voucher,
+  WellnessAssessment,
 } from '@/types/api';
 
 interface AdminOverview {
@@ -44,11 +46,17 @@ interface AdminOverview {
     openRetreats: number;
     subscribersCount: number;
     coworkNewCount: number;
+    wellnessAssessmentsCount?: number;
+    activePartnersCount?: number;
+    pendingPartnersCount?: number;
+    journalEntriesCount?: number;
   };
   bookings: BookingRequest[];
   coworkEnquiries: CoworkEnquiry[];
   retreatLeads: RetreatLead[];
   subscribers: NewsletterSubscriber[];
+  wellnessAssessments?: WellnessAssessment[];
+  partnerApplications?: PartnerApplication[];
   destinations: Destination[];
   roomTypes: RoomType[];
   events: CommunityEvent[];
@@ -58,7 +66,7 @@ interface AdminOverview {
   settings: SiteSettings;
 }
 
-type AdminSection = 'dashboard' | 'bookings' | 'cowork' | 'retreats' | 'rooms' | 'content' | 'settings';
+type AdminSection = 'dashboard' | 'bookings' | 'cowork' | 'retreats' | 'rooms' | 'ecosystem' | 'content' | 'settings';
 
 export function AdminPage() {
   const { user, loading: authLoading, adminClaim, adminLogin, logout } = useAuth();
@@ -301,6 +309,19 @@ export function AdminPage() {
     await loadOverview();
   }
 
+  async function handlePartnerStatus(id: string, status: 'pending' | 'active' | 'paused') {
+    try {
+      await apiRequest(`/admin/partners/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ status }),
+      });
+      showToast(`Partner status updated to ${status}.`);
+      await loadOverview();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Unable to update partner status.', 'error');
+    }
+  }
+
   async function handleSaveSettings(e: FormEvent) {
     e.preventDefault();
     await apiRequest('/admin/settings', {
@@ -333,7 +354,7 @@ export function AdminPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `kora-${type}.csv`;
+    a.download = `nomlyi-${type}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -367,11 +388,11 @@ export function AdminPage() {
     const isClaim = !adminStatus.claimed;
     return (
       <div className="min-h-screen bg-cream-50 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-3xl border border-line bg-white p-7 space-y-6 shadow-sm">
+        <div className="w-full max-w-md rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-6 shadow-sm">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <KoraLogo variant="color" animateOnMount={false} className="h-16 w-auto" />
-              <Link to="/" className="text-xs font-semibold text-papaya-700 hover:underline">
+              <NomlyiLogo variant="color" animateOnMount={false} className="h-16 w-auto" />
+              <Link to="/" className="text-xs font-semibold text-[var(--accent)] hover:underline">
                 ← Back to site
               </Link>
             </div>
@@ -380,7 +401,7 @@ export function AdminPage() {
             </h1>
             <p className="text-xs text-ink-700 leading-relaxed">
               {isClaim
-                ? 'First-run setup: choose an admin passcode (8+ characters) to unlock the Kora Living management console.'
+                ? 'First-run setup: choose an admin passcode (8+ characters) to unlock the Nomlyi management console.'
                 : 'Enter your house admin passcode to manage bookings, deals, retreats, rooms, and settings.'}
             </p>
           </div>
@@ -423,6 +444,7 @@ export function AdminPage() {
     { id: 'cowork', label: 'Cowork Enquiries', icon: Inbox },
     { id: 'retreats', label: 'Retreat Leads', icon: Inbox },
     { id: 'rooms', label: 'Rooms & Dates', icon: BedDouble },
+    { id: 'ecosystem', label: 'Ecosystem & Partners', icon: LayoutDashboard },
     { id: 'content', label: 'Deals, Vouchers & Subscribers', icon: Tag },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
@@ -430,10 +452,10 @@ export function AdminPage() {
   return (
     <div className="min-h-screen bg-cream-50 flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-line shrink-0 flex flex-col justify-between">
+      <aside className="w-full md:w-64 bg-[var(--surface-raised)] border-b md:border-b-0 md:border-r border-line shrink-0 flex flex-col justify-between">
         <div className="p-5 space-y-6">
           <div className="space-y-2">
-            <KoraLogo variant="color" animateOnMount={false} className="h-14 w-auto" />
+            <NomlyiLogo variant="color" animateOnMount={false} className="h-14 w-auto" />
             <div>
               <p className="font-heading text-lg font-bold text-ink-900">House Admin</p>
               <p className="text-xs text-ink-500 mt-0.5">{user.email}</p>
@@ -507,7 +529,7 @@ export function AdminPage() {
                     { label: 'Open Retreat Leads', value: overview.metrics.openRetreats },
                     { label: 'Dispatch Subscribers', value: overview.metrics.subscribersCount },
                   ].map((kpi) => (
-                    <div key={kpi.label} className="rounded-2xl border border-line bg-white p-5">
+                    <div key={kpi.label} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5">
                       <p className="text-xs text-ink-500">{kpi.label}</p>
                       <p className="font-heading text-2xl font-bold text-ink-900 mt-2 tabular-nums">
                         {kpi.value}
@@ -516,7 +538,7 @@ export function AdminPage() {
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-line bg-white overflow-hidden">
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-hidden">
                   <div className="px-5 py-4 border-b border-line flex items-center justify-between">
                     <h2 className="font-heading text-lg font-bold text-ink-900">Recent Booking Requests</h2>
                     <Button size="sm" variant="secondary" onClick={() => setSection('bookings')}>
@@ -567,13 +589,13 @@ export function AdminPage() {
                       placeholder="Search ref, guest, email..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="h-10 rounded-xl border border-line bg-white px-3 text-xs w-full sm:w-60"
+                      className="h-10 rounded-xl border border-line bg-[var(--surface-raised)] px-3 text-xs w-full sm:w-60"
                     />
                     <select
                       aria-label="Filter booking status"
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="h-10 rounded-xl border border-line bg-white px-3 text-xs"
+                      className="h-10 rounded-xl border border-line bg-[var(--surface-raised)] px-3 text-xs"
                     >
                       <option value="all">All statuses</option>
                       <option value="pending">Pending</option>
@@ -589,7 +611,7 @@ export function AdminPage() {
                   </Button>
                 </div>
 
-                <div className="rounded-2xl border border-line bg-white overflow-x-auto">
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-cream-100/70 text-ink-700 border-b border-line">
                       <tr>
@@ -656,7 +678,7 @@ export function AdminPage() {
                     <span>Export CSV</span>
                   </Button>
                 </div>
-                <div className="rounded-2xl border border-line bg-white overflow-x-auto">
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-cream-100/70 text-ink-700 border-b border-line">
                       <tr>
@@ -712,7 +734,7 @@ export function AdminPage() {
                     <span>Export CSV</span>
                   </Button>
                 </div>
-                <div className="rounded-2xl border border-line bg-white overflow-x-auto">
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-cream-100/70 text-ink-700 border-b border-line">
                       <tr>
@@ -769,7 +791,7 @@ export function AdminPage() {
                 {overview.roomTypes.map((room) => {
                   const dest = overview.destinations.find((d) => d.id === room.destinationId);
                   return (
-                    <div key={room.id} className="rounded-2xl border border-line bg-white p-5 space-y-3">
+                    <div key={room.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-3">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <p className="text-xs text-ink-500">
@@ -801,7 +823,7 @@ export function AdminPage() {
                   {/* Seasonal Deals CRUD */}
                   <div className="space-y-4">
                     <h2 className="font-heading text-xl font-bold text-ink-900">Seasonal Deals</h2>
-                    <form onSubmit={handleCreateDeal} className="rounded-2xl border border-line bg-white p-5 space-y-3">
+                    <form onSubmit={handleCreateDeal} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-3">
                       <Input
                         label="Deal title"
                         placeholder="Monsoon Cliff Pass"
@@ -842,7 +864,7 @@ export function AdminPage() {
 
                     <div className="space-y-2">
                       {(overview.deals || []).map((d) => (
-                        <div key={d.id} className="rounded-2xl border border-line bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div key={d.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="font-heading text-sm font-bold text-ink-900">
                               {d.title} · <span className="font-heading text-xs">{d.voucherCode}</span>
@@ -863,7 +885,7 @@ export function AdminPage() {
                   {/* Vouchers */}
                   <div className="space-y-4">
                     <h2 className="font-heading text-xl font-bold text-ink-900">Voucher Codes</h2>
-                    <form onSubmit={handleCreateVoucher} className="rounded-2xl border border-line bg-white p-5 space-y-3">
+                    <form onSubmit={handleCreateVoucher} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <Input
                           label="Code"
@@ -901,7 +923,7 @@ export function AdminPage() {
 
                     <div className="space-y-2">
                       {overview.vouchers.map((v) => (
-                        <div key={v.id} className="rounded-2xl border border-line bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div key={v.id} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <p className="font-heading text-sm font-bold text-ink-900">
                               {v.code} · {v.discountPercent}% off
@@ -924,7 +946,7 @@ export function AdminPage() {
                   <h2 className="font-heading text-xl font-bold text-ink-900">
                     Newsletter Subscribers ({overview.subscribers.length})
                   </h2>
-                  <div className="rounded-2xl border border-line bg-white divide-y divide-line">
+                  <div className="rounded-2xl border border-line bg-[var(--surface-raised)] divide-y divide-line">
                     {overview.subscribers.map((sub) => (
                       <div key={sub.id} className="p-4 flex items-center justify-between text-xs">
                         <div>
@@ -939,10 +961,115 @@ export function AdminPage() {
               </div>
             )}
 
+            {section === 'ecosystem' && (
+              <div className="space-y-8">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { label: 'Wellness Checks', value: overview.metrics.wellnessAssessmentsCount ?? 0 },
+                    { label: 'Active Partners', value: overview.metrics.activePartnersCount ?? 0 },
+                    { label: 'Pending Partners', value: overview.metrics.pendingPartnersCount ?? 0 },
+                    { label: 'Nomlyi One Journals', value: overview.metrics.journalEntriesCount ?? 0 },
+                  ].map((kpi) => (
+                    <div key={kpi.label} className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5">
+                      <p className="text-xs text-ink-500">{kpi.label}</p>
+                      <p className="font-heading text-2xl font-bold text-ink-900 mt-2 tabular-nums">
+                        {kpi.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-hidden">
+                  <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+                    <h2 className="font-heading text-lg font-bold text-ink-900">
+                      Northbound Partner Onboarding ({(overview.partnerApplications || []).length})
+                    </h2>
+                    <Link to="/ecosystem" className="text-xs font-semibold text-coral hover:underline">
+                      Open public onboarding form →
+                    </Link>
+                  </div>
+                  {(overview.partnerApplications || []).length === 0 ? (
+                    <p className="p-6 text-xs text-ink-500">
+                      No Northbound partner applications yet. Submissions from /ecosystem appear here.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-line">
+                      {(overview.partnerApplications || []).map((p) => (
+                        <div key={p.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div className="space-y-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-heading text-xs font-bold text-ink-500">{p.reference}</span>
+                              <span className="rounded-full bg-cream-deep px-2.5 py-0.5 text-[11px] font-semibold text-plum">
+                                {p.category}
+                              </span>
+                              <span className="rounded-full bg-cream-100 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-ink-700">
+                                {p.status}
+                              </span>
+                            </div>
+                            <p className="font-heading text-sm font-bold text-ink-900">
+                              {p.organizationName} · {p.location}
+                            </p>
+                            <p className="text-xs text-ink-700">
+                              {p.contactName} ({p.contactEmail}) · Offerings: {p.wellnessOfferings.join(', ')}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <Button
+                              size="sm"
+                              variant={p.status === 'active' ? 'primary' : 'secondary'}
+                              onClick={() => handlePartnerStatus(p.id, 'active')}
+                            >
+                              Activate
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              onClick={() => handlePartnerStatus(p.id, 'paused')}
+                            >
+                              Pause
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-hidden">
+                  <div className="px-5 py-4 border-b border-line">
+                    <h2 className="font-heading text-lg font-bold text-ink-900">
+                      Recent Wellness Assessments ({(overview.wellnessAssessments || []).length})
+                    </h2>
+                  </div>
+                  {(overview.wellnessAssessments || []).length === 0 ? (
+                    <p className="p-6 text-xs text-ink-500">
+                      No saved wellness checks yet. Results from /wellness appear here.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-line">
+                      {(overview.wellnessAssessments || []).slice(0, 10).map((a) => (
+                        <div key={a.id} className="p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+                          <div>
+                            <p className="font-heading font-bold text-ink-900">
+                              Score {a.wellnessScore}/100 · {a.recommendedHouse}
+                            </p>
+                            <p className="text-ink-500">
+                              Goal: {a.goal} · Energy {a.energy}/10 · Focus {a.focus}/10 · Burnout {a.burnoutRisk}/10
+                            </p>
+                          </div>
+                          <span className="text-ink-500">{formatReadableDate(a.createdAt)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {section === 'settings' && (
               <form
                 onSubmit={handleSaveSettings}
-                className="max-w-xl rounded-2xl border border-line bg-white p-6 space-y-4"
+                className="max-w-xl rounded-2xl border border-line bg-[var(--surface-raised)] p-6 space-y-4"
               >
                 <h2 className="font-heading text-xl font-bold text-ink-900">Site & Pricing Settings</h2>
                 <Input
@@ -991,7 +1118,7 @@ export function AdminPage() {
       >
         {selectedBooking && (
           <form onSubmit={saveBookingUpdate} className="space-y-4">
-            <div className="rounded-2xl border border-line bg-white p-4 text-xs space-y-1.5">
+            <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 text-xs space-y-1.5">
               <p>
                 <strong>Dates:</strong> {formatReadableDate(selectedBooking.checkInDate)} →{' '}
                 {formatReadableDate(selectedBooking.checkOutDate)} ({selectedBooking.nights} nights)
@@ -1121,7 +1248,7 @@ export function AdminPage() {
                 <p className="text-xs text-ink-700">No dates blocked.</p>
               ) : (
                 blockRoom.blockedDates.map((d) => (
-                  <div key={d} className="flex items-center justify-between rounded-xl border border-line bg-white px-3 py-2 text-xs">
+                  <div key={d} className="flex items-center justify-between rounded-xl border border-line bg-[var(--surface-raised)] px-3 py-2 text-xs">
                     <span className="font-heading">{d}</span>
                     <button
                       type="button"

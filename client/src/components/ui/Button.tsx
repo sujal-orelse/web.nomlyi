@@ -10,19 +10,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-papaya text-ink hover:bg-papaya-700 hover:text-white border border-transparent shadow-xs font-semibold',
+    'bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] border border-transparent font-medium',
   secondary:
-    'bg-white text-ink border border-line hover:bg-cream-deep',
+    'bg-[var(--surface-raised)] text-[var(--ink)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface)] font-medium',
   ghost:
-    'bg-transparent text-ink hover:bg-cream-deep/70 border border-transparent',
+    'bg-transparent text-[var(--ink)] hover:bg-[var(--surface)] border border-transparent font-medium',
   forest:
-    'bg-indigo-night text-white hover:bg-ink border border-transparent font-semibold',
+    'bg-[var(--ink)] text-[var(--bg)] hover:opacity-90 border border-transparent font-medium',
   lagoon:
-    'bg-lagoon text-ink hover:opacity-90 border border-transparent font-semibold',
+    'bg-[var(--secondary-accent)] text-[var(--accent-ink)] hover:opacity-90 border border-transparent font-medium',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {
-  sm: 'h-9 px-3.5 text-xs',
+  sm: 'h-9 px-4 text-xs',
   md: 'h-11 px-5 text-sm',
   lg: 'h-12 px-6 text-sm',
 };
@@ -58,10 +58,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (window.matchMedia('(pointer: coarse)').matches) return;
       const rect = innerRef.current.getBoundingClientRect();
-      const dx = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 10;
-      const dy = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 10;
-      const clampedX = Math.max(-6, Math.min(6, dx));
-      const clampedY = Math.max(-6, Math.min(6, dy));
+      const dx = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 8;
+      const dy = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 8;
+      const clampedX = Math.max(-5, Math.min(5, dx));
+      const clampedY = Math.max(-5, Math.min(5, dy));
       innerRef.current.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0)`;
     }
 
@@ -79,7 +79,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || loading}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className={`font-heading inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap shrink-0 transition-all duration-150 active:scale-[0.99] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-lagoon disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        className={`font-heading inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap shrink-0 transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
         {...props}
       >
         {loading && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}

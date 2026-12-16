@@ -1,6 +1,8 @@
 export const SITE_CONFIG = {
-  brandName: 'kora',
-  fullBrandName: 'Kora Living',
+  brandName: 'nomlyi',
+  fullBrandName: 'Nomlyi',
+  ecosystemTagline: 'Stay · Work · Unwind · Belong',
+  technologyPartner: 'ORELSE',
   tagline: 'Tropical modernist coliving houses, quiet acoustic studios, and team offsites across India.',
   // Guard any placeholder reviews or illustrative figures under this flag so visitors never mistake demo proof for real metrics
   isDemoContent: true,
@@ -10,7 +12,7 @@ export const SITE_CONFIG = {
     whatsappNumber: '+919820045120',
     phoneDisplay: '+91 98200 45120',
     phoneHref: 'tel:+919820045120',
-    email: 'concierge@koraliving.in',
+    email: 'concierge@nomlyi.in',
     replyPromise: 'We reply the same day',
     instagramUrl: 'https://instagram.com',
     linkedinUrl: 'https://linkedin.com',
@@ -25,7 +27,7 @@ export const V3_TOKENS = {
   lagoon: '#00A6A6',
   lagoonDark: '#006E6E',
   palm: '#0B7A55',
-  indigoNight: '#1B1F4B',
+  indigoNight: '#161615',
   cream: '#FFF9EF',
   creamDeep: '#FFEBCB',
   ink: '#0F2A2E',

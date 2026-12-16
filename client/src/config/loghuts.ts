@@ -72,4 +72,27 @@ export const LOGHUTS_BY_NOMLYI = {
     { time: '45 min', place: 'Kangra Airport', detail: 'DHM domestic arrivals' },
   ],
   eveningsQuote: 'Quiet pathways, warm rooms and the forest after dusk.',
+  storyCards: [
+    {
+      label: 'Reception & Restaurant',
+      title: 'A warm welcome in the woods.',
+      description: 'Your arrival point, with space to settle in and dine.',
+      note: 'Visualisations: illuminated signage, stone-wall finish and potted plants digitally enhanced.',
+      image: '/media/loghuts/reception-front.jpg',
+    },
+    {
+      label: 'Evenings at Loghuts',
+      title: 'Follow the lights. Slow down.',
+      description: 'Quiet pathways, warm rooms and the forest after dusk.',
+      note: 'Winter property photographs. Snow and weather conditions vary.',
+      image: '/media/loghuts/evenings-pathways.jpg',
+    },
+    {
+      label: 'Room Comforts & Arrival',
+      title: 'Make yourself at home.',
+      description: 'Breakfast included. Your day unfolds at your own pace.',
+      note: 'Room layouts and views vary by category. Ask us for your room details.',
+      image: '/media/loghuts/sky-dome-bedroom.jpg',
+    },
+  ],
 } as const;

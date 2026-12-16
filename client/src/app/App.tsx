@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from '@/hooks/useTheme';
 import { AuthProvider } from '@/hooks/useAuth';
 import { SiteDataProvider } from '@/hooks/useSiteData';
 import { LanguageProvider } from '@/i18n/translations';
@@ -9,6 +10,8 @@ import { HomePage } from '@/features/home/HomePage';
 import { DestinationsPage, DestinationDetailPage } from '@/features/destinations/DestinationsPage';
 import { ColivePage } from '@/features/rooms/ColivePage';
 import { CoworkPage } from '@/features/cowork/CoworkPage';
+import { BusinessOpsPage } from '@/features/business/BusinessOpsPage';
+import { WellnessPage } from '@/features/wellness/WellnessPage';
 import { TeamRetreatsPage } from '@/features/retreats/TeamRetreatsPage';
 import { EventsPage } from '@/features/events/EventsPage';
 import { ThePostPage } from '@/features/posts/ThePostPage';
@@ -26,11 +29,15 @@ import {
 } from '@/features/pages/InfoPages';
 import { AccountBookingsPage } from '@/features/account/AccountBookingsPage';
 import { AdminPage } from '@/features/admin/AdminPage';
+import { EcosystemPage } from '@/features/ecosystem/EcosystemPage';
+import { JoinPage } from '@/features/join/JoinPage';
+import { PlanWithNomiPage } from '@/features/nomi/PlanWithNomiPage';
 
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <LanguageProvider>
+      <ThemeProvider>
+        <LanguageProvider>
         <ToastProvider>
           <AuthProvider>
             <SiteDataProvider>
@@ -43,11 +50,16 @@ export function App() {
                     <Route path="/trail" element={<TrailPage />} />
                     <Route path="/colive" element={<ColivePage />} />
                     <Route path="/cowork" element={<CoworkPage />} />
+                    <Route path="/business-ops" element={<BusinessOpsPage />} />
+                    <Route path="/wellness" element={<WellnessPage />} />
                     <Route path="/team-retreats" element={<TeamRetreatsPage />} />
                     <Route path="/events" element={<EventsPage />} />
                     <Route path="/the-post" element={<ThePostPage />} />
                     <Route path="/the-post/:slug" element={<ThePostPage />} />
                     <Route path="/membership" element={<MembershipPage />} />
+                    <Route path="/ecosystem" element={<EcosystemPage />} />
+                    <Route path="/join" element={<JoinPage />} />
+                    <Route path="/plan-with-nomi" element={<PlanWithNomiPage />} />
                     <Route path="/deals" element={<DealsPage />} />
                     <Route path="/brand" element={<BrandPage />} />
                     <Route path="/about" element={<AboutPage />} />
@@ -67,7 +79,8 @@ export function App() {
             </SiteDataProvider>
           </AuthProvider>
         </ToastProvider>
-      </LanguageProvider>
+        </LanguageProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { DayPicker, type DateRange, type DayButtonProps } from 'react-day-picker';
 import { addDays, differenceInCalendarDays, format, isBefore, parseISO, startOfDay } from 'date-fns';
 import { Calendar as CalendarIcon, ChevronDown } from 'lucide-react';
@@ -118,12 +118,12 @@ export function DateRangePopover({
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((v) => !v)}
-        className={`h-11 w-full rounded-xl border bg-white px-3 text-left flex items-center justify-between gap-2 text-sm cursor-pointer transition-colors ${
+        className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] px-3 text-left flex items-center justify-between gap-2 text-sm cursor-pointer transition-colors ${
           error ? 'border-danger' : 'border-line hover:border-ink-500'
         }`}
       >
         <span className="flex items-center gap-2 min-w-0">
-          <CalendarIcon className="w-4 h-4 text-papaya-700 shrink-0" aria-hidden="true" />
+          <CalendarIcon className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
           <span className="font-medium text-ink truncate tabular-nums">
             {format(fromDate, 'd MMM')} – {format(toDate, 'd MMM')}
           </span>
@@ -154,7 +154,7 @@ export function DateRangePopover({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: prefersReduced ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className={`absolute z-50 mt-2 rounded-2xl border border-line bg-white shadow-2xl p-3 sm:p-4 origin-top-left ${
+            className={`absolute z-50 mt-2 rounded-2xl border border-line bg-[var(--surface-raised)] shadow-2xl p-3 sm:p-4 origin-top-left ${
               compact
                 ? 'left-0 w-[min(352px,calc(100vw-2rem))]'
                 : 'left-0 w-[min(356px,calc(100vw-2rem))]'
@@ -162,7 +162,7 @@ export function DateRangePopover({
           >
             <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-line">
               <div>
-                <p className="font-heading text-xs font-bold uppercase tracking-wider text-papaya-700">
+                <p className="font-heading text-xs font-bold  text-[var(--accent)]">
                   Select stay dates
                 </p>
                 <p className="text-xs text-ink-700 tabular-nums">

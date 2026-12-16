@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+﻿import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   MapPin,
@@ -12,7 +12,6 @@ import {
   CalendarCheck,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Blob } from '@/graphics';
 import { Button } from '@/components/ui/Button';
 import { DateRangePopover } from '@/components/ui/DateRangePopover';
 import { Drawer } from '@/components/ui/Drawer';
@@ -166,18 +165,8 @@ export function BookingWidget() {
 
   return (
     <div className="relative max-w-5xl mx-auto">
-      {/* Subtle layered Burle-Marx organic accent shapes */}
-      <Blob
-        variant="marigold"
-        className="hidden md:block absolute -left-14 -top-10 w-44 h-44 opacity-50 -z-10"
-      />
-      <Blob
-        variant="papaya"
-        className="hidden md:block absolute -right-12 -bottom-10 w-40 h-40 opacity-45 -z-10"
-      />
-
       {/* Tablet & Desktop BookingWidget */}
-      <div className="hidden md:block w-full rounded-[24px] border border-line bg-white/95 backdrop-blur-md shadow-2xl p-5 md:p-6 text-ink">
+      <div className="hidden md:block w-full rounded-3xl border border-line bg-[var(--glass-bg)] backdrop-blur-md shadow-[var(--shadow-elevated)] p-5 md:p-6 text-ink">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5 mb-4">
           <div
             role="tablist"
@@ -208,7 +197,7 @@ export function BookingWidget() {
                     <motion.span
                       layoutId={prefersReduced ? undefined : 'booking-tab-pill'}
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                      className="absolute inset-0 rounded-xl bg-[var(--surface-raised)] shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{tabLabels[mode]}</span>
@@ -219,7 +208,7 @@ export function BookingWidget() {
 
           <Link
             to="/membership"
-            className="text-xs font-semibold text-papaya-700 hover:underline whitespace-nowrap tabular-nums"
+            className="text-xs font-semibold text-[var(--accent)] hover:underline whitespace-nowrap tabular-nums"
           >
             {priceLabel}
           </Link>
@@ -243,7 +232,7 @@ export function BookingWidget() {
                     aria-expanded={destDropdownOpen}
                     aria-haspopup="listbox"
                     onClick={() => setDestDropdownOpen((v) => !v)}
-                    className={`h-11 w-full rounded-xl border bg-white px-3 text-left flex items-center justify-between gap-2 text-sm cursor-pointer transition-colors ${
+                    className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] px-3 text-left flex items-center justify-between gap-2 text-sm cursor-pointer transition-colors ${
                       errors.destinationSlug ? 'border-danger' : 'border-line hover:border-ink-500'
                     }`}
                   >
@@ -283,7 +272,7 @@ export function BookingWidget() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: prefersReduced ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute left-0 top-full mt-2 w-[min(320px,calc(100vw-2rem))] rounded-2xl border border-line bg-white shadow-2xl p-2 z-50 space-y-1 origin-top-left"
+                        className="absolute left-0 top-full mt-2 w-[min(320px,calc(100vw-2rem))] rounded-2xl border border-line bg-[var(--surface-raised)] shadow-[var(--shadow-elevated)] p-2 z-50 space-y-1 origin-top-left"
                       >
                         {destinations.map((d) => (
                           <button
@@ -346,7 +335,7 @@ export function BookingWidget() {
                 {/* Guests Stepper */}
                 <div className="md:col-span-5 lg:col-span-2">
                   <span className="block text-xs font-semibold text-ink-700 mb-1">Guests</span>
-                  <div className="h-11 rounded-xl border border-line bg-white px-2 flex items-center justify-between">
+                  <div className="h-11 rounded-xl border border-line bg-[var(--surface-raised)] px-2 flex items-center justify-between">
                     <button
                       type="button"
                       aria-label="Decrease guests"
@@ -381,7 +370,7 @@ export function BookingWidget() {
                   <button
                     type="button"
                     onClick={() => setShowVoucher(true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-papaya-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-[var(--accent)] cursor-pointer"
                   >
                     <Tag className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>I have a voucher code</span>
@@ -394,7 +383,7 @@ export function BookingWidget() {
                     <input
                       id="bw-voucher"
                       type="text"
-                      placeholder="KORA10"
+                      placeholder="NOMLYI10"
                       value={voucherCode}
                       onChange={(e) => setVoucherCode(e.target.value.toUpperCase())}
                       className="h-8 w-32 rounded-lg border border-line px-2.5 text-xs font-heading font-semibold uppercase text-ink"
@@ -455,7 +444,7 @@ export function BookingWidget() {
                       setDestinationSlug(e.target.value);
                       setErrors((prev) => ({ ...prev, destinationSlug: '' }));
                     }}
-                    className={`h-11 w-full rounded-xl border bg-white ${
+                    className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] ${
                       explicitDest ? 'pl-11' : 'pl-9'
                     } pr-3 text-sm text-ink ${
                       errors.destinationSlug ? 'border-danger' : 'border-line'
@@ -489,7 +478,7 @@ export function BookingWidget() {
                     id="bw-desk-type"
                     value={deskType}
                     onChange={(e) => setDeskType(e.target.value as typeof deskType)}
-                    className="h-11 w-full rounded-xl border border-line bg-white pl-9 pr-3 text-sm text-ink"
+                    className="h-11 w-full rounded-xl border border-line bg-[var(--surface-raised)] pl-9 pr-3 text-sm text-ink"
                   >
                     <option value="Coworking space">Coworking space</option>
                     <option value="Private office">Private office</option>
@@ -516,7 +505,7 @@ export function BookingWidget() {
                     setDestinationSlug(e.target.value);
                     setErrors((prev) => ({ ...prev, destinationSlug: '' }));
                   }}
-                  className={`h-11 w-full rounded-xl border bg-white px-3 text-sm text-ink ${
+                  className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] px-3 text-sm text-ink ${
                     errors.destinationSlug ? 'border-danger' : 'border-line'
                   }`}
                 >
@@ -536,7 +525,7 @@ export function BookingWidget() {
 
               <div className="md:col-span-6 lg:col-span-4">
                 <span className="block text-xs font-semibold text-ink-700 mb-1">Day Passes</span>
-                <div className="h-11 rounded-xl border border-line bg-white px-3 flex items-center justify-between">
+                <div className="h-11 rounded-xl border border-line bg-[var(--surface-raised)] px-3 flex items-center justify-between">
                   <button
                     type="button"
                     aria-label="Decrease days"
@@ -570,7 +559,7 @@ export function BookingWidget() {
           {/* Live Estimated Quote Strip */}
           <div className="mt-4 pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs text-ink-700">
-              <CalendarCheck className="w-3.5 h-3.5 text-papaya-700 shrink-0" aria-hidden="true" />
+              <CalendarCheck className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" aria-hidden="true" />
               <span className="font-semibold text-ink">{liveQuote.label}</span>
               <span className="text-ink-500">· {liveQuote.subnote}</span>
             </div>
@@ -592,7 +581,7 @@ export function BookingWidget() {
             setMobileStep(1);
             setMobileStepperOpen(true);
           }}
-          className="w-full rounded-2xl bg-white/95 backdrop-blur-md border border-line px-4 py-3.5 text-left flex items-center justify-between gap-3 shadow-xl cursor-pointer"
+          className="w-full rounded-2xl bg-[var(--surface-raised)]/95 backdrop-blur-md border border-line px-4 py-3.5 text-left flex items-center justify-between gap-3 shadow-[var(--shadow-elevated)] cursor-pointer"
         >
           <div>
             <p className="font-heading text-sm font-semibold text-ink">
@@ -614,7 +603,7 @@ export function BookingWidget() {
       <Drawer
         open={mobileStepperOpen}
         onClose={() => setMobileStepperOpen(false)}
-        title="Plan your Kora stay"
+        title="Plan your Nomlyi stay"
         subtitle={`Step ${mobileStep} of 3`}
       >
         <div className="space-y-5">
@@ -641,7 +630,7 @@ export function BookingWidget() {
                     setMobileStep(2);
                   }}
                   className={`w-full rounded-2xl border p-4 text-left cursor-pointer ${
-                    tab === mode ? 'border-papaya bg-cream-deep/60' : 'border-line bg-white'
+                    tab === mode ? 'border-papaya bg-cream-deep/60' : 'border-line bg-[var(--surface-raised)]'
                   }`}
                 >
                   <p className="font-heading font-semibold text-sm text-ink">{tabLabels[mode]}</p>
@@ -672,7 +661,7 @@ export function BookingWidget() {
                     className={`w-full flex items-center gap-3 rounded-2xl border p-3 text-left cursor-pointer ${
                       destinationSlug === d.slug
                         ? 'border-papaya bg-cream-deep/60'
-                        : 'border-line bg-white'
+                        : 'border-line bg-[var(--surface-raised)]'
                     }`}
                   >
                     <SafeImage
@@ -716,7 +705,7 @@ export function BookingWidget() {
                     id="mob-desk"
                     value={deskType}
                     onChange={(e) => setDeskType(e.target.value as typeof deskType)}
-                    className="h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"
+                    className="h-11 w-full rounded-xl border border-line bg-[var(--surface-raised)] px-3 text-sm"
                   >
                     <option value="Coworking space">Coworking space</option>
                     <option value="Private office">Private office</option>

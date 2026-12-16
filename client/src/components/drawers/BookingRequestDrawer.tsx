@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Drawer } from '@/components/ui/Drawer';
@@ -267,7 +267,7 @@ export function BookingRequestDrawer() {
             />
             <Input
               label="Voucher code"
-              placeholder="e.g. KORA10"
+              placeholder="e.g. NOMLYI10"
               value={voucherCode}
               onChange={(e) => setVoucherCode(e.target.value.toUpperCase())}
               error={errors.voucherCode}
@@ -275,7 +275,7 @@ export function BookingRequestDrawer() {
           </div>
 
           {quote && (
-            <div className="rounded-2xl border border-line bg-white p-4 space-y-2">
+            <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-ink-500">Availability</span>
                 <span
@@ -346,7 +346,7 @@ export function BookingRequestDrawer() {
               />
             </div>
 
-            <label className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3.5 py-2.5 text-xs font-medium text-ink cursor-pointer">
+            <label className="flex items-center gap-2.5 rounded-xl border border-line bg-[var(--surface-raised)] px-3.5 py-2.5 text-xs font-medium text-ink cursor-pointer">
               <input
                 type="checkbox"
                 checked={needMonitor}

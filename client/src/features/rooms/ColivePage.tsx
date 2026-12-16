@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, SlidersHorizontal, ArrowLeftRight } from 'lucide-react';
+import { Check, ChevronDown, SlidersHorizontal, ArrowLeftRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Drawer } from '@/components/ui/Drawer';
 import { Picture } from '@/components/ui/Picture';
@@ -30,6 +30,7 @@ export function ColivePage() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [studioPeekIds, setStudioPeekIds] = useState<Record<string, boolean>>({});
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const destinations = data?.destinations || [];
   const rooms = data?.roomTypes || [];
@@ -60,18 +61,47 @@ export function ColivePage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 space-y-12">
+      {/* Editorial Split Hero */}
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="lg:col-span-6 p-8 sm:p-10 md:p-12 flex flex-col justify-center space-y-5">
+          <p className="text-xs font-heading font-semibold text-[var(--accent)]">
+            Live+ · Colive+
+          </p>
+          <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink leading-[1.06] tracking-tight">
+            Live and work at one simple price.
+          </h1>
+          <p className="text-base text-ink-700 leading-relaxed max-w-xl">
+            Stay and work packages with 24/7 ergonomic studio access, dual-fiber internet, housekeeping, and community dinners.
+          </p>
+          <div className="pt-1 flex flex-wrap items-center gap-3">
+            <Button size="lg" onClick={() => openBooking({ nights: 28 })}>
+              Request Booking
+            </Button>
+            <Link to="/cowork?pass=day">
+              <Button variant="secondary" size="lg">
+                Just need a Day Pass?
+              </Button>
+            </Link>
+          </div>
+        </div>
+        <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto bg-cream-deep overflow-hidden border-t lg:border-t-0 lg:border-l border-line">
+          <img
+            src="/media/goa/room-1.jpg"
+            alt="Sunlit private coliving suite at Nomlyi"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </section>
+
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
-            Coliving Rooms
+          <p className="text-xs font-semibold  text-[var(--accent)]">
+            Choose your location
           </p>
-          <h1 className="font-heading text-4xl font-bold text-ink">
-            Private suites & garden lofts built for long-stay work.
-          </h1>
-          <p className="text-sm sm:text-base text-ink-700">
-            Every booking includes 24/7 ergonomic studio access, dual-fiber internet, housekeeping, and community dinners.
-          </p>
+          <h2 className="font-heading text-3xl font-bold text-ink">
+            Private suites &amp; garden lofts built for long-stay work.
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -80,11 +110,6 @@ export function ColivePage() {
               Voucher <span className="font-heading tracking-wide">{voucherParam}</span> ready to apply
             </div>
           )}
-          <Link to="/cowork?pass=day">
-            <Button variant="secondary" size="sm">
-              Just need a Day Pass?
-            </Button>
-          </Link>
           {compareIds.length > 0 && (
             <Button variant="forest" size="sm" onClick={() => setCompareOpen(true)}>
               <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
@@ -95,7 +120,7 @@ export function ColivePage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-line bg-white p-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-500 mr-2">
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -204,7 +229,7 @@ export function ColivePage() {
           ))}
         </div>
       ) : filteredRooms.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-white p-12 text-center space-y-3">
+        <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-12 text-center space-y-3">
           <p className="font-heading text-xl font-bold text-ink">No rooms match this filter</p>
           <p className="text-sm text-ink-700">Try selecting another house or room category.</p>
           <Button
@@ -240,7 +265,7 @@ export function ColivePage() {
                   delay: prefersReduced ? 0 : idx * 0.04,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:-translate-y-0.5 hover:shadow-md transition-[transform,background-color,border-color,color,opacity] duration-300"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-cream-deep">
                   <AnimatePresence mode="wait" initial={false}>
@@ -262,12 +287,12 @@ export function ColivePage() {
                   </AnimatePresence>
                   <span
                     className={`absolute top-3 left-3 rounded-lg px-2.5 py-1 text-[11px] font-heading font-bold shadow-xs tabular-nums ${
-                      lowInventory ? 'bg-marigold text-ink' : 'bg-white/95 text-ink'
+                      lowInventory ? 'bg-marigold text-ink' : 'bg-[var(--surface-raised)]/95 text-ink'
                     }`}
                   >
                     {lowInventory ? `Only ${room.inventory} left` : `${room.inventory} suites open`}
                   </span>
-                  <label className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-white/95 border border-line px-2.5 py-1 text-xs font-semibold text-ink cursor-pointer shadow-xs">
+                  <label className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-raised)]/95 border border-line px-2.5 py-1 text-xs font-semibold text-ink cursor-pointer shadow-xs">
                     <input
                       type="checkbox"
                       checked={isComparing}
@@ -296,7 +321,7 @@ export function ColivePage() {
                         <motion.span
                           layoutId={prefersReduced ? undefined : `room-peek-${room.id}`}
                           transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                          className="absolute inset-0 rounded-lg bg-white"
+                          className="absolute inset-0 rounded-lg bg-[var(--surface-raised)]"
                         />
                       )}
                       <span className="relative z-10">Suite</span>
@@ -315,7 +340,7 @@ export function ColivePage() {
                         <motion.span
                           layoutId={prefersReduced ? undefined : `room-peek-${room.id}`}
                           transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                          className="absolute inset-0 rounded-lg bg-white"
+                          className="absolute inset-0 rounded-lg bg-[var(--surface-raised)]"
                         />
                       )}
                       <span className="relative z-10">Studio</span>
@@ -325,7 +350,7 @@ export function ColivePage() {
                 <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2 text-xs text-ink-500">
-                      <span>{dest?.name || 'Kora House'}</span>
+                      <span>{dest?.name || 'Nomlyi House'}</span>
                       <span aria-hidden="true">·</span>
                       <span>{room.category}</span>
                       <span aria-hidden="true">·</span>
@@ -402,7 +427,7 @@ export function ColivePage() {
           <p className="text-sm text-ink-700">Select up to 3 rooms using the Compare checkboxes.</p>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-line bg-white overflow-x-auto">
+            <div className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead className="bg-cream-deep text-ink">
                   <tr>
@@ -427,20 +452,20 @@ export function ColivePage() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       House
                     </td>
                     {compareRooms.map((r) => {
                       const d = destinations.find((item) => item.id === r.destinationId);
                       return (
                         <td key={r.id} className="py-2.5 px-3.5 font-semibold text-ink">
-                          {d?.name || 'Kora House'}
+                          {d?.name || 'Nomlyi House'}
                         </td>
                       );
                     })}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       Category
                     </td>
                     {compareRooms.map((r) => (
@@ -450,7 +475,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       Nightly rate
                     </td>
                     {compareRooms.map((r) => (
@@ -460,7 +485,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       14n (-12%)
                     </td>
                     {compareRooms.map((r) => (
@@ -470,7 +495,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       Monthly rate
                     </td>
                     {compareRooms.map((r) => (
@@ -480,17 +505,17 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       w/ All-Inclusive meals
                     </td>
                     {compareRooms.map((r) => (
-                      <td key={r.id} className="py-2.5 px-3.5 font-heading font-bold text-papaya-700 tabular-nums">
+                      <td key={r.id} className="py-2.5 px-3.5 font-heading font-bold text-[var(--accent)] tabular-nums">
                         {formatInr(r.monthlyRateInr + 14000)}/mo
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       Min stay
                     </td>
                     {compareRooms.map((r) => (
@@ -500,7 +525,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)]">
                       Availability
                     </td>
                     {compareRooms.map((r) => (
@@ -510,7 +535,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-white align-top">
+                    <td className="py-2.5 px-3.5 font-semibold text-ink-500 sticky left-0 bg-[var(--surface-raised)] align-top">
                       Desk & amenities
                     </td>
                     {compareRooms.map((r) => (
@@ -520,7 +545,7 @@ export function ColivePage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 px-3.5 sticky left-0 bg-white" />
+                    <td className="py-3 px-3.5 sticky left-0 bg-[var(--surface-raised)]" />
                     {compareRooms.map((r) => (
                       <td key={r.id} className="py-3 px-3.5">
                         <Button
@@ -546,6 +571,123 @@ export function ColivePage() {
           </div>
         )}
       </Drawer>
+
+      {/* Outpost Live+ Alternating Location Spotlights + Pill Inclusions + FAQ */}
+      {destinations.length > 0 && (
+        <section className="space-y-10 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {destinations.slice(0, 2).map((dest, idx) => (
+              <div
+                key={dest.id}
+                className="relative rounded-3xl border border-line bg-[var(--surface-raised)] p-8 overflow-hidden flex flex-col justify-between gap-6"
+              >
+                
+                <div className="relative z-10 space-y-2">
+                  <span className="inline-block rounded-full bg-indigo-night text-white px-3 py-1 text-[10px] font-heading font-bold ">
+                    {dest.region}
+                  </span>
+                  <h3 className="font-heading text-2xl font-bold text-ink">{dest.name}</h3>
+                  <p className="text-sm text-ink-700 leading-relaxed">{dest.tagline}</p>
+                </div>
+                <div className="relative z-10 flex items-center justify-between pt-2">
+                  <span className="font-heading text-sm font-bold text-plum tabular-nums">
+                    From {formatInr(dest.monthlyFromInr)}/mo
+                  </span>
+                  <Link
+                    to={`/destinations/${dest.slug}`}
+                    className="rounded-full border border-plum px-5 py-2 text-xs font-heading font-bold text-plum hover:bg-plum hover:text-white transition-colors"
+                  >
+                    Explore House
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 rounded-3xl border border-line bg-[var(--surface-raised)] p-8">
+            <div className="space-y-4">
+              <h3 className="font-heading text-xl font-bold text-ink">
+                What&apos;s Included with Live+
+              </h3>
+              <div className="flex flex-wrap gap-2.5">
+                {[
+                  '24/7 Cowork Access',
+                  '300 Mbps Dual-Fiber',
+                  'Housekeeping & Linens',
+                  'Community Dinners',
+                  'Private Phone Booths',
+                  'Skillshares & Salons',
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-plum/30 px-4 py-1.5 text-xs font-heading font-semibold text-plum"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="font-heading text-xl font-bold text-ink">Optional Add-ons</h3>
+              <div className="flex flex-wrap gap-2.5">
+                {[
+                  'Airport Pick-up',
+                  'All-Inclusive Chef Meals',
+                  'Scooter Rental',
+                  'Dedicated 27" Monitor',
+                  'Wellness & Surf Pass',
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-coral/40 bg-coral/5 px-4 py-1.5 text-xs font-heading font-semibold text-coral"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-8 space-y-4">
+            <h3 className="font-heading text-2xl font-bold text-ink">Live+ FAQ</h3>
+            <div className="divide-y divide-line">
+              {[
+                {
+                  q: 'What is included in a Live+ stay-and-work package?',
+                  a: 'Your private suite or garden loft, 24/7 access to our ergonomic coworking studio, dual-fiber Wi-Fi, weekly housekeeping, and house community events.',
+                },
+                {
+                  q: 'Can I split my month between two Nomlyi houses?',
+                  a: 'Yes! Use the Nomlyi Trail Builder to link 2 or 3 houses with automatic length-of-stay savings.',
+                },
+                {
+                  q: 'Are airport transfers and meals available?',
+                  a: 'Both can be added during your booking request or arranged with the house concierge before arrival.',
+                },
+              ].map((faq, idx) => (
+                <div key={faq.q} className="py-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full flex items-center justify-between gap-4 text-left font-heading font-bold text-ink cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        openFaq === idx ? 'rotate-180 text-coral' : ''
+                      }`}
+                    />
+                  </button>
+                  {openFaq === idx && (
+                    <p className="mt-2 text-sm text-ink-700 leading-relaxed">{faq.a}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

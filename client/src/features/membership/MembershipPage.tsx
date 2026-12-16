@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Wifi } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -64,19 +64,22 @@ export function MembershipPage() {
       {/* Photo-led Split Hero */}
       <section className="rounded-3xl border border-line bg-cream-deep/65 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div className="lg:col-span-7 p-8 sm:p-10 md:p-12 flex flex-col justify-center space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
-            Colive+ Membership
+          <p className="text-xs font-semibold  text-[var(--accent)]">
+            Nomlyi One Membership · Colive+ Pass
           </p>
           <h1 className="font-heading text-4xl sm:text-5xl font-bold text-ink leading-[1.08]">
             One pass across every coastal & mountain house.
           </h1>
           <p className="text-base text-ink-700 leading-relaxed max-w-xl">
-            Built for remote engineers, founders, and designers who split their year between Goa, Bir, and Varkala. Lock in 15% member reductions, priority room windows, and year-round studio entry.
+            Built for remote engineers, founders, and intentional travelers who split their year between Goa, Bir, and Varkala. Includes your private reflection journal, wellness score tracking, 15% Colive+ stay savings, and repeat trail building.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button magnetic onClick={() => openBooking({ nights: 28, voucherCode: 'LONGSTAY20' })}>
               Request stay with member code
             </Button>
+            <Link to="/account/bookings">
+              <Button variant="secondary">Open Nomlyi One Journal</Button>
+            </Link>
             <Button variant="secondary" onClick={openNewsletter}>
               Join waitlist
             </Button>
@@ -86,7 +89,7 @@ export function MembershipPage() {
         <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[380px] overflow-hidden bg-cream-deep">
           <Picture
             src="/media/hero/goa-courtyard.jpg"
-            alt="Sunlit Anjuna courtyard palms at Kora Living"
+            alt="Sunlit Anjuna courtyard palms at Nomlyi"
             biome="goa"
             caption="Anjuna · Bir · Varkala"
             className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
@@ -98,7 +101,7 @@ export function MembershipPage() {
           />
           <div className="absolute bottom-5 left-5 right-5 text-white flex items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-marigold">
+              <p className="text-[11px] font-heading font-semibold  text-marigold">
                 Year-round keycard
               </p>
               <p className="font-heading text-lg font-bold">Goa · Himachal · Kerala</p>
@@ -113,7 +116,7 @@ export function MembershipPage() {
       {/* Photo-led Member Architecture Pillars */}
       <section className="space-y-6">
         <div className="max-w-xl space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Member Privileges
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
@@ -129,7 +132,7 @@ export function MembershipPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: prefersReduced ? 0 : 0.36, delay: prefersReduced ? 0 : idx * 0.06, ease: EASE_OUT_EXPO }}
-              className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
+              className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-300"
             >
               <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
                 <Picture
@@ -151,9 +154,9 @@ export function MembershipPage() {
       </section>
 
       {/* Interactive Annual Value & Break-Even Calculator */}
-      <section className="rounded-3xl border border-line bg-white p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+          <p className="text-xs font-semibold  text-[var(--accent)]">
             Membership Estimator
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
@@ -214,7 +217,7 @@ export function MembershipPage() {
             </div>
             <div className="flex justify-between font-semibold text-ink">
               <span>Net after {tierMode === 'annual' ? 'annual' : 'lifetime'} fee</span>
-              <span className={`tabular-nums ${valueBreakdown.paysForItself ? 'text-palm' : 'text-papaya-700'}`}>
+              <span className={`tabular-nums ${valueBreakdown.paysForItself ? 'text-palm' : 'text-[var(--accent)]'}`}>
                 {valueBreakdown.netAnnualBenefitInr >= 0
                   ? `+${formatInr(valueBreakdown.netAnnualBenefitInr)} net gain`
                   : `${formatInr(Math.abs(valueBreakdown.netAnnualBenefitInr))} to break even`}
@@ -228,11 +231,11 @@ export function MembershipPage() {
       <section className="space-y-8">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+            <p className="text-xs font-semibold  text-[var(--accent)]">
               Residency Tiers
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1">
-              Choose how you travel with Kora
+              Choose how you travel with Nomlyi
             </h2>
           </div>
           <div className="inline-flex items-center gap-1 rounded-2xl bg-cream-deep p-1 border border-line">
@@ -251,7 +254,7 @@ export function MembershipPage() {
                     <motion.span
                       layoutId={prefersReduced ? undefined : 'membership-page-billing-pill'}
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                      className="absolute inset-0 rounded-xl bg-[var(--surface-raised)] shadow-xs"
                     />
                   )}
                   <span className="relative z-10 capitalize">{mode}</span>
@@ -262,7 +265,7 @@ export function MembershipPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <article className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
+          <article className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
             <div className="aspect-[16/9] overflow-hidden bg-cream-deep relative">
               <Picture
                 src="/media/goa/room-1.jpg"
@@ -275,7 +278,7 @@ export function MembershipPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
               />
-              <span className="absolute bottom-4 left-6 text-xs font-heading font-semibold uppercase tracking-wider text-white/95">
+              <span className="absolute bottom-4 left-6 text-xs font-heading font-semibold  text-white/95">
                 Flexible Pass · Single Stays
               </span>
             </div>
@@ -289,7 +292,7 @@ export function MembershipPage() {
                 </p>
                 <ul className="space-y-2.5 pt-2">
                   {[
-                    '10% off 14+ night stays in Goa, Bir & Varkala (code KORA10)',
+                    '10% off 14+ night stays in Goa, Bir & Varkala (code NOMLYI10)',
                     'Unlimited coworking drop-ins during active residency',
                     'Priority window 30 days ahead of seasonal openings',
                   ].map((item) => (
@@ -300,8 +303,8 @@ export function MembershipPage() {
                   ))}
                 </ul>
               </div>
-              <Button variant="secondary" onClick={() => openBooking({ voucherCode: 'KORA10' })}>
-                Request stay with KORA10
+              <Button variant="secondary" onClick={() => openBooking({ voucherCode: 'NOMLYI10' })}>
+                Request stay with NOMLYI10
               </Button>
             </div>
           </article>
@@ -319,7 +322,7 @@ export function MembershipPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-indigo-night via-indigo-night/25 to-transparent"
               />
-              <span className="absolute bottom-4 left-6 text-xs font-heading font-semibold uppercase tracking-wider text-marigold">
+              <span className="absolute bottom-4 left-6 text-xs font-heading font-semibold  text-marigold">
                 {tierMode === 'annual' ? 'Annual Residence · 15% Off' : 'Lifetime Founder Pass · 15% Off'}
               </span>
             </div>
@@ -381,7 +384,7 @@ export function MembershipPage() {
         <section className="space-y-6 pt-4 border-t border-line">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-papaya-700">
+              <p className="text-xs font-semibold  text-[var(--accent)]">
                 Included Houses
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink mt-1">
@@ -390,7 +393,7 @@ export function MembershipPage() {
             </div>
             <Link
               to="/destinations"
-              className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-papaya-700 whitespace-nowrap"
+              className="link-draw inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-[var(--accent)] whitespace-nowrap"
             >
               <span>All destinations</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -402,7 +405,7 @@ export function MembershipPage() {
               <Link
                 key={dest.id}
                 to={`/destinations/${dest.slug}`}
-                className="group rounded-3xl border border-line bg-white overflow-hidden flex flex-col hover:shadow-md transition-all duration-300"
+                className="group rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col hover:shadow-md transition-[transform,background-color,border-color,color,opacity] duration-300"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
                   <Picture
@@ -414,7 +417,7 @@ export function MembershipPage() {
                 </div>
                 <div className="p-5 flex items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-ink group-hover:text-papaya-700 transition-colors">
+                    <h3 className="font-heading text-lg font-bold text-ink group-hover:text-[var(--accent)] transition-colors">
                       {dest.name}
                     </h3>
                     <p className="text-xs text-ink-700 mt-0.5">{dest.region}</p>

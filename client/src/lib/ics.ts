@@ -10,7 +10,7 @@ function escapeIcsText(val: string): string {
 
 export function buildEventIcsContent(event: CommunityEvent, locationName: string): string {
   const dateCompact = event.dateIso.replace(/-/g, '');
-  const uid = `${event.id}@koraliving.in`;
+  const uid = `${event.id}@nomlyi.in`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
   // Default 6:30 PM - 8:30 PM IST (13:00Z - 15:00Z) if exact parse isn't specified
@@ -20,7 +20,7 @@ export function buildEventIcsContent(event: CommunityEvent, locationName: string
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Kora Living//Community Events//EN',
+    'PRODID:-//Nomlyi//Community Events//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${uid}`,
@@ -41,7 +41,7 @@ export function downloadEventIcs(event: CommunityEvent, locationName: string): v
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `kora-${event.slug || event.id}.ics`;
+  a.download = `nomlyi-${event.slug || event.id}.ics`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

@@ -14,17 +14,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-xs font-medium text-ink-900">
+        <label htmlFor={inputId} className="text-xs font-medium text-[var(--ink)]">
           {label}
-          {props.required && <span className="text-papaya-700 ml-0.5">*</span>}
+          {props.required && <span className="text-[var(--accent)] ml-0.5">*</span>}
         </label>
         <input
           ref={ref}
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-500/75 transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-lagoon-500 ${
-            error ? 'border-danger' : 'border-line hover:border-ink-500/60'
+          className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] px-3.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
+            error ? 'border-[var(--danger)]' : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
           } ${className}`}
           {...props}
         />
@@ -54,17 +54,17 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={inputId} className="text-xs font-medium text-ink-900">
+        <label htmlFor={inputId} className="text-xs font-medium text-[var(--ink)]">
           {label}
-          {props.required && <span className="text-papaya-700 ml-0.5">*</span>}
+          {props.required && <span className="text-[var(--accent)] ml-0.5">*</span>}
         </label>
         <textarea
           ref={ref}
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`min-h-[92px] w-full rounded-xl border bg-white p-3.5 text-sm text-ink-900 placeholder:text-ink-500/75 transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-lagoon-500 ${
-            error ? 'border-danger' : 'border-line hover:border-ink-500/60'
+          className={`min-h-[92px] w-full rounded-xl border bg-[var(--surface-raised)] p-3.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-subtle)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
+            error ? 'border-[var(--danger)]' : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
           } ${className}`}
           {...props}
         />

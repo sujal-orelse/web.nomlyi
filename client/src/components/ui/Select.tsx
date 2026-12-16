@@ -20,17 +20,17 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={selectId} className="text-xs font-medium text-ink-900">
+        <label htmlFor={selectId} className="text-xs font-medium text-[var(--ink)]">
           {label}
-          {props.required && <span className="text-papaya-700 ml-0.5">*</span>}
+          {props.required && <span className="text-[var(--accent)] ml-0.5">*</span>}
         </label>
         <select
           ref={ref}
           id={selectId}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={`h-11 w-full rounded-xl border bg-white px-3 text-sm text-ink-900 transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-lagoon-500 ${
-            error ? 'border-danger' : 'border-line hover:border-ink-500/60'
+          className={`h-11 w-full rounded-xl border bg-[var(--surface-raised)] px-3 text-sm text-[var(--ink)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
+            error ? 'border-[var(--danger)]' : 'border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
           } ${className}`}
           {...props}
         >

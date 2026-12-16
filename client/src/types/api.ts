@@ -235,3 +235,72 @@ export interface BootstrapData {
   settings: SiteSettings;
   availableMedia: string[];
 }
+
+export type WellnessGoal = 'reset' | 'deep-work' | 'community';
+
+export interface NomiRecommendation {
+  wellnessScore: number;
+  recommendedHouse: string;
+  destinationSlug: string;
+  plan: string;
+  cadence: string;
+  calendarBreakSuggestions: string[];
+  hyperlocalExperiences: string[];
+  itineraryOutline: Array<{ dayRange: string; focus: string; ritual: string }>;
+  conciergeReply: string;
+  source: 'gemini' | 'nomi-rules';
+}
+
+export interface WellnessAssessment {
+  id: string;
+  energy: number;
+  focus: number;
+  burnoutRisk: number;
+  goal: WellnessGoal;
+  wellnessScore: number;
+  recommendedHouse: string;
+  plan: string;
+  cadence: string;
+  createdAt: string;
+}
+
+export interface JournalEntry {
+  id: string;
+  title: string;
+  reflection: string;
+  mood: 'grounded' | 'energized' | 'reflective' | 'recharging';
+  houseOrEvent?: string;
+  createdAt: string;
+}
+
+export interface NomlyiOneProfile {
+  assessments: WellnessAssessment[];
+  journalEntries: JournalEntry[];
+  loyalty: {
+    tier: string;
+    staysCount: number;
+    memberDiscountPercent: number;
+    nextReward: string;
+  };
+}
+
+export type PartnerCategory =
+  | 'Partner Property'
+  | 'Wellness Provider'
+  | 'Experience Partner'
+  | 'Cafe / Coworking Space'
+  | 'Corporate / Team Partner';
+
+export interface PartnerApplication {
+  id: string;
+  reference: string;
+  organizationName: string;
+  category: PartnerCategory;
+  contactName: string;
+  contactEmail: string;
+  location: string;
+  wellnessOfferings: string[];
+  notes?: string;
+  status: 'pending' | 'active' | 'paused';
+  createdAt: string;
+}
