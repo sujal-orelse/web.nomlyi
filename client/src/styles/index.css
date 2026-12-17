@@ -342,6 +342,9 @@
     scroll-behavior: auto !important;
   }
   .animate-marquee {
-    animation: none !important;
+    animation: nomlyiMarquee 32s linear infinite !important;
+  }
+  .animate-marquee-ltr {
+    animation: nomlyiMarqueeLtr 48s linear infinite !important;
   }
 }
