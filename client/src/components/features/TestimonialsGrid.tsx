@@ -210,19 +210,7 @@ export function TestimonialsGrid() {
         <p className="text-xs text-ink-500">Hover or focus any card to pause</p>
       </div>
 
-      {prefersReduced ? (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {TESTIMONIALS.map((item) => (
-            <ReviewCard
-              key={item.id}
-              item={item}
-              expanded={!!expandedIds[item.id]}
-              onToggle={() => toggleExpand(item.id)}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-5">
+      <div className="space-y-5">
           {/* Row 1: Left to Right */}
           <div className="marquee-group relative w-full overflow-hidden py-1">
             <div className="animate-marquee-ltr flex gap-5 w-max px-2.5">
@@ -251,7 +239,6 @@ export function TestimonialsGrid() {
             </div>
           </div>
         </div>
-      )}
     </section>
   );
 }
