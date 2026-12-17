@@ -32,7 +32,7 @@ const LeafletHouseMap = lazy(() =>
   import('./LeafletHouseMap').then((m) => ({ default: m.LeafletHouseMap }))
 );
 
-type DestTag = 'All' | 'Beach' | 'Mountains' | 'City' | 'Work-ready';
+type DestTag = 'All Houses' | 'Coastal Calm' | 'Mountain Focus' | 'Forest Reset' | 'Slow Living';
 type GalleryCategory = 'All' | 'Rooms' | 'Workspace' | 'Community' | 'Surroundings';
 
 interface GalleryEntry {
@@ -67,14 +67,21 @@ function getHouseWellnessActivities(slug?: string) {
 export function DestinationsPage() {
   const prefersReduced = useReducedMotion();
   const { data, loading } = useSiteData();
-  const [filter, setFilter] = useState<DestTag>('All');
+  const [filter, setFilter] = useState<DestTag>('All Houses');
   const [showMap, setShowMap] = useState(true);
   const [mapMode, setMapMode] = useState<'carto' | 'india'>('carto');
 
   const destinations = data?.destinations || [];
   const filtered = useMemo(() => {
-    if (filter === 'All') return destinations;
-    return destinations.filter((d) => d.tags?.includes(filter));
+    if (filter === 'All Houses') return destinations;
+    return destinations.filter((d) => {
+      const s = d.slug.toLowerCase();
+      if (filter === 'Coastal Calm') return s.includes('goa');
+      if (filter === 'Mountain Focus') return s.includes('bir');
+      if (filter === 'Forest Reset') return s.includes('dharam');
+      if (filter === 'Slow Living') return s.includes('varkala');
+      return true;
+    });
   }, [destinations, filter]);
 
   return (
@@ -136,7 +143,7 @@ export function DestinationsPage() {
 
       {/* Filter Chips */}
       <div className="flex flex-wrap gap-2">
-        {(['All', 'Beach', 'Mountains', 'City', 'Work-ready'] as DestTag[]).map((tag) => {
+        {(['All Houses', 'Coastal Calm', 'Mountain Focus', 'Forest Reset', 'Slow Living'] as DestTag[]).map((tag) => {
           const active = filter === tag;
           return (
             <button
@@ -182,7 +189,7 @@ export function DestinationsPage() {
         <div className="rounded-3xl border border-line bg-[var(--surface-raised)] p-12 text-center space-y-3">
           <h2 className="font-heading text-xl font-bold text-ink">No {filter} house open yet</h2>
           <p className="text-sm text-ink-700">Explore our active coastal and Himalayan coliving houses.</p>
-          <Button variant="secondary" onClick={() => setFilter('All')}>
+          <Button variant="secondary" onClick={() => setFilter('All Houses')}>
             Show all houses
           </Button>
         </div>

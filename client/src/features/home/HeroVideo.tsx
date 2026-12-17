@@ -81,7 +81,7 @@ export function HeroVideo() {
             className="space-y-5 text-white flex flex-col items-center drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
           >
             <p className="text-sm font-medium text-white/95">
-              Discover · Reset · Belong
+              INTENTIONAL LIVING · STAYS · WELLNESS
             </p>
 
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[64px] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl">
@@ -89,22 +89,22 @@ export function HeroVideo() {
             </h1>
 
             <p className="text-base sm:text-lg text-white/95 leading-relaxed max-w-2xl">
-              Intentional stays designed around how you want to feel - across Goa, Himachal, and Kerala.
+              Intentional stays, daily rhythms, and restorative programs designed around how you want to feel - not just where you want to sleep.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
-                to="/wellness"
+                to="/wellness#wellness-check"
                 className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] px-7 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
                 <Sparkles className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                <span>Take the 2-minute Wellness Check-in</span>
+                <span>Take the 60-Second Wellness Check-in</span>
               </Link>
               <Link
                 to="/destinations"
                 className="inline-flex items-center justify-center rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 text-white px-6 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
-                Explore houses
+                Explore our houses
               </Link>
             </div>
           </motion.div>

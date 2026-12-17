@@ -85,10 +85,10 @@ export function Header() {
 
   const navLinks = [
     { to: '/wellness', label: 'Wellness' },
-    { to: '/plan-with-nomi', label: 'Plan with Nomi' },
+    { to: '/wellness#programs', label: 'Programs' },
+    { to: '/wellness#practitioners', label: 'Practitioners' },
     { to: '/events', label: 'Community' },
     { to: '/membership', label: 'Nomlyi One' },
-    { to: '/ecosystem', label: 'Ecosystem' },
   ];
 
   return (
@@ -199,7 +199,7 @@ export function Header() {
                     </div>
                     <div className="mt-2 pt-2 border-t border-[var(--border-hairline)] px-2 flex items-center justify-between text-xs">
                       <Link to="/colive" className="font-medium text-[var(--ink-muted)] hover:text-[var(--accent)] whitespace-nowrap">
-                        Compare all rooms
+                        Explore sanctuaries &amp; stays
                       </Link>
                       <Link to="/plan-with-nomi" className="font-medium text-[var(--accent)] hover:underline whitespace-nowrap">
                         Plan with Nomi

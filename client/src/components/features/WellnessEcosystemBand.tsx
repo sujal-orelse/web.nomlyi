@@ -38,20 +38,26 @@ const WELLNESS_PILLARS = [
 const DAILY_RHYTHM = [
   {
     time: 'Morning',
-    title: 'Breathwork & Yoga',
-    desc: 'Sunrise mobility and nervous-system grounding before opening your laptop.',
+    title: 'Ground & Awaken',
+    desc: 'Sunrise breathwork, yoga, and nervous-system grounding before opening your laptop.',
     icon: Sun,
   },
   {
     time: 'Midday',
-    title: 'Deep Work',
-    desc: '250-300 Mbps dual-fiber acoustic studios with ergonomic seating and natural light.',
+    title: 'Focus & Flow',
+    desc: 'Deep work in sunlit acoustic studios paired with seasonal, nourishing meals.',
     icon: Laptop,
   },
   {
+    time: 'Afternoon',
+    title: 'Restore & Explore',
+    desc: 'Guided forest trails, ocean walks, and screen-free herbal tea breaks.',
+    icon: Wind,
+  },
+  {
     time: 'Evening',
-    title: 'Sound Baths',
-    desc: 'Unplugged courtyard suppers, sound healing, and restorative sleep rituals.',
+    title: 'Unwind & Connect',
+    desc: 'Sound baths, courtyard suppers, and restorative digital-sunset rituals.',
     icon: Sparkles,
   },
 ];
@@ -64,14 +70,14 @@ const RESET_PROGRAMS = [
     image: '/images/image-100.jpg',
   },
   {
-    days: '14-Day Reset',
-    title: 'Deepen Your Practice',
+    days: '14-Day Deepen',
+    title: 'Build Your Rhythm',
     desc: 'Two weeks to build sustainable movement, breathwork, and digital-sunset habits.',
     image: '/images/image-63.jpg',
   },
   {
-    days: '28-Day Reset',
-    title: 'Transform Your Life',
+    days: '28-Day Transform',
+    title: 'Shift Your Baseline',
     desc: 'A full-month residency combining coastal or mountain living with Nomi AI tracking.',
     image: '/images/image-112.jpg',
   },
@@ -88,8 +94,11 @@ export function WellnessEcosystemBand() {
           <div className="space-y-1.5">
             <p className="text-sm font-medium text-[var(--accent)]">The Nomlyi Ecosystem</p>
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-              Our Wellness Pillars
+              Built on four quiet foundations.
             </h2>
+            <p className="text-sm text-[var(--ink-muted)] max-w-xl">
+              No rigid bootcamps. Just simple, sustainable practices woven gently into your everyday stay.
+            </p>
           </div>
           <Link
             to="/wellness"
@@ -152,7 +161,7 @@ export function WellnessEcosystemBand() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {DAILY_RHYTHM.map((slot) => {
             const Icon = slot.icon;
             return (
