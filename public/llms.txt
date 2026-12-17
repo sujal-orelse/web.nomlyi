@@ -1,0 +1,13 @@
+# Nomlyi - Intentional Living (Wellness-First Ecosystem)
+
+> Nomlyi is a wellness-first coliving, coworking, and restorative living ecosystem across Goa, Himachal Pradesh, and Kerala.
+
+## Core Routes
+- `/` - Wellness-first home, 4 Wellness Pillars, Daily Rhythm, 7/14/28-Day Resets, Our Houses
+- `/wellness` - 60-Second Wellness & Burnout Check-in, Nomi AI Result View, Space-by-Space Wellness Activities, Practitioners & Hosts
+- `/destinations` - Sanctuaries overview (Anjuna Goa, Bir Himachal, Dharamkot, Varkala Kerala) and daily wellness activities
+- `/destinations/:slug` - Individual sanctuary details, wellness & coworking activities, 250-300 Mbps dual-fiber specs
+- `/plan-with-nomi` - Personalized Nomi AI itinerary and break-cadence planner
+- `/events` - Nomlyi Circle, weekly wellness & community rituals, and interactive calendar
+- `/membership` - Nomlyi One membership
+- `/ecosystem` - Wellness-First Ecosystem Architecture and partner onboarding

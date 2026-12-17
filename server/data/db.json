@@ -872,6 +872,78 @@
   },
   "wellnessAssessments": [
     {
+      "id": "wa_eb28596e",
+      "energy": 10,
+      "focus": 10,
+      "burnoutRisk": 10,
+      "goal": "reset",
+      "wellnessScore": 70,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:15:00.359Z"
+    },
+    {
+      "id": "wa_aed6688b",
+      "energy": 2,
+      "focus": 3,
+      "burnoutRisk": 3,
+      "goal": "reset",
+      "wellnessScore": 43,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:14:47.563Z"
+    },
+    {
+      "id": "wa_693303ac",
+      "energy": 9,
+      "focus": 9,
+      "burnoutRisk": 9,
+      "goal": "reset",
+      "wellnessScore": 67,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:14:35.904Z"
+    },
+    {
+      "id": "wa_9c3b3b18",
+      "energy": 9,
+      "focus": 8,
+      "burnoutRisk": 7,
+      "goal": "reset",
+      "wellnessScore": 70,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:14:28.097Z"
+    },
+    {
+      "id": "wa_d8ffc908",
+      "energy": 4,
+      "focus": 5,
+      "burnoutRisk": 6,
+      "goal": "reset",
+      "wellnessScore": 47,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:14:18.627Z"
+    },
+    {
+      "id": "wa_354bbd5e",
+      "energy": 5,
+      "focus": 6,
+      "burnoutRisk": 5,
+      "goal": "reset",
+      "wellnessScore": 57,
+      "recommendedHouse": "Varkala South Cliff, Kerala",
+      "plan": "14-Night Coastal Reset + Daily Breathwork & Sound Therapy",
+      "cadence": "5h morning deep work · 90m afternoon ocean walk · sunset yoga",
+      "createdAt": "2026-12-17T09:06:47.777Z"
+    },
+    {
       "id": "wa_7c84c411",
       "energy": 6,
       "focus": 7,

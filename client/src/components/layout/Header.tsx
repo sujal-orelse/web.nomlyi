@@ -85,8 +85,7 @@ export function Header() {
 
   const navLinks = [
     { to: '/wellness', label: 'Wellness' },
-    { to: '/colive', label: 'Colive+' },
-    { to: '/cowork', label: t.nav.cowork },
+    { to: '/plan-with-nomi', label: 'Plan with Nomi' },
     { to: '/events', label: 'Community' },
     { to: '/membership', label: 'Nomlyi One' },
     { to: '/ecosystem', label: 'Ecosystem' },
@@ -121,7 +120,7 @@ export function Header() {
                 onClick={() => setDestOpen((v) => !v)}
                 className={`relative inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer py-1.5 ${linkColor}`}
               >
-                <span>{t.nav.destinations}</span>
+                <span>Spaces</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ease-[var(--ease-out)] ${
                     destOpen ? 'rotate-180' : ''
@@ -181,9 +180,14 @@ export function Header() {
                               <p className="font-heading text-sm font-medium text-[var(--ink)] truncate group-hover:text-[var(--accent)] transition-colors">
                                 {dest.name}
                               </p>
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-muted)] shrink-0 tabular-nums">
-                                <Wifi className="w-3 h-3" strokeWidth={1.5} aria-hidden="true" />
-                                {dest.wifiMbps} Mbps
+                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] shrink-0">
+                                {dest.slug.includes('varkala')
+                                  ? 'Slow Living · Sound Baths'
+                                  : dest.slug.includes('bir')
+                                  ? 'Mountain Focus · Breathwork'
+                                  : dest.slug.includes('dharam')
+                                  ? 'Forest Reset · Digital Sunset'
+                                  : 'Coastal Calm · Yoga'}
                               </span>
                             </div>
                             <p className="text-xs text-[var(--ink-subtle)] truncate tabular-nums">

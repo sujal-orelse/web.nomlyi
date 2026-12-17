@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/Button';
 import { Picture } from '@/components/ui/Picture';
-import { BookingWidget } from '@/components/home/BookingWidget';
 import { NomlyiTrailBuilder } from '@/components/features/NomlyiTrailBuilder';
 import { TestimonialsGrid } from '@/components/features/TestimonialsGrid';
 import { ExperienceJourneyBand } from '@/components/features/ExperienceJourneyBand';
+import { WellnessEcosystemBand } from '@/components/features/WellnessEcosystemBand';
 import { useSiteData } from '@/hooks/useSiteData';
 import { useDrawers } from '@/components/drawers/DrawerContext';
 import { HeroVideo } from './HeroVideo';
@@ -14,10 +14,8 @@ import {
   DestinationsCarouselSection,
   EventsPreviewBand,
   FinalCtaSection,
-  IncludedAndRateMatrixSection,
   MembershipHomeSection,
   PostsPreviewSection,
-  StayCalculatorSection,
 } from './HomeSections';
 
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -35,14 +33,11 @@ export function HomePage() {
 
   return (
     <div className="bg-[var(--bg)] text-[var(--ink)]">
-      {/* Chapter 1: Scene Hero + Anchored Quick-Book Bar */}
+      {/* Chapter 1: Wellness-First Hero */}
       <HeroVideo />
-      <section className="relative z-20 -mt-10 md:-mt-12 px-4 sm:px-6 lg:px-8 mb-6">
-        <BookingWidget />
-      </section>
 
-      {/* Chapter 2: 8-Step Experience Journey & 4 Core Platform Pillars */}
-      <ExperienceJourneyBand />
+      {/* Chapter 2: Wellness-First Ecosystem (Pillars, Daily Rhythm, Reset Programs) */}
+      <WellnessEcosystemBand />
 
       {/* Chapter 3: Houses & Spaces */}
       <DestinationsCarouselSection
@@ -50,6 +45,9 @@ export function HomePage() {
         rooms={rooms}
         loading={loading}
       />
+
+      {/* Chapter 4: 8-Step Experience Journey */}
+      <ExperienceJourneyBand />
 
       {/* Chapter 4: Plan with Nomi & Hairline Trail Diagram */}
       <section id="trail" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 space-y-8">
@@ -130,8 +128,7 @@ export function HomePage() {
       <DayInTheLifeSection />
 
       {/* Chapter 6: Transparent Stays & Calculator */}
-      <StayCalculatorSection destinations={destinations} />
-      <IncludedAndRateMatrixSection rooms={rooms} />
+      {/* StayCalculator & IncludedAndRateMatrix removed for wellness-first flow */}
 
       {/* Chapter 7: Community, Team Retreats & Nomlyi One */}
       <MembershipHomeSection settings={settings} />

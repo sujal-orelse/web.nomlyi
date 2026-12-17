@@ -41,6 +41,29 @@ interface GalleryEntry {
   caption: string;
 }
 
+function getHouseWellnessActivities(slug?: string) {
+  const s = (slug || '').toLowerCase();
+  if (s.includes('bir') || s.includes('himachal') || s.includes('dharam')) {
+    return [
+      { title: 'Deodar Ridge Breathwork', desc: 'Guided morning CO2-tolerance & forest-air breathwork.' },
+      { title: '24/7 Cedar Coworking Pods', desc: '250-300 Mbps dual-fiber acoustic booths with mountain views.' },
+      { title: '5 PM Digital Sunset', desc: 'Unplugged evening herbal tea, journaling & ridge walks.' },
+    ];
+  }
+  if (s.includes('varkala') || s.includes('kerala')) {
+    return [
+      { title: 'Cliffside Ashtanga & Sound Baths', desc: 'Sunrise yoga & evening Tibetan singing-bowl recovery.' },
+      { title: 'Ocean-View Coworking Verandah', desc: 'Ergonomic sunlit desks with dual-fiber backup.' },
+      { title: 'Ayurvedic Sattvic Kitchen', desc: 'Seasonal gut-friendly meals & herbal infusions.' },
+    ];
+  }
+  return [
+    { title: 'Sunrise Oceanfront Yoga', desc: 'Daily mobility & breathwork calibrated for remote workers.' },
+    { title: 'Acoustic Coworking Studio', desc: '250-300 Mbps dual-fiber desks & quiet call booths.' },
+    { title: 'Cold Plunge & Courtyard Suppers', desc: 'Evening nervous-system reset & Thursday long-table dinners.' },
+  ];
+}
+
 export function DestinationsPage() {
   const prefersReduced = useReducedMotion();
   const { data, loading } = useSiteData();
@@ -225,6 +248,83 @@ export function DestinationsPage() {
           })}
         </div>
       )}
+
+      {/* Wellness Activities Across All Sanctuaries */}
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Wellness-First Living
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-ink">
+              Daily wellness activities at every house
+            </h2>
+          </div>
+          <Link
+            to="/wellness"
+            className="text-xs font-heading font-bold text-[var(--accent)] hover:underline"
+          >
+            Take 60s wellness check →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              title: 'Sunrise Yoga & Mobility',
+              house: 'Anjuna, Goa',
+              to: '/destinations/goa',
+              image: '/images/image-12.jpg',
+              desc: 'Oceanfront morning movement calibrated for desk workers.',
+            },
+            {
+              title: 'Deodar Ridge Breathwork',
+              house: 'Bir, Himachal',
+              to: '/destinations/bir',
+              image: '/images/image-35.jpg',
+              desc: 'Guided CO2-tolerance breathwork & 5 PM digital-sunset walks.',
+            },
+            {
+              title: 'Cliffside Sound Baths',
+              house: 'Varkala, Kerala',
+              to: '/destinations/varkala',
+              image: '/images/image-81.jpg',
+              desc: 'Evening Tibetan singing-bowl recovery & Ayurvedic sattvic meals.',
+            },
+            {
+              title: 'Acoustic Deep-Work Studios',
+              house: 'All Sanctuaries',
+              to: '/wellness',
+              image: '/images/image-100.jpg',
+              desc: '250-300 Mbps dual-fiber studios paired with screen-free breaks.',
+            },
+          ].map((item) => (
+            <Link
+              key={item.title}
+              to={item.to}
+              className="group rounded-2xl border border-line bg-[var(--bg)] overflow-hidden flex flex-col justify-between hover:border-[var(--accent)]/40 transition-colors"
+            >
+              <div>
+                <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 space-y-1.5">
+                  <p className="text-[11px] font-heading font-semibold text-[var(--accent)]">
+                    {item.house}
+                  </p>
+                  <h3 className="font-heading text-base font-bold text-ink">{item.title}</h3>
+                  <p className="text-xs text-ink-700 leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
@@ -426,6 +526,16 @@ export function DestinationDetailPage() {
                     <span className="tabular-nums font-heading font-semibold text-ink">
                       {dest.wifiMbps} Mbps dual fiber
                     </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2.5 py-0.5 text-[11px] font-heading font-semibold">
+                      {dest.slug.includes('varkala')
+                        ? 'Slow Living · Sound Baths'
+                        : dest.slug.includes('bir')
+                        ? 'Mountain Focus · Breathwork'
+                        : dest.slug.includes('dharam')
+                        ? 'Forest Reset · Digital Sunset'
+                        : 'Coastal Calm · Yoga'}
+                    </span>
                   </div>
                   <p className="font-heading text-xs font-semibold tracking-wider text-ink-500 uppercase">
                     {theme.coords}
@@ -467,6 +577,34 @@ export function DestinationDetailPage() {
           </div>
         </div>
       </div>
+
+      {/* House-Specific Wellness & Coworking Activities */}
+      <section className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-coral">
+              Daily House Rhythm
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-ink">
+              Wellness &amp; coworking activities at {dest.name}
+            </h2>
+          </div>
+          <Link
+            to="/wellness"
+            className="text-xs font-heading font-bold text-plum hover:text-coral hover:underline"
+          >
+            Run 60s wellness check →
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {getHouseWellnessActivities(dest.slug).map((item) => (
+            <div key={item.title} className="rounded-2xl border border-line bg-[var(--bg)] p-5 space-y-1.5">
+              <h3 className="font-heading text-base font-bold text-ink">{item.title}</h3>
+              <p className="text-sm text-ink-700 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Community Curator Note & Walkable Neighborhood Immersion */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">

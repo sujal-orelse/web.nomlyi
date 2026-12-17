@@ -63,7 +63,7 @@ export function HeroVideo() {
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          <source src="/videos/video-1.mp4" type="video/mp4" />
         </video>
 
         {/* Light architectural scrim so hero video stays crisp while keeping text legible */}
@@ -81,30 +81,30 @@ export function HeroVideo() {
             className="space-y-5 text-white flex flex-col items-center drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]"
           >
             <p className="text-sm font-medium text-white/95">
-              Stay · Work · Unwind · Belong
+              Discover · Reset · Belong
             </p>
 
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-[64px] font-semibold leading-[1.06] tracking-tight text-white max-w-3xl">
-              Because life deserves more than weekends.
+              Find your rhythm. Feel like yourself again.
             </h1>
 
             <p className="text-base sm:text-lg text-white/95 leading-relaxed max-w-2xl">
-              Architectural coliving, 300 Mbps studios, and daily wellness rituals across Goa, Himachal, and Kerala.
+              Intentional stays designed around how you want to feel - across Goa, Himachal, and Kerala.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
-                to="/destinations"
-                className="inline-flex items-center justify-center rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] px-7 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
-              >
-                Explore houses
-              </Link>
-              <Link
-                to="/plan-with-nomi"
-                className="inline-flex items-center gap-2 rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 text-white px-6 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
+                to="/wellness"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] px-7 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
                 <Sparkles className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                <span>Plan with Nomi</span>
+                <span>Take the 2-minute Wellness Check-in</span>
+              </Link>
+              <Link
+                to="/destinations"
+                className="inline-flex items-center justify-center rounded-full bg-black/35 hover:bg-black/50 backdrop-blur-md border border-white/30 text-white px-6 py-3 text-sm font-heading font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97]"
+              >
+                Explore houses
               </Link>
             </div>
           </motion.div>

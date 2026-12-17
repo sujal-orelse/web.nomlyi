@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, HeartPulse, Sun, Compass, ArrowRight, CalendarClock, MapPin, MessageCircle } from 'lucide-react';
 import { SafeImage } from '@/components/ui/SafeImage';
@@ -12,20 +12,80 @@ const WELLNESS_MODALITIES = [
   {
     title: 'Sunrise Breathwork & Yoga',
     desc: 'Daily cedar-deck and oceanfront mobility sessions calibrated for remote workers.',
-    image: '/images/image-100.jpg',
+    image: '/media/community/yoga.jpg',
     tag: 'Daily Ritual',
   },
   {
     title: 'Burnout Recovery & Sound Baths',
     desc: 'Evening nervous-system resets, cold plunges, and guided mindfulness circles.',
-    image: '/images/image-63.jpg',
+    image: '/media/goa/beach-morning.jpg',
     tag: 'Unwind',
   },
   {
     title: 'Deep-Work + Break Cadence',
     desc: 'Calendar-aware focus blocks paired with curated afternoon outdoor trails.',
-    image: '/images/image-112.jpg',
+    image: '/media/himachal/mountain-desk.jpg',
     tag: 'Nomi AI Sync',
+  },
+];
+
+const SPACE_WELLNESS_PROGRAMS = [
+  {
+    name: 'Anjuna Courtyard, Goa',
+    slug: 'goa',
+    vibe: 'Coastal Calm',
+    image: '/media/goa/rooftop-work.jpg',
+    activities: [
+      'Sunrise oceanfront yoga & mobility',
+      '250-300 Mbps acoustic coworking studio',
+      'Thursday long-table courtyard suppers',
+      'Evening breathwork & cold plunge',
+    ],
+  },
+  {
+    name: 'Bir Cedar Domes, Himachal',
+    slug: 'bir',
+    vibe: 'Mountain Focus',
+    image: '/media/himachal/mountain-desk.jpg',
+    activities: [
+      'Deodar ridge breathwork & forest trails',
+      '24/7 quiet cedar coworking pods',
+      '5 PM digital-sunset tea & journaling',
+      'Weekend paragliding & cold-water reset',
+    ],
+  },
+  {
+    name: 'Varkala South Cliff, Kerala',
+    slug: 'varkala',
+    vibe: 'Slow Living',
+    image: '/media/community/dinner-long-table.jpg',
+    activities: [
+      'Cliffside Ashtanga & sound healing baths',
+      'Sunlit ocean-view coworking verandah',
+      'Ayurvedic sattvic meals & herbal infusions',
+      'Sunset ocean walks & phone-free hours',
+    ],
+  },
+];
+
+const PRACTITIONERS = [
+  {
+    name: 'Aarav Menon',
+    role: 'Ashtanga & Sound Healing',
+    house: 'Varkala South Cliff, Kerala',
+    bio: 'Guides morning cliffside yoga and evening Tibetan singing-bowl nervous-system resets.',
+  },
+  {
+    name: 'Meera Kapoor',
+    role: 'Breathwork & Forest Trails',
+    house: 'Bir Cedar Domes, Himachal',
+    bio: 'Leads CO2-tolerance breathwork, deodar ridge hikes, and 5 PM digital-sunset circles.',
+  },
+  {
+    name: 'Kabir Deshmukh',
+    role: 'Mobility & Ayurveda',
+    house: 'Anjuna Courtyard, Goa',
+    bio: 'Calibrates desk-worker spinal mobility, cold-plunge protocols, and seasonal sattvic menus.',
   },
 ];
 
@@ -42,19 +102,17 @@ export function WellnessPage() {
   const [scoreSaved, setScoreSaved] = useState(false);
   const [nomiResult, setNomiResult] = useState<NomiRecommendation | null>(null);
 
+  useEffect(() => {
+    setNomiResult(null);
+    setScoreSaved(false);
+  }, [energy, focus, burnoutRisk, goal]);
+
   const wellnessScore = useMemo(() => {
     const raw = Math.round(((energy + focus + (11 - burnoutRisk)) / 30) * 100);
     return Math.max(25, Math.min(98, raw));
   }, [energy, focus, burnoutRisk]);
 
   const nomiRecommendation = useMemo(() => {
-    if (burnoutRisk >= 7 || goal === 'reset') {
-      return {
-        house: 'Varkala South Cliff, Kerala',
-        plan: '14-Night Coastal Reset + Daily Breathwork & Sound Therapy',
-        cadence: '4h morning deep work · 90m afternoon ocean walk · sunset yoga',
-      };
-    }
     if (goal === 'deep-work') {
       return {
         house: 'Bir Cedar Domes, Himachal',
@@ -62,12 +120,19 @@ export function WellnessPage() {
         cadence: '6h uninterrupted fiber sprint · guided deodar ridge reset at 5 PM',
       };
     }
+    if (goal === 'community') {
+      return {
+        house: 'Anjuna Courtyard, Goa',
+        plan: '21-Night Community & Builder Residency + Thursday Suppers',
+        cadence: 'Collaborative mornings · demo nights · coastal wellness mornings',
+      };
+    }
     return {
-      house: 'Anjuna Courtyard, Goa',
-      plan: '21-Night Community & Builder Residency + Thursday Suppers',
-      cadence: 'Collaborative mornings · demo nights · coastal wellness mornings',
+      house: 'Varkala South Cliff, Kerala',
+      plan: '14-Night Coastal Reset + Daily Breathwork & Sound Therapy',
+      cadence: '4h morning deep work · 90m afternoon ocean walk · sunset yoga',
     };
-  }, [burnoutRisk, goal]);
+  }, [goal]);
 
   async function handleSaveAssessment() {
     setSavingAssessment(true);
@@ -79,9 +144,11 @@ export function WellnessPage() {
       setNomiResult(res.recommendation);
       setScoreSaved(true);
       showToast(`Wellness score (${res.recommendation.wellnessScore}/100) saved to your Nomlyi profile.`);
+      document.getElementById('wellness-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       setScoreSaved(true);
       showToast(`Wellness score (${wellnessScore}/100) saved for this session.`);
+      document.getElementById('wellness-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } finally {
       setSavingAssessment(false);
     }
@@ -223,7 +290,7 @@ export function WellnessPage() {
                   setNomiResult(null);
                   setScoreSaved(false);
                 }}
-                className="nomlyi-slider w-full"
+                className="w-full accent-[var(--accent)] cursor-pointer"
               />
             </div>
 
@@ -242,7 +309,7 @@ export function WellnessPage() {
                   setNomiResult(null);
                   setScoreSaved(false);
                 }}
-                className="nomlyi-slider w-full"
+                className="w-full accent-[var(--accent)] cursor-pointer"
               />
             </div>
 
@@ -261,7 +328,7 @@ export function WellnessPage() {
                   setNomiResult(null);
                   setScoreSaved(false);
                 }}
-                className="nomlyi-slider w-full"
+                className="w-full accent-[var(--accent)] cursor-pointer"
               />
             </div>
 
@@ -402,6 +469,78 @@ export function WellnessPage() {
         </div>
       </section>
 
+      {/* Nomi AI Personal Wellness Result View */}
+      <section id="wellness-result" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-ink-600">
+              Wellness Score
+            </p>
+            <p className="font-heading text-3xl font-bold text-ink">{wellnessScore}/100</p>
+            <p className="text-xs text-ink-600">Calibrated from your current check-in</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-ink-600">
+              Energy Level
+            </p>
+            <p className="font-heading text-3xl font-bold text-ink">{energy * 10}%</p>
+            <p className="text-xs text-ink-600">Daily physical &amp; circadian vitality</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-[var(--surface-raised)] p-5 space-y-1">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-ink-600">
+              Mental Focus
+            </p>
+            <p className="font-heading text-3xl font-bold text-ink">{focus * 10}%</p>
+            <p className="text-xs text-ink-600">Deep-work clarity &amp; cognitive load</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-5 rounded-3xl bg-ink text-white p-7 flex flex-col justify-between space-y-6">
+            <div className="space-y-2">
+              <p className="text-xs font-heading font-semibold uppercase tracking-wider text-white/75">
+                Your Recommended Reset
+              </p>
+              <h2 className="font-heading text-3xl font-bold">
+                {goal === 'reset' ? '14-Day Deepen' : goal === 'deep-work' ? '28-Day Sprint' : '7-Day Recharge'}
+              </h2>
+              <p className="text-sm text-white/85 leading-relaxed">{activePlan}</p>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-white/15">
+              <span className="font-heading text-2xl font-bold">
+                {goal === 'reset' ? '14 DAYS' : goal === 'deep-work' ? '28 DAYS' : '7 DAYS'}
+              </span>
+              <a
+                href="#wellness-check"
+                className="inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-white hover:underline"
+              >
+                <span>Adjust check-in</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 rounded-3xl border border-line bg-[var(--surface-raised)] p-7 space-y-4">
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-coral">
+              Your Suggested Daily Rhythm
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { label: 'Morning', desc: 'Sunrise yoga, breathwork & mindful movement' },
+                { label: 'Midday', desc: 'Focused deep work & screen-free tea breaks' },
+                { label: 'Afternoon', desc: 'Nature walks, ocean/forest reset & recovery' },
+                { label: 'Evening', desc: 'Sound baths, courtyard supper & digital sunset' },
+              ].map((slot) => (
+                <div key={slot.label} className="rounded-2xl border border-line bg-[var(--bg)] p-4 space-y-1">
+                  <p className="font-heading text-sm font-bold text-ink">{slot.label}</p>
+                  <p className="text-xs text-ink-700 leading-relaxed">{slot.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Modalities */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -442,6 +581,97 @@ export function WellnessPage() {
                 <h3 className="font-heading text-xl font-bold text-ink">{item.title}</h3>
                 <p className="text-sm text-ink-700 leading-relaxed">{item.desc}</p>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Space-by-Space Wellness & Coworking Activities */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+        <div className="space-y-1.5">
+          <p className="text-xs font-heading font-bold text-coral">
+            Across Our Sanctuaries
+          </p>
+          <h2 className="font-heading text-3xl font-bold text-ink">
+            Wellness &amp; coworking at each space
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {SPACE_WELLNESS_PROGRAMS.map((space) => (
+            <article
+              key={space.slug}
+              className="rounded-3xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between group"
+            >
+              <div>
+                <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
+                  <SafeImage
+                    src={space.image}
+                    alt={space.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-mint/15 text-ink px-3 py-1 text-xs font-heading font-semibold">
+                      <MapPin className="w-3.5 h-3.5 text-coral" aria-hidden="true" />
+                      {space.vibe}
+                    </span>
+                  </div>
+                  <h3 className="font-heading text-xl font-bold text-ink">{space.name}</h3>
+                  <ul className="space-y-2 text-sm text-ink-700">
+                    {space.activities.map((activity) => (
+                      <li key={activity}>
+                        <Link
+                          to={`/destinations/${space.slug}`}
+                          className="flex items-start gap-2 hover:text-coral transition-colors"
+                        >
+                          <span className="text-coral mt-0.5">•</span>
+                          <span>{activity}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6">
+                <Link
+                  to={`/destinations/${space.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-plum hover:text-coral"
+                >
+                  <span>Explore {space.name.split(',')[0]}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Practitioners & Hosts Directory */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-8">
+        <div className="space-y-1.5">
+          <p className="text-xs font-heading font-bold text-coral">
+            Verified Facilitators
+          </p>
+          <h2 className="font-heading text-3xl font-bold text-ink">
+            Practitioners &amp; Hosts
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PRACTITIONERS.map((person) => (
+            <article
+              key={person.name}
+              className="rounded-3xl border border-line bg-[var(--surface-raised)] p-6 space-y-3"
+            >
+              <span className="inline-block rounded-full bg-mint/15 text-ink px-3 py-1 text-xs font-heading font-semibold">
+                {person.role}
+              </span>
+              <h3 className="font-heading text-xl font-bold text-ink">{person.name}</h3>
+              <p className="text-xs font-medium text-coral">{person.house}</p>
+              <p className="text-sm text-ink-700 leading-relaxed">{person.bio}</p>
             </article>
           ))}
         </div>

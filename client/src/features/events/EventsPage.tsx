@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, Clock, Download, List, Repeat, User } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Button } from '@/components/ui/Button';
@@ -23,6 +23,37 @@ function toIsoDate(year: number, month: number, day: number) {
   const d = String(day).padStart(2, '0');
   return `${year}-${m}-${d}`;
 }
+
+const FEATURED_RITUALS = [
+  {
+    title: 'Sunrise Breathwork & Mobility',
+    pillar: 'Movement & Breathwork',
+    facilitator: 'Aarav Menon · Varkala & Goa',
+    schedule: 'Daily · 7:30 AM',
+    image: '/images/image-100.jpg',
+  },
+  {
+    title: 'Thursday Long-Table Supper',
+    pillar: 'Nutrition & Ayurveda',
+    facilitator: 'Kabir Deshmukh · Anjuna Courtyard',
+    schedule: 'Thursdays · 7:30 PM',
+    image: '/images/image-63.jpg',
+  },
+  {
+    title: 'Evening Sound Bath & Digital Sunset',
+    pillar: 'Sleep & Circadian',
+    facilitator: 'Meera Kapoor · Bir Cedar Domes',
+    schedule: 'Wed & Sat · 6:30 PM',
+    image: '/images/image-112.jpg',
+  },
+  {
+    title: 'Unplugged Courtyard Chai & Reset',
+    pillar: 'Digital Detox',
+    facilitator: 'House Hosts · All Sanctuaries',
+    schedule: 'Daily · 5:00 PM',
+    image: '/images/image-12.jpg',
+  },
+];
 
 export function EventsPage() {
   const prefersReduced = useReducedMotion();
@@ -162,6 +193,61 @@ export function EventsPage() {
           })}
         </div>
       </div>
+
+      {/* Nomlyi Circle & Weekly Rituals Spotlight */}
+      <section className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-heading font-semibold uppercase tracking-wider text-coral">
+              Nomlyi Circle
+            </p>
+            <h2 className="font-heading text-2xl font-bold text-ink">
+              Weekly wellness &amp; community rituals
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setViewMode('rhythm')}
+            className="text-xs font-heading font-bold text-plum hover:text-coral hover:underline self-start cursor-pointer"
+          >
+            View full 7-day rhythm →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {FEATURED_RITUALS.map((ritual) => (
+            <article
+              key={ritual.title}
+              className="rounded-2xl border border-line bg-[var(--surface-raised)] overflow-hidden flex flex-col justify-between group"
+            >
+              <div>
+                <div className="aspect-[16/10] overflow-hidden bg-cream-deep">
+                  <img
+                    src={ritual.image}
+                    alt={ritual.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-4 space-y-2">
+                  <span className="inline-block rounded-full bg-mint/15 text-ink px-2.5 py-0.5 text-[10px] font-heading font-semibold">
+                    {ritual.pillar}
+                  </span>
+                  <h3 className="font-heading text-base font-bold text-ink leading-snug">
+                    {ritual.title}
+                  </h3>
+                  <p className="text-xs text-ink-600">{ritual.schedule}</p>
+                </div>
+              </div>
+              <div className="px-4 pb-4 pt-2 border-t border-line/60 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-ink-700 truncate">
+                  {ritual.facilitator}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Sokkool-inspired Interactive Events Calendar Split-View */}
       <section className="rounded-3xl border border-line bg-gradient-to-b from-cream-deep/60 to-white p-6 md:p-10 shadow-sm space-y-6">
